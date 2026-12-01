@@ -266,12 +266,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :root{
   --bg:#e8e0cc; --surface:rgba(246,241,229,.9); --ink:#1d1a15; --muted:#6c6352; --hair:rgba(52,40,22,.18);
   --accent:#2c4740; --accent-ink:#f3eddc; --blood:#9a2a1f; --mind:#2f5578; --gold:#8a6826; --shade:rgba(60,44,20,.06);
-  --frame:#2b241a; --frame2:rgba(43,36,26,.42); --seal:#a52a1e; --seal-ink:#f6eedd; --paperimg:url(img/ui_paper.jpg);
+  --frame:#2b241a; --frame2:rgba(43,36,26,.42); --seal:#a52a1e; --seal-ink:#f6eedd; --paperimg:url(../img/ui_paper.jpg);
 }
 :root[data-time="night"],:root[data-theme="dark"]{
   --bg:#0d1117; --surface:rgba(20,26,35,.88); --ink:#e4ddca; --muted:#8e939a; --hair:rgba(228,221,202,.14);
   --accent:#cdb37a; --accent-ink:#11151b; --blood:#d86a5c; --mind:#8db2da; --gold:#dcc07e; --shade:rgba(228,221,202,.05);
-  --frame:#cdb37a; --frame2:rgba(205,179,122,.38); --seal:#b2382a; --seal-ink:#f3e7cf; --paperimg:url(img/ui_paper_night.jpg);
+  --frame:#cdb37a; --frame2:rgba(205,179,122,.38); --seal:#b2382a; --seal-ink:#f3e7cf; --paperimg:url(../img/ui_paper_night.jpg);
 }
 html{background:var(--bg) var(--paperimg) center bottom/cover fixed no-repeat}
 body{background:transparent}
@@ -337,7 +337,7 @@ body::before{background:transparent}
 .sheetbox{background:var(--bg) var(--paperimg) center bottom/cover no-repeat;border-radius:2px 2px 0 0;box-shadow:0 -1px 0 var(--frame2),0 -4px 0 -1px var(--bg),0 -4px 0 0 var(--frame2)}
 .mapinfo{background:var(--surface);box-shadow:0 0 0 1px var(--hair)}
 .gmap{border-radius:2px;box-shadow:0 0 0 1px var(--frame),0 0 0 6px color-mix(in srgb,var(--bg) 88%,#fff),0 0 0 7px var(--frame2),0 10px 26px rgba(40,24,4,.3);margin-inline:7px}
-#ad{background:#0b0e12 url(img/ui_paper_night.jpg) center bottom/cover no-repeat}
+#ad{background:#0b0e12 url(../img/ui_paper_night.jpg) center bottom/cover no-repeat}
 @media (max-width:480px){.ill,.gmap{margin-inline:6px}}
 /* 얻은 장비·비급 그림 카드: 족자 표구 축소판 + 붉은 낙관 */
 .itcards{display:flex;flex-wrap:wrap;gap:12px;margin:16px 4px 4px}
@@ -844,7 +844,7 @@ function itemSketch(name){
     c:'<path class="t" d="M50 10v18"/><circle class="t" cx="50" cy="44" r="15"/><circle class="t" cx="50" cy="44" r="6"/><path class="r" d="M46 60h8l2 8H44z"/><path class="t" d="M46 68l-2 20M50 68v22M54 68l2 20"/>',
     m:'<path class="n" d="M26 16h46v70H26z"/><path class="p" d="M34 22h16v40H34z"/><path class="l" d="M68 22v58M26 30h4M26 44h4M26 58h4M26 72h4"/><path class="r" d="M56 66h10v10H56z"/>'}[k];
   return `<svg class="itsk" viewBox="0 0 100 100" role="img" aria-label="${name}"><rect class="bg" width="100" height="100"/><ellipse class="w" cx="52" cy="54" rx="36" ry="30"/>${body}</svg>`;}
-function itemCard(name,label){if(!name)return '';const k=itemImg(name);return `<figure class="itcard">${k?`<img src="img/${k}.jpg" alt="${name}" loading="lazy">`:itemSketch(name)}<figcaption><i>${label||'얻음'}</i>${name}</figcaption></figure>`;}
+function itemCard(name,label){if(!name)return '';const k=itemImg(name);return `<figure class="itcard">${k?`<img src="../img/${k}.jpg" alt="${name}" loading="lazy">`:itemSketch(name)}<figcaption><i>${label||'얻음'}</i>${name}</figcaption></figure>`;}
 function addIll(key,opt){if(!key)return;key=imgKey(key);const d=document.createElement('div');d.className='ill';
   if(IMG_READY.includes(key)){const im=document.createElement('img');im.src=`img/${key}.jpg`;im.alt=(opt&&opt.alt)||'장면 삽화';d.append(im);}
   else d.innerHTML=illus(key,opt||{});story.append(d);return d;}
@@ -1121,13 +1121,13 @@ function duelIll(){const b=bs.b;const pm={atk:'lunge',def:'guard',eva:'dodge'};
   const foe=L.animal==='boar'?boarP(240,GY,1.1,true):foeP(b.name,{x:240,flip:true,pose:foP,cls:bs.lastFoe?'a-foe':''});
   const extra=me({x:120,pose:myP,cls:bs.lastMe?'a-me':''})+foe;
   const n=++_illN;const c={n,r:srand('duel'+b.name)};
-  /* 문파별 대결 그림(img/duel_문파.jpg)이 준비되면 그 그림을 배경으로 쓰고, 코드 인물은 그리지 않는다(그림 속 두 사람이 대신한다) */
+  /* 문파별 대결 그림(../img/duel_문파.jpg)이 준비되면 그 그림을 배경으로 쓰고, 코드 인물은 그리지 않는다(그림 속 두 사람이 대신한다) */
   /* 개방은 권과 창이 갈리므로 duel_문파_병기를 먼저 찾는다. 암천 흑월(A1)은 병기별 amcheon 그림을 배경으로 쓴다 */
   /* 대결 배경은 그 사건의 장면 그림(상대가 본문과 같은 사람으로 그려져 있다). 경지의 벽(스승과의 승급 대결)이나 장면 그림이 없을 때만 duel_문파 그림을 쓴다 */
   const ev=!b.gate&&EV[s.cur];const sk=b.gate?imgKey('yard'):ev&&imgKey(fn(ILLMAP[s.cur]));
   const dk=(sk&&IMG_READY.includes(sk))?sk:['duel_'+s.fac+'_'+s.weapon,'duel_'+s.fac].find(k=>IMG_READY.includes(k));
   if(dk){
-    return wrapSvg(n,`<image href="img/${dk}.jpg" x="0" y="0" width="360" height="200" preserveAspectRatio="xMidYMid slice"/>`,'',`대결 삽화 · 나와 ${b.name}`);}
+    return wrapSvg(n,`<image href="../img/${dk}.jpg" x="0" y="0" width="360" height="200" preserveAspectRatio="xMidYMid slice"/>`,'',`대결 삽화 · 나와 ${b.name}`);}
   const bg=(s.cur==='A1'||s.cur==='KA1')?interior(c)+`<rect width="360" height="200" class="i-near" opacity=".36"/><rect width="360" height="200" class="i-red" opacity=".1"/>`+Array.from({length:6},(_,i)=>silkP(30+i*56,150,3)).join('')+lantern(70,40)+lantern(290,40):bgk==='home'?bgHome(c):bgk==='street'?bgStreet(c):bgField(c);
   return wrapSvg(n,bg+extra,'',`대결 삽화 · 나와 ${b.name}`);}
 /* 대결 연출: 먹 획으로 베고, 먹물이 튀고, 화면이 흔들린다 */
@@ -28417,7 +28417,7 @@ function finalEnd(cause){wipe();setTime('night');
 
 /* ===================== 시작 흐름 ===================== */
 function title(){HIST=[];PRE=[];setTime('day');s=null;$('#hdr').hidden=true;story.innerHTML='';chEl.innerHTML='';
-  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">십만대산 시험판 · 마교 아홉 갈래 · 10판 보존본</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
+  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="../img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">십만대산 시험판 · 마교 아홉 갈래 · 10판 보존본</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
   const sv=loadSave();const opts=[{t:'새로 시작한다',on:()=>{wipe();s=newState();prologue();}}];
   if(sv&&sv.fac)opts.push({t:'이어서 한다',sub:`${FAC[sv.fac].name} · ${sv.realm>=2?REALMS[sv.realm]+' '+STAGES[sv.stage||0]:REALMS[sv.realm]} · ${regOf(sv.fac)} ${sv.day}일째`,on:()=>{s=sv;resume();}});
   setChoices(opts);}
@@ -28837,7 +28837,7 @@ function gMap(open,sel){const r=srand('goldmap');
 <filter id="gl" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feFlood flood-color="#fff0bf" flood-opacity=".75"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="edge"><feGaussianBlur stdDeviation="3"/></filter>
 <clipPath id="landc"><path d="${land}"/></clipPath></defs>
-${IMG_READY.includes('map')?`<image href="img/map.jpg" x="0" y="0" width="400" height="380" preserveAspectRatio="xMidYMid slice"/>`:`<rect width="400" height="380" fill="url(#sea)"/><rect width="400" height="380" filter="url(#tex)" opacity=".7"/>
+${IMG_READY.includes('map')?`<image href="../img/map.jpg" x="0" y="0" width="400" height="380" preserveAspectRatio="xMidYMid slice"/>`:`<rect width="400" height="380" fill="url(#sea)"/><rect width="400" height="380" filter="url(#tex)" opacity=".7"/>
 <path d="${land}" fill="none" stroke="#f3d68c" stroke-width="7" opacity=".35" filter="url(#edge)"/>
 <path d="${land}" fill="url(#parch)"/>
 <g clip-path="url(#landc)"><rect width="400" height="380" filter="url(#stain)" opacity=".8"/><rect width="400" height="380" filter="url(#tex)" opacity=".55"/><rect width="400" height="380" fill="url(#blood)"/>${borders}${rivers}${mts}</g>
