@@ -55064,7 +55064,7 @@ function battle(b,done){rankFix(b);
   bs={fx:null,pEn:null,pMe:null,b,done,diff:(b.eff!=null?b.eff:b.er)-myLv(),me:HP5,en:HP5,turn:0,buf:Object.assign({},s.buff||{},b.buff||{}),adv:1,enAdv:1,log:[],armor:b.hpMul||1,lastMe:null,lastFoe:null,hitMe:false,hitFoe:false,over:false};
   s.buff=null;duelInit();bTurn();}
 function bTurn(){bs.turn++;
-  if(bs.turn>14){bs.log.push('열네 합이 지나 숨이 턱까지 차자, 심판이 남은 기운을 견주었다.');return bEnd(bs.me>=bs.en);}
+  if(bs.turn>14){bs.log.push('열네 수가 지나 숨이 턱까지 차자, 심판이 남은 기운을 견주었다.');return bEnd(bs.me>=bs.en);}
   const w=bs.b.ai||{atk:.45,def:.3,eva:.25};let r=Math.random(),it='atk';for(const k in w){if(r<w[k]){it=k;break;}r-=w[k];}
   bs.intent=it;let acc=bs.b.blind?.34:Math.min(.95,(bs.b.tutorial?.9:.65)+(bs.buf.acc?.25:0)+s.ins*0.008);if(!bs.b.blind)acc=duelAcc(acc);bs.acc=acc;
   bs.hint=chance(acc)?it:pickOne(['atk','def','eva'].filter(x=>x!==it));
