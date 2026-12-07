@@ -482,6 +482,28 @@ dl.rows small.eff{color:var(--goldtext)}
 /* 작은 글씨가 얹히는 붉은 바탕 */
 .iconbtn .badge{background:var(--seal)}
 .realm small{opacity:1}
+/* 마교 삽화: 투명 PNG, 틀 없이 종이 위에 */
+.ill.mgp{background:none;box-shadow:none;border-radius:0;overflow:visible;margin:14px 0 8px}
+.ill.mgp img{aspect-ratio:3/2;object-fit:contain;filter:none}
+.itcard img[src$=".webp"]{object-fit:contain}
+/* 경지 컷신 */
+.rkcut{position:relative;overflow:hidden}.rkcut .rkcap,.rkover .rkcap{position:absolute;left:0;right:0;bottom:8%;text-align:center;color:#fff;text-shadow:0 0 6px #000,0 0 18px #000}
+.rkcap small{display:block;font-size:.8em;letter-spacing:.4em;opacity:.85}.rkcap b{display:block;font-size:1.7em;letter-spacing:.15em}.rkcap i{display:block;font-style:normal;font-size:.7em;opacity:.6;margin-top:.6em}
+.rkover{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:rkIn .5s ease-out}
+.rkover img{width:100%;max-height:100vh;object-fit:cover;animation:rkZoom 3s ease-out forwards}.rkover.out{opacity:0;transition:opacity .4s}
+.rkover .rkcap{bottom:12%;animation:rkText 1.2s .4s both}.rkover .rkfx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.rkL3 img,.rkL4 img{animation:rkZoom 3s ease-out forwards,rkPulse 1.6s .4s ease-in-out 2}
+.rkover.rkL4 .rkfx,.rkover.rkL5 .rkfx{background:radial-gradient(circle,rgba(255,255,255,.75),transparent 60%);animation:rkFlash .9s .3s both}
+.rkover.rkL5,.rkover.rkL6,.rkover.rkL7{animation:rkIn .4s ease-out,rkShake .6s .3s 2}
+.rkover.rkL6 .rkfx,.rkover.rkL7 .rkfx{background:radial-gradient(circle,rgba(255,230,220,.95),rgba(180,20,20,.5) 45%,transparent 75%);animation:rkFlash 1.3s .2s both}
+.rkover.rkL6 .rkcap b,.rkover.rkL7 .rkcap b{font-size:2.6em;color:#ffe9d6;text-shadow:0 0 10px #b00,0 0 30px #f30,0 0 4px #000}
+.rkover.rkL7{animation:rkIn .3s ease-out,rkShake .5s .2s 4}.rkover.rkL7 img{filter:saturate(1.3) contrast(1.1)}
+.rkover.rkL1 .rkcap b,.rkover.rkL2 .rkcap b{font-size:2em}
+@keyframes rkIn{from{opacity:0}to{opacity:1}}@keyframes rkZoom{from{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes rkPulse{50%{filter:brightness(1.35)}}@keyframes rkFlash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes rkText{from{opacity:0;transform:translateY(20px) scale(1.3);letter-spacing:.6em}to{opacity:1;transform:none}}
+@keyframes rkShake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,3px)}}
+@media (prefers-reduced-motion:reduce){.rkover,.rkover *{animation:none!important}}
 </style>
 </head><body>
 
@@ -828,13 +850,16 @@ function head(title,sub){document.body.classList.remove('duelfit');if(!(bs&&!bs.
 /* 스토리를 다 쓸 때까지 삽화는 끈다: ART=true로 바꾸면 그림이 다시 나온다. 지도와 종이 배경(UI)은 그대로 쓴다 */
 const ART=false;
 const IMG_ALL=['alley','alms','amcheon_권','amcheon_도','amcheon_창','backledger','banquet','barley','bear','begging','bellnight','bellred','belltower','blackhorse','blackmarket','boar','books','bossduel','bossstory','bounty','boy','bribe','brothers','cage','carp','cart','cave','challenger','chicken','cliff','cover','crane','dark','debtboy','dice','docks','dogstaff','dojo','drunk','drunkelder','elder7','elder7_창','elderblade','elders','escort','exam','fallen','farewell','feast','flood','forge','gamblehall','garden','gate','gatehome_개방','gatehome_소림','gatehome_팽가','gatehome_흑면방','grab','healer','hebeimap','heirloom','herbalist','initiation','inn','it_a_boar','it_a_robe','it_a_vest','it_c_amcheon','it_c_carp','it_c_peony','it_c_sheath','it_w_dao0','it_w_dao2','it_w_daoF','it_w_fist0','it_w_fist2','it_w_fistF','it_w_hebei','it_w_meteor','it_w_scrap','it_w_staff0','it_w_staff2','it_w_staffF','kitchen','lady','leaves','lecture','ledger','letter','library','library_개방','library_팽가','library_흑면방','loanshark','lordblade','map','meditate_개방','meditate_소림','meditate_팽가','meditate_흑면방','memorial','mn_amdo','mn_bokho','mn_chupung','mn_chwipal','mn_geolbong','mn_geoljang','mn_geumgang','mn_hwaja','mn_hyeolmyeon','mn_nando','mn_sanak','mn_yeonhwa','mn_yeonhwan','mn_yuun','morgue','mother','n_camp','n_home','n_home_개방','n_home_팽가','n_home_흑면방','n_inn','namgung','noodle','oldman','oldservant','palanquin','palmtrain','parley','peony_권','peony_도','peony_창','pickpockets','pickpockets_창','porridge','prologue','pursetest','race','rainblade','rankduel','ratbeggar','redfog','redpill','relay','richboy','river_권','river_도','river_창','road','roofs','roster','rumor','rumorsell','scholar','sgate','shrine','spring','stairs','standoff','strongman','sutra','swordsman','tea_개방','tea_소림','tea_팽가','tea_흑면방','teagirl','teahouse','tiger','toad','traitor','trio','village','warehouse','waterbowl','whet','woodmen','yard_개방_권','yard_개방_창','yard_소림','yard_팽가','yard_흑면방','yardkneel','yeolyang'];
-const IMG_READY=ART?IMG_ALL:IMG_ALL.filter(k=>k==='map'||k.startsWith('ui_'));
+/*MG_IMG*/const MG_IMG=["e_DK01","e_DK02","e_DK03","e_DK04","e_DK05","e_DK06","e_DK07","e_DK09","e_DK10","e_DK11","e_DK12","e_DK13","e_DK14","e_DK15","e_DK16","e_DK17","e_DK18","e_DK19","e_DK20","e_FK1a","e_FK1b","e_FK2a","e_FK2b","e_FK4a","e_FK4b","e_FK7a","e_FK7b","e_GM1","e_GM2","e_GS1","e_GS2","e_HT01","e_HT02","e_HT03","e_HT04","e_HT05","e_LT1","e_LT2","e_LT4","e_LT7","e_MG1","e_MG10","e_MG11","e_MG12","e_MG13","e_MG14","e_MG15","e_MG16","e_MG17","e_MG18","e_MG19","e_MG2","e_MG20","e_MG3","e_MG4","e_MG5","e_MG6","e_MG7","e_MG8","e_MG9","e_MGR2","e_MGW1","e_MK10","e_MS01","e_MS02","e_MS03","e_MS04","e_MS05","e_MS06","e_MS07","e_MS08","e_MS10","e_MS11","e_MS12","e_MS13","e_MS14","e_MS15","e_MS16","e_MS17","e_MS18","e_MS19","e_MS20","e_RL2","e_RL4","e_RL6","e_RL7","e_SG01","e_SG02","e_SG03","e_SG04","e_SG05","e_SG06","e_SG07","e_SG08","e_SG10","e_SG11","e_SG12","e_SG13","e_SG14","e_SG15","e_SG16","e_SG17","e_SG18","e_SG19","e_SG20","e_YH01","e_YH02","e_YH03","e_YH04","e_YH05","e_YH06","e_YH07","e_YH08","e_YH09","e_YH10","e_YH11","e_YH12","e_YH13","e_YH14","e_YH15","it_감목의철검","it_녹슨비도","it_녹슨철검","it_독에전무명장갑","it_무명천권대","it_소교주가쓰다물린검","it_소교주의비무복","it_쇠고랑감은주먹","it_쇠고랑을벗은주먹","it_이빠진박도","it_적루","it_참나무장봉","it_천무린의검","it_해진무명옷","it_흑철검","it_흑철권갑","it_흑철도","it_흑철비도","it_흑철창","lo_까만환약","lo_번호패","lo_소문장부","lo_쇳똥검집","lo_순찰장부사본","lo_암천처방전","lo_약방열쇠","lo_영자위패","lo_조장패","lo_증세장부","lo_탁노인의망치","lo_화로밑쇳똥","mg_armory","mg_cross","mg_dongi","mg_end","mg_gate","mg_jail","mg_job","mg_prologue","mg_wall","mm_뇌정결","mm_능허보","mm_독막결","mm_독영보","mm_만독장","mm_무극파천검","mm_무형태허심결","mm_반산수","mm_백수행","mm_유수결","mm_천마군림보","mm_천마낙일검","mm_천안결","mm_칠점매화침","mm_태초운기경","mm_현무진기","mm_혼돈천마장","mm_혼돈호신강","mm_흑룡단악도","mm_흑룡비린","mm_흑룡쇄산권","mm_흑룡참검","mm_흑룡탐주창","mm_흑영보중급","rk_1","rk_2","rk_2_1","rk_2_2","rk_2_3","rk_3","rk_4"];/*MG_IMG_END*/
+function imgSrc(k){return 'img/'+k+(MG_IMG.includes(k)?'.webp':'.jpg');}
+/* 마교 삽화(웹툰 그림체, 주인공은 그리지 않는다)는 ART와 상관없이 늘 쓴다: e_사건 · mg_화면 · rk_경지 · it_/mm_/lo_ 카드 */
+const IMG_READY=(ART?IMG_ALL:IMG_ALL.filter(k=>k==='map'||k.startsWith('ui_'))).concat(MG_IMG);
 /* 같은 장면이라도 문파와 병기에 따라 그림이 다르다: 키_문파_병기 → 키_문파 → 키_병기 → 키 순서로 찾는다 */
 function imgKey(key){if(!key)return null;
   const tryK=k=>{const f=s&&s.fac,w=s&&s.weapon;for(const c of [f&&w&&`${k}_${f}_${w}`,f&&`${k}_${f}`,w&&`${k}_${w}`,k])if(c&&IMG_READY.includes(c))return c;return null;};
   const a=typeof ILLALT!=='undefined'&&ILLALT[key];return tryK(key)||(a&&tryK(a))||a||key;}
 /* 아이템·비급 그림: 이름으로 img/키.jpg를 찾는다(앞쪽이 먼저 맞는다) */
-const ITEMIMG=[['하북 고도의 칼집','it_c_sheath'],['하북 고도','it_w_hebei'],['이 빠진 박도','it_w_dao0'],['곧은 박도','it_w_dao2'],['참나무 장봉','it_w_staff0'],['쇠고리 장봉','it_w_staff2'],['무명천 권대','it_w_fist0'],['쇠 박힌 권갑','it_w_fist2'],
+const ITEMIMG=[['=녹슨 철검','it_녹슨철검'],['이 빠진 박도','it_이빠진박도'],['참나무 장봉','it_참나무장봉'],['무명천 권대','it_무명천권대'],['녹슨 비도','it_녹슨비도'],['흑철 권갑','it_흑철권갑'],['흑철 비도','it_흑철비도'],['흑철검','it_흑철검'],['흑철도','it_흑철도'],['흑철창','it_흑철창'],['소교주가 쓰다 물린 검','it_소교주가쓰다물린검'],['독에 전 무명 장갑','it_독에전무명장갑'],['적루','it_적루'],['쇠고랑을 벗은','it_쇠고랑을벗은주먹'],['쇠고랑 감은','it_쇠고랑감은주먹'],['천무린의 검','it_천무린의검'],['감목의 철검','it_감목의철검'],['=해진 무명옷','it_해진무명옷'],['소교주의 비무복','it_소교주의비무복'],['흑룡참검','mm_흑룡참검'],['흑룡단악도','mm_흑룡단악도'],['흑룡탐주창','mm_흑룡탐주창'],['흑룡쇄산권','mm_흑룡쇄산권'],['흑룡비린','mm_흑룡비린'],['철벽흑막','mm_철벽흑막'],['흑영보 중급','mm_흑영보중급'],['천마낙일검','mm_천마낙일검'],['천마군림보','mm_천마군림보'],['혼돈호신강','mm_혼돈호신강'],['혼돈천마장','mm_혼돈천마장'],['칠점매화침','mm_칠점매화침'],['독영보','mm_독영보'],['독막결','mm_독막결'],['만독장','mm_만독장'],['무형태허심결','mm_무형태허심결'],['무극파천검','mm_무극파천검'],['뇌정결','mm_뇌정결'],['현무진기','mm_현무진기'],['능허보','mm_능허보'],['천안결','mm_천안결'],['태초운기경','mm_태초운기경'],['반산수','mm_반산수'],['백수행','mm_백수행'],['유수결','mm_유수결'],['번호패','lo_번호패'],['소문 장부','lo_소문장부'],['순찰 장부','lo_순찰장부사본'],['조장 패','lo_조장패'],['영자위 패','lo_영자위패'],['까만 환약','lo_까만환약'],['약방 열쇠','lo_약방열쇠'],['약상의 처방전','lo_암천처방전'],['증세 장부','lo_증세장부'],['탁 노인의 망치','lo_탁노인의망치'],['쇳똥 검집','lo_쇳똥검집'],['화로 밑의 쇳똥','lo_화로밑쇳똥'],['하북 고도의 칼집','it_c_sheath'],['하북 고도','it_w_hebei'],['이 빠진 박도','it_w_dao0'],['곧은 박도','it_w_dao2'],['참나무 장봉','it_w_staff0'],['쇠고리 장봉','it_w_staff2'],['무명천 권대','it_w_fist0'],['쇠 박힌 권갑','it_w_fist2'],
   ['폐철 속 숨은 명철','it_w_meteor'],['쓸 만한 폐철','it_w_scrap'],['박도','it_w_daoF'],['장봉','it_w_staffF'],['권갑','it_w_fistF'],['해진 무명옷','it_a_robe'],['멧돼지 가죽','it_a_boar'],['가죽 조끼','it_a_vest'],
   ['금린 비늘','it_c_carp'],['모란 매듭','it_c_peony'],['흑철패','it_c_amcheon'],
   ['=복호권','mn_bokho'],['=금강수','mn_geumgang'],['=연화보','mn_yeonhwa'],['=유운수','mn_yuun'],['=걸개봉법 중급','mn_geolbong'],['=걸개장법 중급','mn_geoljang'],['=화자심법 중급','mn_hwaja'],['=취팔선보 중급','mn_chwipal'],
@@ -853,9 +878,9 @@ function itemSketch(name){
     c:'<path class="t" d="M50 10v18"/><circle class="t" cx="50" cy="44" r="15"/><circle class="t" cx="50" cy="44" r="6"/><path class="r" d="M46 60h8l2 8H44z"/><path class="t" d="M46 68l-2 20M50 68v22M54 68l2 20"/>',
     m:'<path class="n" d="M26 16h46v70H26z"/><path class="p" d="M34 22h16v40H34z"/><path class="l" d="M68 22v58M26 30h4M26 44h4M26 58h4M26 72h4"/><path class="r" d="M56 66h10v10H56z"/>'}[k];
   return `<svg class="itsk" viewBox="0 0 100 100" role="img" aria-label="${name}"><rect class="bg" width="100" height="100"/><ellipse class="w" cx="52" cy="54" rx="36" ry="30"/>${body}</svg>`;}
-function itemCard(name,label){if(!name)return '';const k=itemImg(name);return `<figure class="itcard">${k?`<img src="img/${k}.jpg" alt="${name}" loading="lazy">`:itemSketch(name)}<figcaption><i>${label||'얻음'}</i>${name}</figcaption></figure>`;}
+function itemCard(name,label){if(!name)return '';const k=itemImg(name);return `<figure class="itcard">${k?`<img src="${imgSrc(k)}" alt="${name}" loading="lazy">`:itemSketch(name)}<figcaption><i>${label||'얻음'}</i>${name}</figcaption></figure>`;}
 function addIll(key,opt){if(!key)return;key=imgKey(key);const d=document.createElement('div');d.className='ill';
-  if(IMG_READY.includes(key)){const im=document.createElement('img');im.src=`img/${key}.jpg`;im.alt=(opt&&opt.alt)||'장면 삽화';d.append(im);}
+  if(IMG_READY.includes(key)){const im=document.createElement('img');im.src=imgSrc(key);if(MG_IMG.includes(key))d.className='ill mgp';im.alt=(opt&&opt.alt)||'장면 삽화';d.append(im);}
   else d.innerHTML=illus(key,opt||{});story.append(d);return d;}
 function pickedBox(t){const d=document.createElement('div');d.className='pk';d.innerHTML='<b>택(擇)</b><span></span>';d.querySelector('span').textContent=t;story.append(d);return d;}
 function setChoices(opts){pageReset();chEl.innerHTML='';chEl.classList.remove('inbattle');chEl.scrollTop=0;opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(o.cls?' '+o.cls:'');b.id='opt'+i;
@@ -864,13 +889,17 @@ function setChoices(opts){pageReset();chEl.innerHTML='';chEl.classList.remove('i
   tt.append(document.createTextNode(o.t));
   if(o.sub){const sm=document.createElement('small');sm.textContent=o.sub;tt.append(sm);}
   if(o.dis){b.disabled=true;}b.addEventListener('click',()=>{if(b.disabled)return;(b.parentNode||chEl).querySelectorAll('button').forEach(x=>x.disabled=true);lastPick=o.t;o.on();});chEl.append(b);});backLink();syncDock();pageFlow();try{twStart();}catch(e){}}
-function scene(title,sub,text,opts,ill,illOpt){story.innerHTML='';chEl.innerHTML='';head(title,sub);if(ill&&illDue(illOpt))addIll(ill,illOpt);addText(text);setChoices(opts||[]);window.scrollTo({top:0});renderStatus();}
+const MG_TITLE={'서장(序章)':'mg_prologue','동이마을':'mg_dongi','갈림길':'mg_cross','십만대산(十萬大山)':'mg_gate','잡역 배치':'mg_job','백인관 무기고':'mg_armory','백인관 졸업':'mg_end','길의 끝':'mg_end'};
+function mgTitleKey(t){if(s&&s.fac&&s.fac!=='마교')return null;let k=MG_TITLE[t];if(t==='길의 끝'&&s&&(s.route==='r6'||s.route==='r6b'))k='mg_jail';if(!k&&s&&s.fac==='마교'&&/의 벽$/.test(t))k='mg_wall';return k&&MG_IMG.includes(k)?k:null;}
+function scene(title,sub,text,opts,ill,illOpt){story.innerHTML='';chEl.innerHTML='';head(title,sub);{const mk=mgTitleKey(title);if(mk){ill=mk;illOpt=Object.assign({},illOpt||{},{must:1});}else if(ill&&s&&s.fac==='마교'&&MG_IMG.includes(ill))illOpt=Object.assign({},illOpt||{},{must:1});}if(ill&&illDue(illOpt))addIll(ill,illOpt);addText(text);setChoices(opts||[]);window.scrollTo({top:0});renderStatus();}
 function picked(t){chEl.innerHTML='';syncDock();const d=document.createElement('div');d.className='picked';d.textContent=t;story.append(d);return d;}
 /* 얻은 것과 잃은 것: 결과 화면 맨 아래 장부 */
 function showNotes(force,to){try{comboCheck();}catch(e){}if(!notes.length&&!force)return;
   const gain=[],loss=[],etc=[];
   /* 새로 얻은 장비와 비급은 그림 카드로 먼저 보여 준다 */
-  const cards=notes.filter(n=>n[3]).map(n=>itemCard(n[3])).join('');
+  let cards=notes.filter(n=>n[3]).map(n=>itemCard(n[3])).join('');
+  if(s&&s.fac==='마교'){try{const L=loreOn(LORE_IT).map(x=>fn(x.n));if(!s._lore)s._lore=L.slice();else{const nw=L.filter(n=>!s._lore.includes(n));nw.forEach(n=>s._lore.push(n));cards+=nw.map(n=>itemCard(n,'지님')).join('');}}catch(e){}
+    if(notes.some(n=>n[0]==='경지'&&/올랐다|이르렀다|달성/.test(String(n[1]))))try{mgRankCut(to||story);}catch(e){}}
   if(cards){const cw=document.createElement('div');cw.className='itcards';cw.innerHTML=cards;(to||story).append(cw);}
   /* 같은 수치는 한 줄로 합친다: 한 화면에서 같은 것을 얻고 잃는 일이 겹쳐 보이지 않게 */
   const net=new Map();notes.forEach(([k,v,u])=>{if(typeof v==='number'){const o=net.get(k)||{v:0,u};o.v+=v;net.set(k,o);}});
@@ -56268,7 +56297,7 @@ function play(id){rvAttach(EV[id]);{const _rl=ripDue(id);if(_rl.length)return ri
   const opts=ev.ch.filter(c=>!c.req||c.req()).map(c=>({t:(c.req&&/s\.fame/.test(String(c.req))?'〔이름값〕 ':'')+fn(c.t),tag:(c.sys||c.rv)?['sysn',(c.sys?fn(c.sys)+(c.rv?' · ':''):'')+(c.rv?'판정':'')]:undefined,on:()=>resolve(ev,c)}));
   if(!opts.length){const c0={t:'지금은 할 수 있는 일이 없어 발길을 돌린다',r:'가진 것도 방법도 마땅치 않아, 이번에는 그대로 발길을 돌렸다.'};opts.push({t:c0.t,on:()=>resolve(ev,c0)});}
   if(!ev.night)markDusk(txt);
-  scene(fn(ev.title),`${s.day}일째 · ${slotName()} · ${placeName()}`,txt,opts,fn(ILLMAP[id])||({문파:'home',성내:'street',야외:'field'})[s.loc],{id,foe:fn(ILLFOE[id]),must:keyScene(id)});sysAsk();
+  scene(fn(ev.title),`${s.day}일째 · ${slotName()} · ${placeName()}`,txt,opts,(s.fac==='마교'&&MG_IMG.includes('e_'+id)?'e_'+id:0)||fn(ILLMAP[id])||({문파:'home',성내:'street',야외:'field'})[s.loc],{id,foe:fn(ILLFOE[id]),must:keyScene(id)});sysAsk();
 }
 /* 선택의 결과는 따로 한 화면: 고른 행동, 그 결과, 얻은 것과 잃은 것. 다음 이야기는 버튼을 눌러야 넘어간다 */
 /* 결과 글이 해 질 녘까지 이어지면 다음 사건은 해질녘에 연다 */
@@ -57141,8 +57170,14 @@ function gearEff(slot){const g=(s.gear&&s.gear[slot])||0;
 function gearRow(slot,label){const g=(s.gear&&s.gear[slot])||0,nm=s.gname[slot];if(slot==='c'&&!g)return `<dt>${label}</dt><dd>없음</dd>`;
   const d=itemDesc(nm);return `<dt>${label}</dt><dd><b>${nm}</b> · ${GRADES[g]}${d?`<br><small>${d}</small>`:''}<br><small class="eff">이점 · ${gearEff(slot)}</small></dd>`;}
 function gearRowsHTML(){return gearRow('w','병기')+gearRow('a','방어구')+gearRow('c','장신구');}
+/* 경지가 오르면 컷신: 경지마다 다른 그림, 높을수록 더 크게 흔들고 번쩍인다 */
+function rkKey(){const r=s.realm||0,st=s.stage||0;if(r>=4)return ['rk_4',7];if(r===3)return ['rk_3',6];if(r===2)return st?['rk_2_'+Math.min(st,3),2+Math.min(st,3)]:['rk_2',2];return ['rk_1',1];}
+function mgRankCut(to){const [k,lv]=rkKey();if(!MG_IMG.includes(k))return;const nm=rName();
+  const d=document.createElement('div');d.className='ill rkcut rkL'+lv;d.innerHTML=`<img src="${imgSrc(k)}" alt="경지 상승"><div class="rkcap"><small>경지</small><b></b></div>`;d.querySelector('b').textContent=nm;to.prepend(d);
+  const o=document.createElement('div');o.className='rkover rkL'+lv;o.innerHTML=`<div class="rkfx"></div><img src="${imgSrc(k)}" alt=""><div class="rkcap"><small>${lv>=6?'벽을 넘었다':'경지가 오른다'}</small><b></b><i>눌러서 닫기</i></div>`;o.querySelector('b').textContent=nm;
+  const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),400);};o.addEventListener('click',close);document.body.append(o);setTimeout(close,2600+lv*700);try{if(navigator.vibrate&&lv>=3)navigator.vibrate(lv>=6?[80,60,200]:[60]);}catch(e){}}
 function loreItemsHTML(){if(!s||s.fac!=='마교')return '';const L=loreOn(LORE_IT);if(!L.length)return '';
-  return `<h4>지닌 물건</h4><dl class="rows">${L.map(x=>`<dt>물건</dt><dd><b>${fn(x.n)}</b><br><small>${fn(x.d)}</small>${x.e?`<br><small class="eff">이점 · ${fn(x.e)}</small>`:''}</dd>`).join('')}</dl>`;}
+  return `<h4>지닌 물건</h4><div class="itcards sm">${L.map(x=>itemCard(fn(x.n),'지님')).join('')}${(s.gy||[]).map(id=>itemCard(fn(GYK[id].n),'비급')).join('')}</div><dl class="rows">${L.map(x=>`<dt>물건</dt><dd><b>${fn(x.n)}</b><br><small>${fn(x.d)}</small>${x.e?`<br><small class="eff">이점 · ${fn(x.e)}</small>`:''}</dd>`).join('')}</dl>`;}
 /* 행장의 기술 줄: 이름 옆에 지금 효과를 한 줄로 */
 function skEffLine(n){const L=skL(n.id);if(L<=0||n.k==='up')return '';return n.et?n.et(L):(SKEFF[n.k]?SKEFF[n.k](L):'');}
 /* 등급을 낮추어서라도 바꿔 차는 일(검을 내려놓는다 등)에 쓴다 */
