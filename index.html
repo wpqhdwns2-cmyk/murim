@@ -62528,7 +62528,7 @@ function finalEnd(cause){wipe();setTime('night');
 
 /* ===================== 시작 흐름 ===================== */
 function title(){HIST=[];PRE=[];setTime('day');s=null;$('#hdr').hidden=true;story.innerHTML='';chEl.innerHTML='';
-  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">백인관 시험판 · 33판</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
+  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">백인관 시험판 · 34판</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
   const sv=loadSave();const opts=[{t:'새로 시작한다',on:()=>{wipe();s=newState();prologue();}},{t:'서장을 건너뛰고 시작한다',sub:'동이마을 · 갈림길 · 관문 앞을 건너뛰고 백인관 무기고에서 병기부터 고릅니다',on:()=>introSkipGo()}];
   if(sv&&sv.fac)opts.push({t:'이어서 한다',sub:`${FAC[sv.fac].name} · ${sv.realm>=2?REALMS[sv.realm]+' '+STAGES[sv.stage||0]:REALMS[sv.realm]} · ${regOf(sv.fac)} ${sv.day}일째`,on:()=>{s=sv;resume();}});
   if(bmGot().length)opts.push({t:'비문(碑文)을 본다',sub:`모은 조각 ${bmGot().length} / ${BIMUN.length}`,on:()=>bimunScreen()});
@@ -66750,17 +66750,18 @@ function lvSync(){if(!s||!lvOn())return;lvCostSync();stInit();
      box.querySelectorAll('.sk[data-id]').forEach(el=>{const n=skList().find(x=>x.id===el.dataset.id);if(!n)return;const t=stReqLine(n);if(t){const p=document.createElement('p');p.className='skp streq';p.textContent=t;const b=el.querySelector('.skbtn');if(b)el.insertBefore(p,b);else el.append(p);}});
      const cap=stCap();const tr=traitOn(),trNo=TRAITS.filter(t=>!tr.includes(t));
      const rows=ST_KEYS.map(k=>{const v=stv(k),b=stb(k),full=v>=cap;return `<div class="strow"><span class="stn">${ST[k].n}</span><b>${v}</b><span class="ste">${ST[k].d}${b?' · '+ST[k].ef(b):''}</span>${full?'<span class="stmax">상한</span>':s.stp>0?`<button type="button" class="stbtn" data-st="${k}" aria-label="${ST[k].n} 올리기">+1</button>`:''}</div>`;}).join('');
-     const html=`<div class="lvbox"><div class="lvh"><b>레벨 ${P.lv}</b><span>${REALMS[s.realm]}은 레벨 ${R[0]}~${R[1]}${(s.realm||0)>=2&&P.cap<R[1]?` · 지금 단계는 ${P.cap}까지`:''}</span></div>
+     const html=`<div class="lvbox lvtop"><div class="lvh"><b>레벨 ${P.lv}</b><span>${REALMS[s.realm]}은 레벨 ${R[0]}~${R[1]}${(s.realm||0)>=2&&P.cap<R[1]?` · 지금 단계는 ${P.cap}까지`:''}</span></div>
        <div class="lvbar"><i style="width:${P.atCap?100:Math.max(0,Math.min(100,P.cur/(P.need||1)*100))}%"></i></div>
        <p class="sklegend">${P.atCap?`내공이 레벨 ${P.cap}의 한계까지 찼다${P.bank?` · 묵힌 내공 ${P.bank}(승급하면 한꺼번에 들어온다)`:''}`:`내공 ${P.cur}/${P.need} · 다음 레벨까지 ${Math.max(0,P.need-P.cur)}`}</p>
-       ${c?`<p class="sklegend lvpromo">${c.to} 승급 조건 · ${c.txt}</p>`:''}
-       <div class="sphead"><span>남은 능력 점수</span><b>${s.stp||0}</b></div>${rows}
+       ${c?`<p class="sklegend lvpromo">${c.to} 승급 조건 · ${c.txt}</p>`:''}</div>
+       <div class="lvbox lvst"><div class="sphead"><span>남은 능력 점수</span><b>${s.stp||0}</b></div>${rows}
        <p class="sklegend">능력은 ${REALMS[s.realm]}에서 ${cap}까지 올릴 수 있다 · 한 번 올린 능력은 되돌릴 수 없다</p>
        <h4>기질(氣質) · 능력이 여는 특성</h4>
        ${tr.length?tr.map(t=>`<p class="trt on"><b>${t.n}</b> ${t.t}${t.tg?` · 꼬리표 ${t.tg}`:''}</p>`).join(''):'<p class="sklegend">아직 열린 기질이 없다</p>'}
        ${trNo.map(t=>`<p class="trt"><b>${t.n}</b> ${t.q} · ${t.t}${t.tg?` · 꼬리표 ${t.tg}`:''}</p>`).join('')}</div>`;
      const anchor=box.querySelector('.sphead');if(anchor)anchor.insertAdjacentHTML('beforebegin',html);
-     box.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>stUp(b.dataset.st)));if(!focus)box.scrollTop=0;}catch(e){}};
+     box.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{_skTab='st';stUp(b.dataset.st);}));
+     try{skWeb(box,focus);}catch(e){console.error(e);}if(!focus)box.scrollTop=0;}catch(e){}};
  const _hx=hudExtra;hudExtra=function(add){_hx(add);};
 }
 function lvStyle(){if(document.getElementById('lvCss'))return;const st=document.createElement('style');st.id='lvCss';
@@ -66779,6 +66780,128 @@ function lvAuto(){if(!s||!lvOn())return;stInit();let g=0;
   g=0;while(s.sp>0&&g++<60){const c=skList().filter(n=>skCan(n)[0]);if(!c.length)break;const n=c[Math.floor(Math.random()*c.length)];
     s.sp-=LV_COST[skL(n.id)+1];s.sk[n.id]=skL(n.id)+1;if(n.mid){const M=mgMids();if(!M.includes(n.mid))M.push(n.mid);}}
   traitCheck();checkGate();}
+
+/* ===================== 34판 · 거미줄 기술 창 =====================
+   기술 창을 열면 무공이 거미줄 모양으로 펼쳐진다. 아직 열리지 않은 무공은 이름이 ???로 나오고,
+   마디를 누르면 그 아래에 풀이가 나온다. 능력과 기질은 둘째 갈피로 옮겼다. */
+let _skTab='web',_skSel=null;
+const SKW={W:360,H:350,cx:180,cy:200,r0:21,rMin:72,rMax:172};
+/* 이름이 드러나는 무공: 익혔거나, 기연으로 얻었거나, 선행과 경지가 다 찬 것 */
+function skSeen(n){if(!n)return false;if(skL(n.id)>0||n.gy)return true;if(n.k==='up')return false;
+  if((s.realm||0)<(TIER_REALM[n.tier]||0))return false;return (n.pre||[]).every(([id,lv])=>skL(id)>=lv);}
+function skMask(all,txt){let o=String(txt||'');all.filter(n=>!skSeen(n)).sort((a,b)=>b.n.length-a.n.length).forEach(n=>{o=o.split(n.n).join('???');});return o;}
+function skTypeCh(n){const t=n.typ||{sim:'심법',msim:'심법',bo:'보법',eva:'보법',up:'비전',gsim:'심법',geva:'보법'}[n.k]||'무공';return n.gy?'연':t==='심법'?'심':t==='보법'?'보':t==='비전'?'비':t==='비기'?'비':'무';}
+/* 마디 자리: 기초는 안쪽 고리에 고르게, 그 밖은 선행 마디들의 가운데 방향으로 한 고리 바깥에 */
+function skWebPos(all){const P={},D=Math.PI/180;const base=all.filter(n=>!n.gy&&n.tier===0&&!(n.pre||[]).length);
+  const rest=all.filter(n=>!base.includes(n));const maxT=Math.max(1,...all.map(n=>n.gy?1:n.tier||0));
+  const rad=t=>SKW.rMin+(SKW.rMax-SKW.rMin)*(maxT?t/maxT:0);
+  base.forEach((n,i)=>{P[n.id]={a:-90+(base.length-1-i)*360/base.length,r:rad(0)};});
+  let left=rest.filter(n=>!n.gy&&(n.pre||[]).length),guard=0;
+  while(left.length&&guard++<8){left=left.filter(n=>{const ps=n.pre.map(([id])=>P[id]).filter(Boolean);if(ps.length<n.pre.length&&guard<8)return true;
+      if(!ps.length)return true;let x=0,y=0;ps.forEach(p=>{x+=Math.cos(p.a*D);y+=Math.sin(p.a*D);});
+      P[n.id]={a:Math.atan2(y,x)/D,r:rad(Math.max(1,n.tier||1))};return false;});}
+  /* 같은 고리에서 너무 붙은 마디는 벌린다 */
+  const rings={};Object.keys(P).forEach(id=>{const k=Math.round(P[id].r);(rings[k]=rings[k]||[]).push(id);});
+  Object.keys(rings).forEach(k=>{const ids=rings[k];if(ids.length<2)return;const min=Math.min(60,2*Math.asin(Math.min(1,27/k))/D+4);
+    for(let it=0;it<12;it++){ids.sort((a,b)=>P[a].a-P[b].a);let moved=false;for(let i=0;i<ids.length;i++){const a=P[ids[i]],b=P[ids[(i+1)%ids.length]];
+        let d=b.a-a.a;if(i===ids.length-1)d+=360;if(d<min-.01){const h=(min-d)/2;a.a-=h;b.a+=h;moved=true;}}if(!moved)break;}});
+  /* 선행이 없는 바깥 무공(기연 등)은 빈 방향에 놓는다 */
+  const xy=p=>[SKW.cx+p.r*Math.cos(p.a*D),SKW.cy+p.r*Math.sin(p.a*D)];
+  rest.filter(n=>!P[n.id]).forEach(n=>{let best=null,bd=-1;[rad(.5),rad(1),rad(1.5)].forEach(r=>{for(let a=90;a<450;a+=15){const c=[SKW.cx+r*Math.cos(a*D),SKW.cy+r*Math.sin(a*D)];
+        if(c[0]<34||c[0]>SKW.W-34||c[1]<26||c[1]>SKW.H-36)continue;
+        let d=1e9;Object.values(P).forEach(p=>{const q=xy(p);d=Math.min(d,Math.hypot(q[0]-c[0],q[1]-c[1]));
+          if(Math.abs(Math.cos(p.a*D))<.26&&Math.sin(p.a*D)<0)d=Math.min(d,Math.hypot(q[0]-52-c[0],q[1]-c[1])+8);});if(d>bd+.5){bd=d;best={a:a>180?a-360:a,r:r,free:1};}}});
+    P[n.id]=best||{a:90,r:rad(.5),free:1};});
+  Object.keys(P).forEach(id=>{const q=xy(P[id]);P[id].x=Math.round(q[0]*10)/10;P[id].y=Math.round(q[1]*10)/10;});return P;}
+function skWebSvg(all,P,sel){const D=Math.PI/180,C=SKW,f=v=>Math.round(v*10)/10;let o='';
+  /* 거미줄 바탕: 바퀴살 열두 가닥과 안으로 처진 고리 */
+  const rr=[42,C.rMin,C.rMin+25,C.rMin+50,C.rMin+75,C.rMax,C.rMax+22];let bg='';
+  for(let a=0;a<360;a+=30)bg+=`<line class="wt" x1="${f(C.cx+C.r0*Math.cos(a*D))}" y1="${f(C.cy+C.r0*Math.sin(a*D))}" x2="${f(C.cx+(C.rMax+34)*Math.cos(a*D))}" y2="${f(C.cy+(C.rMax+34)*Math.sin(a*D))}"/>`;
+  rr.forEach(r=>{let d='';for(let a=0;a<360;a+=30){const x0=C.cx+r*Math.cos(a*D),y0=C.cy+r*Math.sin(a*D),m=(a+15)*D,x1=C.cx+r*Math.cos((a+30)*D),y1=C.cy+r*Math.sin((a+30)*D);
+      d+=`${a?'':`M${f(x0)} ${f(y0)}`}Q${f(C.cx+r*.9*Math.cos(m))} ${f(C.cy+r*.9*Math.sin(m))} ${f(x1)} ${f(y1)}`;}bg+=`<path class="wt" d="${d}"/>`;});
+  o+=`<defs><radialGradient id="skwFade" gradientUnits="userSpaceOnUse" cx="${C.cx}" cy="${C.cy}" r="${C.rMax+34}"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><linearGradient id="skwFadeB" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="skwMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${C.W}" height="${C.H}"><rect width="${C.W}" height="${C.H}" fill="url(#skwFade)"/><rect width="${C.W}" height="${C.H}" fill="url(#skwFadeB)"/></mask></defs><g mask="url(#skwMask)">${bg}</g>`;
+  /* 줄: 선행 → 무공 */
+  all.forEach(n=>{const p=P[n.id];if(!p)return;const pre=(n.pre||[]).filter(([id])=>P[id]);
+    if(!pre.length){o+=`<line class="we ${p.free?'free':skL(n.id)>0?'on':''}" x1="${C.cx}" y1="${C.cy}" x2="${p.x}" y2="${p.y}"/>`;return;}
+    pre.forEach(([id,lv])=>{const q=P[id],ok=skL(id)>=lv;o+=`<line class="we ${ok?'on':''}" x1="${q.x}" y1="${q.y}" x2="${p.x}" y2="${p.y}"/>`;});});
+  o+=`<circle class="wh" cx="${C.cx}" cy="${C.cy}" r="${C.r0}"/><text class="wht" x="${C.cx}" y="${C.cy+5}">${s.weapon||'무'}</text>`;
+  /* 마디 */
+  all.forEach(n=>{const p=P[n.id];if(!p)return;const L=skL(n.id),seen=skSeen(n),[ok]=skCan(n),r=n.tier===0&&!n.gy?19:17;
+    const st=L>0?(ok?'got upg':'got'):seen?(ok?'can':'open'):'hid';const nm=seen?n.n:'???';const ca=Math.cos(p.a*D),sa=Math.sin(p.a*D);
+    let seg='';if(L>0){let da='';for(let i=0;i<L;i++)da+='16 4 ';seg=`<circle class="wp0" cx="${p.x}" cy="${p.y}" r="${r+4}" pathLength="100" stroke-dasharray="16 4" transform="rotate(-90 ${p.x} ${p.y})"/><circle class="wp1" cx="${p.x}" cy="${p.y}" r="${r+4}" pathLength="100" stroke-dasharray="${da}0 100" transform="rotate(-90 ${p.x} ${p.y})"/>`;}
+    const side=Math.abs(ca)<.26&&sa<0;const g=L>0?5:2;
+    const lx=side?p.x-r-g-5:ca>.3?p.x+r:ca<-.3?p.x-r:p.x,ly=side?p.y+4:p.y+r+g+11,anc=side||ca>.3?'end':ca<-.3?'start':'middle';
+    o+=`<g class="wn ${st}${sel===n.id?' sel':''}${n.gy?' gy':''}" data-n="${n.id}" role="button" tabindex="0" aria-label="${nm}${L>0?' · '+LV[L]:seen?'':' · 아직 열리지 않은 무공'}">
+      <circle class="wsel" cx="${p.x}" cy="${p.y}" r="${r+8}"/>${seg}<circle class="wc" cx="${p.x}" cy="${p.y}" r="${r}"/>
+      <text class="wi" x="${p.x}" y="${p.y+5}">${seen?skTypeCh(n):'?'}</text><text class="wname" x="${f(lx)}" y="${f(ly)}" text-anchor="${anc}">${nm}</text>
+      <circle class="wtap" cx="${p.x}" cy="${p.y}" r="${r+11}"/></g>`;});
+  return `<svg class="skweb" viewBox="0 0 ${C.W} ${C.H}" role="group" aria-label="무공의 줄기">${o}</svg>`;}
+/* 아직 열리지 않은 무공의 풀이 */
+function skHidCard(all,n){const typ=n.typ||{sim:'심법',msim:'심법',bo:'보법',eva:'보법',up:'비전'}[n.k]||'무공';const el=document.createElement('div');el.className='sk locked';el.dataset.id=n.id;
+  const conds=(n.pre||[]).map(([id,lv])=>{const p=all.find(x=>x.id===id);return `<span class="${skL(id)>=lv?'ok':''}">${p?(skSeen(p)?p.n:'???'):id} ${LV[lv]}</span>`;});
+  const need=TIER_REALM[n.tier]||0;if(need>0)conds.push(`<span class="${(s.realm||0)>=need?'ok':''}">${REALMS[need]}부터</span>`);
+  const why=n.k==='up'?skMask(all,skCan(n)[1]||''):'';
+  el.innerHTML=`<div class="skh"><span class="skt">${typ}</span><b>???</b><span class="skl">미지</span></div>
+    <p class="skd">아직 열리지 않은 무공이다. 조건을 채우면 이름과 내용이 드러난다.</p>
+    ${conds.length?`<p class="skp">여는 조건 · ${conds.join(' ')}</p>`:''}${why?`<div class="skbtn no">${why}</div>`:''}`;return el;}
+function skWebPick(box,all,cards,id){const n=all.find(x=>x.id===id);if(!n)return;_skSel=id;const det=box.querySelector('.skdet');if(!det)return;
+  box.querySelectorAll('.wn').forEach(g=>g.classList.toggle('sel',g.dataset.n===id));
+  det.innerHTML='';det.append(skSeen(n)&&cards[id]?cards[id]:skHidCard(all,n));}
+function skWeb(box,focus){skWebStyle();const all=skList();const cards={};
+  box.querySelectorAll('.sk[data-id]').forEach(el=>{cards[el.dataset.id]=el;});
+  /* 다른 무공의 이름이 새는 줄(선행 · 다음에 열리는 것)을 가린다 */
+  Object.values(cards).forEach(el=>{el.classList.remove('hi');el.querySelectorAll('.skn,.skp:not(.streq) span,.skbtn.no').forEach(p=>{const m=skMask(all,p.textContent);if(m!==p.textContent)p.textContent=m;});});
+  /* 옛 목록(층별 카드)을 걷는다 */
+  const lore=[];box.querySelectorAll('.sknodes').forEach(g=>{const h=g.previousElementSibling;if(g.querySelector('.sk.lore')){if(h&&h.tagName==='H4')lore.push(h);lore.push(g);return;}
+    if(h&&h.tagName==='H4')h.remove();g.remove();});box.querySelectorAll('.skarrow').forEach(e=>e.remove());
+  const legends=[...box.querySelectorAll(':scope > .sklegend')];const sph=box.querySelector(':scope > .sphead');if(sph)sph.remove();
+  const top=box.querySelector('.lvtop'),stb_=box.querySelector('.lvst'),foot=box.querySelector('.sbtns');
+  if(focus&&all.some(n=>n.id===focus)){_skTab='web';_skSel=focus;}
+  if(!_skSel||!all.some(n=>n.id===_skSel))_skSel=(all.find(n=>n.id==='mu')||all[0]).id;
+  const P=skWebPos(all);const wrap=document.createElement('div');wrap.className='skw';
+  wrap.innerHTML=`<div class="sktabs" role="tablist"><button type="button" role="tab" data-tab="web">무공${s.sp>0?`<i>${s.sp}</i>`:''}</button><button type="button" role="tab" data-tab="st">레벨 · 능력${s.stp>0?`<i>${s.stp}</i>`:''}</button></div>
+    <div class="skpane" data-pane="web"><div class="skkey"><span><i class="k1"></i>익힌 무공</span><span><i class="k2"></i>익힐 수 있는 무공</span><span><i class="k3"></i>??? 아직 열리지 않음</span></div>
+      ${skWebSvg(all,P,_skSel)}<p class="sklegend skhint">마디를 누르면 풀이가 나온다 · 금빛 테두리는 지금 올릴 수 있다</p><div class="skdet"></div></div>
+    <div class="skpane" data-pane="st"></div>`;
+  box.querySelector('.sub').insertAdjacentElement('afterend',wrap);
+  const pw=wrap.querySelector('[data-pane="web"]'),ps=wrap.querySelector('[data-pane="st"]');
+  lore.forEach(e=>pw.append(e));legends.forEach(e=>pw.append(e));if(top)ps.append(top);if(stb_)ps.append(stb_);
+  const show=t=>{_skTab=t;wrap.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});pw.hidden=t!=='web';ps.hidden=t!=='st';};
+  wrap.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+  wrap.querySelectorAll('.wn').forEach(g=>{const go=()=>{skWebPick(box,all,cards,g.dataset.n);const d=box.querySelector('.skdet');if(d&&d.scrollIntoView)d.scrollIntoView({block:'nearest',behavior:'smooth'});};
+    g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+  skWebPick(box,all,cards,_skSel);show(_skTab==='st'?'st':'web');if(foot)box.append(foot);}
+function skWebStyle(){if(document.getElementById('skwCss'))return;const st=document.createElement('style');st.id='skwCss';
+  st.textContent=`.sktabs{display:flex;gap:0;margin:10px 0 8px;border-bottom:1px solid var(--hair)}
+.sktabs button{flex:1;min-height:42px;font:inherit;font-size:14px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer;touch-action:manipulation}
+.sktabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.sktabs button i{font-style:normal;display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:var(--seal);color:#fff;font-size:11.5px;line-height:18px;font-weight:600}
+.sktabs button:focus-visible,.wn:focus-visible{outline:2px solid var(--goldtext);outline-offset:2px}
+.skpane[hidden]{display:none}.lvbox.lvtop{margin-bottom:4px}.lvbox.lvst{border:0;padding:0;margin-top:0}
+.skkey{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:11.5px;color:var(--muted);margin:2px 2px 0}
+.skkey b{margin-left:auto;font-weight:600;color:var(--ink);font-size:12.5px}
+.skkey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;box-sizing:border-box}
+.skkey{justify-content:center}.skkey .k1{background:var(--ink)}.skkey .k2{border:1.5px solid var(--ink)}.skkey .k3{border:1.5px dashed var(--muted)}
+.skweb{display:block;width:100%;max-width:420px;margin:2px auto 0;height:auto;-webkit-tap-highlight-color:transparent;user-select:none}
+.skweb .wt{fill:none;stroke:var(--hair);stroke-width:.8}
+.skweb .we{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3 4}.skweb .we.on{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:none}.skweb .we.free{stroke:var(--goldtext);stroke-width:1.2;stroke-dasharray:1.5 3.5}
+.skweb text{font-family:inherit;pointer-events:none}.skweb .wi,.skweb .wht{text-anchor:middle}
+.skweb .wh{fill:var(--bg);stroke:var(--sealtext);stroke-width:1.6}.skweb .wht{font-size:14px;fill:var(--sealtext);font-family:var(--display)}
+.wn{cursor:pointer;outline:none}.wn .wtap{fill:transparent;stroke:none}.wn .wsel{fill:none;stroke:none}
+.wn.sel .wsel{stroke:var(--sealtext);stroke-width:1.6}
+.wn .wc{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.wn .wi{font-size:13px;fill:var(--ink);font-family:var(--display)}
+.wn .wname{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round}
+.wn.got .wc{fill:var(--ink)}.wn.got .wi{fill:var(--bg)}.wn.got .wname{font-weight:600}
+.wn .wp0{fill:none;stroke:var(--hair);stroke-width:3}.wn .wp1{fill:none;stroke:var(--sealtext);stroke-width:3}
+.wn.can .wc,.wn.upg .wc{stroke:var(--goldtext);stroke-width:2.2}.wn.can .wi{fill:var(--goldtext)}
+.wn.open .wc{stroke:var(--ink)}
+.wn.hid .wc{stroke:var(--muted);stroke-dasharray:3 3}.wn.hid .wi,.wn.hid .wname{fill:var(--muted)}
+.wn.gy .wc{stroke:var(--goldtext)}.wn.gy.got .wc{fill:var(--goldtext)}
+@media (prefers-reduced-motion:no-preference){.wn.can .wc,.wn.upg .wc{animation:wnCan 1.8s ease-in-out infinite}}
+@keyframes wnCan{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+.skhint{text-align:center;margin:0 0 8px}.skdet{margin:0 0 6px}.skdet .sk{animation:none}
+.skpane .sknodes{margin-bottom:6px}`;document.head.append(st);}
 
 function majoArmory(){PRE.push(majoArmory);setTime('day');
   scene('백인관 무기고','병기를 고르시오',`관문 안쪽에는 백인관의 무기고가 있었는데, 그 안에는 혈겁 때 죽은 교도들이 남기고 간 녹슨 병기들이 산더미처럼 쌓여 있었다.
