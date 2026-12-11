@@ -62528,7 +62528,7 @@ function finalEnd(cause){wipe();setTime('night');
 
 /* ===================== 시작 흐름 ===================== */
 function title(){HIST=[];PRE=[];setTime('day');s=null;$('#hdr').hidden=true;story.innerHTML='';chEl.innerHTML='';
-  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">백인관 시험판 · 34판</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
+  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">백인관 시험판 · 35판</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
   const sv=loadSave();const opts=[{t:'새로 시작한다',on:()=>{wipe();s=newState();prologue();}},{t:'서장을 건너뛰고 시작한다',sub:'동이마을 · 갈림길 · 관문 앞을 건너뛰고 백인관 무기고에서 병기부터 고릅니다',on:()=>introSkipGo()}];
   if(sv&&sv.fac)opts.push({t:'이어서 한다',sub:`${FAC[sv.fac].name} · ${sv.realm>=2?REALMS[sv.realm]+' '+STAGES[sv.stage||0]:REALMS[sv.realm]} · ${regOf(sv.fac)} ${sv.day}일째`,on:()=>{s=sv;resume();}});
   if(bmGot().length)opts.push({t:'비문(碑文)을 본다',sub:`모은 조각 ${bmGot().length} / ${BIMUN.length}`,on:()=>bimunScreen()});
@@ -66781,11 +66781,11 @@ function lvAuto(){if(!s||!lvOn())return;stInit();let g=0;
     s.sp-=LV_COST[skL(n.id)+1];s.sk[n.id]=skL(n.id)+1;if(n.mid){const M=mgMids();if(!M.includes(n.mid))M.push(n.mid);}}
   traitCheck();checkGate();}
 
-/* ===================== 34판 · 거미줄 기술 창 =====================
-   기술 창을 열면 무공이 거미줄 모양으로 펼쳐진다. 아직 열리지 않은 무공은 이름이 ???로 나오고,
+/* ===================== 34판 · 줄기로 펼친 기술 창 (35판: 거미줄 바탕 그림은 뺐다) =====================
+   기술 창을 열면 무공이 가운데에서 바깥으로 줄기를 뻗어 펼쳐진다. 아직 열리지 않은 무공은 이름이 ???로 나오고,
    마디를 누르면 그 아래에 풀이가 나온다. 능력과 기질은 둘째 갈피로 옮겼다. */
 let _skTab='web',_skSel=null;
-const SKW={W:360,H:350,cx:180,cy:200,r0:21,rMin:72,rMax:172};
+const SKW={W:360,H:338,cx:180,cy:200,r0:21,rMin:72,rMax:172};
 /* 이름이 드러나는 무공: 익혔거나, 기연으로 얻었거나, 선행과 경지가 다 찬 것 */
 function skSeen(n){if(!n)return false;if(skL(n.id)>0||n.gy)return true;if(n.k==='up')return false;
   if((s.realm||0)<(TIER_REALM[n.tier]||0))return false;return (n.pre||[]).every(([id,lv])=>skL(id)>=lv);}
@@ -66814,12 +66814,6 @@ function skWebPos(all){const P={},D=Math.PI/180;const base=all.filter(n=>!n.gy&&
     P[n.id]=best||{a:90,r:rad(.5),free:1};});
   Object.keys(P).forEach(id=>{const q=xy(P[id]);P[id].x=Math.round(q[0]*10)/10;P[id].y=Math.round(q[1]*10)/10;});return P;}
 function skWebSvg(all,P,sel){const D=Math.PI/180,C=SKW,f=v=>Math.round(v*10)/10;let o='';
-  /* 거미줄 바탕: 바퀴살 열두 가닥과 안으로 처진 고리 */
-  const rr=[42,C.rMin,C.rMin+25,C.rMin+50,C.rMin+75,C.rMax,C.rMax+22];let bg='';
-  for(let a=0;a<360;a+=30)bg+=`<line class="wt" x1="${f(C.cx+C.r0*Math.cos(a*D))}" y1="${f(C.cy+C.r0*Math.sin(a*D))}" x2="${f(C.cx+(C.rMax+34)*Math.cos(a*D))}" y2="${f(C.cy+(C.rMax+34)*Math.sin(a*D))}"/>`;
-  rr.forEach(r=>{let d='';for(let a=0;a<360;a+=30){const x0=C.cx+r*Math.cos(a*D),y0=C.cy+r*Math.sin(a*D),m=(a+15)*D,x1=C.cx+r*Math.cos((a+30)*D),y1=C.cy+r*Math.sin((a+30)*D);
-      d+=`${a?'':`M${f(x0)} ${f(y0)}`}Q${f(C.cx+r*.9*Math.cos(m))} ${f(C.cy+r*.9*Math.sin(m))} ${f(x1)} ${f(y1)}`;}bg+=`<path class="wt" d="${d}"/>`;});
-  o+=`<defs><radialGradient id="skwFade" gradientUnits="userSpaceOnUse" cx="${C.cx}" cy="${C.cy}" r="${C.rMax+34}"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><linearGradient id="skwFadeB" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="skwMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${C.W}" height="${C.H}"><rect width="${C.W}" height="${C.H}" fill="url(#skwFade)"/><rect width="${C.W}" height="${C.H}" fill="url(#skwFadeB)"/></mask></defs><g mask="url(#skwMask)">${bg}</g>`;
   /* 줄: 선행 → 무공 */
   all.forEach(n=>{const p=P[n.id];if(!p)return;const pre=(n.pre||[]).filter(([id])=>P[id]);
     if(!pre.length){o+=`<line class="we ${p.free?'free':skL(n.id)>0?'on':''}" x1="${C.cx}" y1="${C.cy}" x2="${p.x}" y2="${p.y}"/>`;return;}
@@ -66883,7 +66877,6 @@ function skWebStyle(){if(document.getElementById('skwCss'))return;const st=docum
 .skkey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;box-sizing:border-box}
 .skkey{justify-content:center}.skkey .k1{background:var(--ink)}.skkey .k2{border:1.5px solid var(--ink)}.skkey .k3{border:1.5px dashed var(--muted)}
 .skweb{display:block;width:100%;max-width:420px;margin:2px auto 0;height:auto;-webkit-tap-highlight-color:transparent;user-select:none}
-.skweb .wt{fill:none;stroke:var(--hair);stroke-width:.8}
 .skweb .we{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3 4}.skweb .we.on{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:none}.skweb .we.free{stroke:var(--goldtext);stroke-width:1.2;stroke-dasharray:1.5 3.5}
 .skweb text{font-family:inherit;pointer-events:none}.skweb .wi,.skweb .wht{text-anchor:middle}
 .skweb .wh{fill:var(--bg);stroke:var(--sealtext);stroke-width:1.6}.skweb .wht{font-size:14px;fill:var(--sealtext);font-family:var(--display)}
