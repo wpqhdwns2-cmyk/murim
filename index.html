@@ -62528,7 +62528,7 @@ function finalEnd(cause){wipe();setTime('night');
 
 /* ===================== 시작 흐름 ===================== */
 function title(){HIST=[];PRE=[];setTime('day');s=null;$('#hdr').hidden=true;story.innerHTML='';chEl.innerHTML='';
-  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">백인관 시험판 · 32판</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
+  const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${IMG_READY.includes('cover')?'<img src="img/cover.jpg" alt="표지 삽화">':illus('cover',{seal:'武林天下'})}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">백인관 시험판 · 33판</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
   const sv=loadSave();const opts=[{t:'새로 시작한다',on:()=>{wipe();s=newState();prologue();}},{t:'서장을 건너뛰고 시작한다',sub:'동이마을 · 갈림길 · 관문 앞을 건너뛰고 백인관 무기고에서 병기부터 고릅니다',on:()=>introSkipGo()}];
   if(sv&&sv.fac)opts.push({t:'이어서 한다',sub:`${FAC[sv.fac].name} · ${sv.realm>=2?REALMS[sv.realm]+' '+STAGES[sv.stage||0]:REALMS[sv.realm]} · ${regOf(sv.fac)} ${sv.day}일째`,on:()=>{s=sv;resume();}});
   if(bmGot().length)opts.push({t:'비문(碑文)을 본다',sub:`모은 조각 ${bmGot().length} / ${BIMUN.length}`,on:()=>bimunScreen()});
@@ -66642,6 +66642,143 @@ function inkItemSketch(name){const id='ik'+(++_ikN);
 const INK_ART=true;
 if(INK_ART){illus=inkIllus;duelIll=inkDuelIll;itemSketch=inkItemSketch;
   try{const st=document.createElement('style');st.textContent='.ill svg{image-rendering:auto}';document.head.append(st);}catch(e){}}
+
+/* ===================== 33판: 레벨 · 능력(스탯) · 기질 — 백인관 1부(p9On) =====================
+   · 내공이 경험치다. 내공이 차면 레벨이 오르고, 레벨마다 무공 점수 1 · 능력 점수 3을 받는다
+   · 경지마다 레벨 폭이 다르다(삼류 1~5 · 이류 6~13 · 일류 14~25). 상한에 닿으면 레벨이 멈추고,
+     승급 조건(레벨 상한 · 깨달음 · 기초 무공 후기 이상 · 경지의 벽)을 채워야 다음 경지로 간다
+   · 상한 뒤에 들어온 내공은 묵혀 두었다가 승급하면 한꺼번에 들어온다
+   · 능력 넷(체력 · 근력 · 민첩 · 내공운영)은 대결 수치, 익힐 수 있는 무공, 기질(능력 조합이 여는 특성)에 닿는다
+   안쪽 값 s.ng는 예전 단위 그대로다(전투력 · 벽의 조건이 그대로 맞게). 화면에는 경지가 오를수록 크게 보인다(ngDisp) */
+const LV_SEG=[{s:1,need:[11,13,15,16]},{s:6,need:[17,18,19,20,21,22,23]},{s:14,need:[38,40,42,43,45,47,48,50,52,54,56]}];
+const LV_BASE_D=[0,55,195];
+const LV_FOE_HP=(typeof window!=='undefined'&&window.__LFH!=null)?window.__LFH:.043,LV_FOE_IN=(typeof window!=='undefined'&&window.__LFI!=null)?window.__LFI:.033;
+function lvOn(){return typeof p9On==='function'&&p9On();}
+function ngDisp(n){n=n||0;return n<=55?n:n<=125?55+(n-55)*2:195+(n-125)*3;}
+function lvCap(r,st){r=Math.min(2,r==null?(s.realm||0):r);return r===0?5:r===1?13:Math.min(25,16+3*(st==null?(s.stage||0):st));}
+function lvRange(r){r=Math.min(2,r);return [LV_SEG[r].s,r===0?5:r===1?13:25];}
+/* 지금 레벨과 그 레벨 안에서 찬 내공 */
+function lvProg(){const r=Math.min(2,s.realm||0),seg=LV_SEG[r],cap=lvCap(r);const d=ngDisp(s.ng);let t=LV_BASE_D[r],lv=seg.s,need=seg.need[0]||0;
+  for(let i=0;i<seg.need.length;i++){if(lv>=cap)break;if(d>=t+seg.need[i]){t+=seg.need[i];lv++;need=seg.need[i+1]||0;}else{need=seg.need[i];break;}}
+  const atCap=lv>=cap;return {lv,cap,cur:Math.max(0,Math.round(d-t)),need,atCap,bank:atCap?Math.max(0,Math.round(d-t)):0};}
+
+/* ── 능력 ── */
+const ST_KEYS=['con','str','agi','qi'];
+const ST={con:{n:'체력',b:6,d:'맞고도 버티는 몸',ef:b=>`받는 피해 -${b}%`},
+ str:{n:'근력',b:6,d:'병기에 싣는 힘',ef:b=>`위력 +${(b*1.2).toFixed(1).replace('.0','')}%`},
+ agi:{n:'민첩',b:5,d:'발과 눈의 빠르기',ef:b=>`회피 +${(b*.6).toFixed(1).replace('.0','')}%p · 피하는 상대를 맞힐 확률 +${(b*.5).toFixed(1).replace('.0','')}%p`},
+ qi:{n:'내공운영',b:1,d:'기운을 쌓고 돌리는 솜씨',ef:b=>`얻는 내공 +${b*3}%${b>=6?` · 대결을 내공 게이지 ${Math.floor(b/6)}칸이 더 찬 채로 시작`:''}`}};
+function stInit(){if(!s.st)s.st={con:ST.con.b,str:ST.str.b,agi:ST.agi.b,qi:ST.qi.b};if(s.stp==null)s.stp=0;}
+function stv(k){return (s&&s.st&&s.st[k])||ST[k].b;}
+function stb(k){return Math.max(0,stv(k)-ST[k].b);}
+function stCap(){return [12,18,26,34,42][Math.min(4,s.realm||0)];}
+/* 기질: 능력이 일정한 값에 닿거나 둘이 함께 닿으면 열린다. 꼬리표가 붙은 것은 맞물림에도 들어간다 */
+const TRAITS=[
+ {id:'t_str',n:'역사(力士)',c:()=>stv('str')>=14,q:'근력 14',t:'첫 수의 위력 +12%',v:{first:.12},tg:'일격'},
+ {id:'t_agi',n:'비연(飛燕)',c:()=>stv('agi')>=14,q:'민첩 14',t:'피한 뒤의 반격이 더 깊이 들어간다',v:{evAdv:.2},tg:'경신'},
+ {id:'t_con',n:'철골(鐵骨)',c:()=>stv('con')>=14,q:'체력 14',t:'대결 체력 +1칸',v:{me0:1},tg:'철벽'},
+ {id:'t_qi',n:'주천(周天)',c:()=>stv('qi')>=12,q:'내공운영 12',t:'운기 내공 +10%',e:o=>{o.ng*=1.1;},tg:'내공'},
+ {id:'t_sa',n:'맹호(猛虎)',c:()=>stv('str')>=11&&stv('agi')>=11,q:'근력 11 · 민첩 11',t:'상대의 체력이 2칸 이하일 때 위력 +15%',v:{finOut:.15}},
+ {id:'t_sc',n:'불굴(不屈)',c:()=>stv('str')>=11&&stv('con')>=11,q:'근력 11 · 체력 11',t:'내 체력이 2칸 이하일 때 위력 +15%',v:{lowOut:.15}},
+ {id:'t_sq',n:'발경(發勁)',c:()=>stv('str')>=11&&stv('qi')>=8,q:'근력 11 · 내공운영 8',t:'위력 +5%',e:o=>{o.dmg*=1.05;}},
+ {id:'t_ac',n:'유연(柔軟)',c:()=>stv('agi')>=11&&stv('con')>=11,q:'민첩 11 · 체력 11',t:'받는 피해 -5%',v:{inMul:-.05}},
+ {id:'t_aq',n:'유수(流水)',c:()=>stv('agi')>=11&&stv('qi')>=8,q:'민첩 11 · 내공운영 8',t:'간파 적중 +5%',v:{acc:.05},tg:'간파'},
+ {id:'t_cq',n:'반석(盤石)',c:()=>stv('con')>=11&&stv('qi')>=8,q:'체력 11 · 내공운영 8',t:'막을 때 받는 피해 -8%',e:o=>{o.defK-=.028;}}];
+function traitOn(){if(!lvOn()||!s.st)return [];return TRAITS.filter(t=>{try{return t.c();}catch(e){return false;}});}
+function traitCheck(){if(!lvOn())return;s.trt=s.trt||[];traitOn().forEach(t=>{if(!s.trt.includes(t.id)){s.trt.push(t.id);notes.push(['기질',`${t.n} · ${t.t}${t.tg?' · 꼬리표 '+t.tg:''}`]);}});}
+function stV(k){if(!lvOn()||!s.st)return 0;let v=0;traitOn().forEach(t=>{if(t.v&&t.v[k])v+=t.v[k];});
+  if(k==='inMul')v-=.01*stb('con');if(k==='qi0')v+=Math.floor(stb('qi')/6);return v;}
+function stMul(o){if(!lvOn()||!s.st)return;o.dmg*=1+.012*stb('str');o.eva+=.006*stb('agi');o.hit+=.005*stb('agi');o.ng*=1+.03*stb('qi');traitOn().forEach(t=>{if(t.e)t.e(o);});}
+function stUp(k){if(!lvOn()||!(s.stp>0)||stv(k)>=stCap())return;stInit();s.st[k]=stv(k)+1;s.stp--;traitCheck();
+  try{save(s.resume?s.resume.k:'morning',s.resume?s.resume.id:null);}catch(e){}renderStatus();openSkills();}
+/* 능력이 받쳐 줘야 익히는 무공: 기초 무공의 완숙 · 극, 서재의 비급 */
+function stReq(n,L){if(n.id==='mu')return L===4?[['str',13]]:L===5?[['str',16]]:null;if(n.id==='bo')return L===4?[['agi',13]]:L===5?[['agi',16]]:null;
+  if(n.id==='sim')return L===4?[['qi',8]]:L===5?[['qi',12]]:null;
+  if(n.mid&&L===1){const k=n.k;return k==='atk'||k==='heavy'?[['str',14]]:k==='eva'?[['agi',14]]:k==='def'?[['con',14]]:k==='sim'||k==='msim'?[['qi',10]]:k==='bal'?[['str',11],['agi',11]]:null;}return null;}
+function stReqLine(n){const a=[];if(['mu','bo','sim'].includes(n.id)){[4,5].forEach(L=>{const q=stReq(n,L);if(q)a.push(`${LV[L]} · ${q.map(([k,v])=>`${ST[k].n} ${v}`).join(', ')}`);});}
+  else if(n.mid){const q=stReq(n,1);if(q&&skL(n.id)===0)a.push(q.map(([k,v])=>`${ST[k].n} ${v}`).join(', '));}return a.length?`능력 조건 · ${a.join(' / ')}`:'';}
+
+/* ── 승급 조건 ── */
+function promo(){const r=s.realm||0;if(r>=2)return null;const g=GATE[r],P=lvProg();const need=r===0?1:2;
+  const m=['sim','bo','mu'].filter(id=>skL(id)>=3).length;
+  const lvOk=s.ng>=g.ng,insOk=s.ins>=g.ins,mOk=m>=need;
+  return {ok:lvOk&&insOk&&mOk,lvOk,insOk,mOk,cap:P.cap,m,need,g,to:REALMS[r+1],
+    txt:`레벨 ${P.cap}${lvOk?' ✔':` (지금 ${P.lv})`} · 깨달음 ${Math.min(s.ins,g.ins)}/${g.ins}${insOk?' ✔':''} · 후기 이상인 기초 무공 ${Math.min(m,need)}/${need}${mOk?' ✔':''} · 경지의 벽`};}
+
+/* ── 레벨을 맞춘다 ── */
+function lvCostSync(){try{LV_COST[3]=lvOn()?1:2;}catch(e){}}
+function lvSync(){if(!s||!lvOn())return;lvCostSync();stInit();
+  if(s._lvR==null)s._lvR=s.realm||0;
+  if((s.realm||0)>s._lvR){let d=s.realm-s._lvR;s._lvR=s.realm;s.sp=Math.max(0,(s.sp||0)-SP_PER_STEP*d);
+    for(let i=notes.length-1;i>=0&&d>0;i--)if(notes[i][0]==='기술 점수'&&notes[i][1]===SP_PER_STEP){notes.splice(i,1);d--;}}
+  const nl=lvProg().lv,ol=s.lv||1;
+  if(nl>ol){const k=nl-ol;s.lv=nl;s.sp=(s.sp||0)+k;s.stp=(s.stp||0)+3*k;
+    const ex=notes.find(x=>x[0]==='레벨');const from=ex&&ex._from?ex._from:ol;
+    if(ex){ex[1]=`${from} → ${nl}`;}else{const nn=['레벨',`${ol} → ${nl}`];nn._from=ol;notes.push(nn);}
+    notes.push(['무공 점수',k]);notes.push(['능력 점수',3*k]);}
+  else if(s.lv==null)s.lv=nl;}
+
+{const _cg=checkGate;checkGate=function(){if(!s||!lvOn())return _cg();ensureSk();lvSync();if(s.gate)return;
+   if(s.realm<2){const c=promo();if(c.ok){s.gate=true;notes.push(['벽','단전이 들끓는다']);}
+     else if(c.lvOk&&s._capN!==s.realm){s._capN=s.realm;notes.push(['한계',`레벨 ${c.cap} · ${REALMS[s.realm]}의 한계에 닿았다 · 넘치는 내공은 묵혀 둔다 · ${c.to} 승급 조건 · ${c.txt}`]);}
+     return;}
+   return _cg();};
+ const _G=G;G=function(o){if(!s||!lvOn()||!o||o.ng==null)return _G(o);const b=ngDisp(s.ng),n0=notes.length;_G(o);const d=Math.round(ngDisp(s.ng)-b);
+   for(let i=n0;i<notes.length;i++)if(notes[i][0]==='내공'){if(d)notes[i][1]=d;else notes.splice(i,1);break;}};
+ const _sn=showNotes;showNotes=function(force,to){try{if(lvOn()){lvSync();traitCheck();}}catch(e){}return _sn(force,to);};
+ const _cv=comboV;comboV=function(k){return _cv(k)+stV(k);};
+ const _cm=comboMul;comboMul=function(o){_cm(o);stMul(o);};
+ /* 레벨이 오르면 무공 점수와 능력으로 내 쪽이 세지는 만큼, 뒤에 만나는 상대도 더 버티고 더 아프게 친다(대련 · 첫 시험 제외) */
+ const _di=duelInit;duelInit=function(){_di();if(!bs||!lvOn())return;const a=stV('me0');if(a)bs.me=Math.max(2,bs.me+a);
+   if(!bs.b.safe&&!bs.b.tutorial)bs.armor*=1+LV_FOE_HP*Math.max(0,(s.lv||1)-1);};
+ const _dm=duelMods;duelMods=function(me){const m=_dm(me);if(!bs||!lvOn())return m;if(bs.en<=2)m.out*=1+stV('finOut');if(bs.me<=2)m.out*=1+stV('lowOut');
+   if(!bs.b.safe&&!bs.b.tutorial)m.inn*=1+LV_FOE_IN*Math.max(0,(s.lv||1)-1);return m;};
+ const _tc=tagCount;tagCount=function(){const c=_tc();try{traitOn().forEach(t=>{if(t.tg&&c[t.tg]!=null)c[t.tg]++;});}catch(e){}return c;};
+ const _cp=cp;cp=function(){let v=_cp();if(lvOn()&&s.st)v+=ST_KEYS.reduce((a,k)=>a+stb(k),0)+traitOn().length*5;return v;};
+ const _sc=skCan;skCan=function(n){lvCostSync();const r=_sc(n);if(!lvOn()||!r[0])return r;const q=stReq(n,skL(n.id)+1);
+   if(q){const miss=q.filter(([k,v])=>stv(k)<v);if(miss.length)return[false,'능력 · '+miss.map(([k,v])=>`${ST[k].n} ${v}`).join(', ')+' 필요'];}return r;};
+ const _su=skUp;skUp=function(id){_su(id);if(lvOn()){try{checkGate();if(s.gate)openSkills(id);}catch(e){}}};
+ const _rs=renderStatus;renderStatus=function(){_rs();if(!s||!s.fac||!lvOn())return;try{lvCostSync();stInit();const P=lvProg();
+     const hr=$('#hRealm');hr.innerHTML=`${REALMS[s.realm]}<small>Lv ${P.lv}</small>`;
+     const sp=$('#hSp');const n=(s.sp||0)+(s.stp||0);sp.textContent=n||'';sp.hidden=!n;
+     $('#hNg').style.width=(P.atCap?100:Math.max(0,Math.min(100,P.cur/(P.need||1)*100)))+'%';
+     $('#hNgN').textContent=P.atCap?(P.bank?`한계 · 묵힌 ${P.bank}`:'한계'):`${P.cur}/${P.need}`;}catch(e){}};
+ const _os=openSkills;openSkills=function(focus){_os(focus);if(!s||!lvOn())return;try{lvStyle();stInit();const box=$('#sheetBox');const P=lvProg(),R=lvRange(s.realm||0),c=promo();
+     const sub=box.querySelector('.sub');if(sub)sub.textContent=`${fac().name} · ${rName()} · 레벨 ${P.lv} · 레벨이 오를 때마다 무공 점수 1 · 능력 점수 3`;
+     const sh=box.querySelector('.sphead span');if(sh)sh.textContent='남은 무공 점수';
+     box.querySelectorAll('.sklegend').forEach(p=>{if(p.textContent.indexOf('단계 · 기술 점수로')===0)p.textContent='단계 · 무공 점수로 올린다 · 초입 → 중기 → 후기 → 완숙 → 극 · 점수 1 · 1 · 1 · 2 · 3 · 완숙과 극, 서재의 비급은 능력이 받쳐 줘야 익힌다';});
+     box.querySelectorAll('.sk[data-id]').forEach(el=>{const n=skList().find(x=>x.id===el.dataset.id);if(!n)return;const t=stReqLine(n);if(t){const p=document.createElement('p');p.className='skp streq';p.textContent=t;const b=el.querySelector('.skbtn');if(b)el.insertBefore(p,b);else el.append(p);}});
+     const cap=stCap();const tr=traitOn(),trNo=TRAITS.filter(t=>!tr.includes(t));
+     const rows=ST_KEYS.map(k=>{const v=stv(k),b=stb(k),full=v>=cap;return `<div class="strow"><span class="stn">${ST[k].n}</span><b>${v}</b><span class="ste">${ST[k].d}${b?' · '+ST[k].ef(b):''}</span>${full?'<span class="stmax">상한</span>':s.stp>0?`<button type="button" class="stbtn" data-st="${k}" aria-label="${ST[k].n} 올리기">+1</button>`:''}</div>`;}).join('');
+     const html=`<div class="lvbox"><div class="lvh"><b>레벨 ${P.lv}</b><span>${REALMS[s.realm]}은 레벨 ${R[0]}~${R[1]}${(s.realm||0)>=2&&P.cap<R[1]?` · 지금 단계는 ${P.cap}까지`:''}</span></div>
+       <div class="lvbar"><i style="width:${P.atCap?100:Math.max(0,Math.min(100,P.cur/(P.need||1)*100))}%"></i></div>
+       <p class="sklegend">${P.atCap?`내공이 레벨 ${P.cap}의 한계까지 찼다${P.bank?` · 묵힌 내공 ${P.bank}(승급하면 한꺼번에 들어온다)`:''}`:`내공 ${P.cur}/${P.need} · 다음 레벨까지 ${Math.max(0,P.need-P.cur)}`}</p>
+       ${c?`<p class="sklegend lvpromo">${c.to} 승급 조건 · ${c.txt}</p>`:''}
+       <div class="sphead"><span>남은 능력 점수</span><b>${s.stp||0}</b></div>${rows}
+       <p class="sklegend">능력은 ${REALMS[s.realm]}에서 ${cap}까지 올릴 수 있다 · 한 번 올린 능력은 되돌릴 수 없다</p>
+       <h4>기질(氣質) · 능력이 여는 특성</h4>
+       ${tr.length?tr.map(t=>`<p class="trt on"><b>${t.n}</b> ${t.t}${t.tg?` · 꼬리표 ${t.tg}`:''}</p>`).join(''):'<p class="sklegend">아직 열린 기질이 없다</p>'}
+       ${trNo.map(t=>`<p class="trt"><b>${t.n}</b> ${t.q} · ${t.t}${t.tg?` · 꼬리표 ${t.tg}`:''}</p>`).join('')}</div>`;
+     const anchor=box.querySelector('.sphead');if(anchor)anchor.insertAdjacentHTML('beforebegin',html);
+     box.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>stUp(b.dataset.st)));if(!focus)box.scrollTop=0;}catch(e){}};
+ const _hx=hudExtra;hudExtra=function(add){_hx(add);};
+}
+function lvStyle(){if(document.getElementById('lvCss'))return;const st=document.createElement('style');st.id='lvCss';
+  st.textContent=`.lvbox{margin:8px 0 14px;padding:10px 12px;border:1px solid var(--hair);border-radius:6px}
+.lvh{display:flex;align-items:baseline;gap:10px}.lvh b{font-size:1.15em}.lvh span{color:var(--muted);font-size:.85em}
+.lvbar{height:6px;border:1px solid var(--hair);border-radius:3px;margin:6px 0;overflow:hidden}.lvbar i{display:block;height:100%;background:var(--seal)}
+.strow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--hair)}
+.strow .stn{flex:0 0 4.6em;font-weight:700}.strow b{flex:0 0 1.8em;text-align:right;font-size:1.1em}.strow .ste{flex:1;color:var(--muted);font-size:.82em;line-height:1.35}
+.stbtn{flex:0 0 auto;min-width:44px;min-height:36px;border:1px solid var(--frame);background:var(--frame);color:var(--accent-ink,#f4ecd8);border-radius:4px;font:inherit}
+.stmax{flex:0 0 auto;color:var(--muted);font-size:.8em}
+.trt{margin:4px 0;font-size:.86em;color:var(--muted);line-height:1.4}.trt b{margin-right:4px}.trt.on{color:inherit}.trt.on b{color:var(--sealtext)}
+.lvpromo{color:inherit}.streq{color:var(--muted)}`;document.head.append(st);}
+/* 시험용: 점수를 아무렇게나 쓴다(봇이 부른다) */
+function lvAuto(){if(!s||!lvOn())return;stInit();let g=0;
+  while(s.stp>0&&g++<200){const ks=ST_KEYS.filter(k=>stv(k)<stCap());if(!ks.length)break;const k=ks[Math.floor(Math.random()*ks.length)];s.st[k]=stv(k)+1;s.stp--;}
+  g=0;while(s.sp>0&&g++<60){const c=skList().filter(n=>skCan(n)[0]);if(!c.length)break;const n=c[Math.floor(Math.random()*c.length)];
+    s.sp-=LV_COST[skL(n.id)+1];s.sk[n.id]=skL(n.id)+1;if(n.mid){const M=mgMids();if(!M.includes(n.mid))M.push(n.mid);}}
+  traitCheck();checkGate();}
 
 function majoArmory(){PRE.push(majoArmory);setTime('day');
   scene('백인관 무기고','병기를 고르시오',`관문 안쪽에는 백인관의 무기고가 있었는데, 그 안에는 혈겁 때 죽은 교도들이 남기고 간 녹슨 병기들이 산더미처럼 쌓여 있었다.
