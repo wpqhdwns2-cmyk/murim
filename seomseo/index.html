@@ -2541,7 +2541,7 @@ ch:[
 /* 섬서 편 시험판 1 · 덧붙는 자료: 낙하검문과의 인연, 대결 상대, 객잔의 소문 */
 EV.bin.pl='낙하검문의 대문';EV.bin.tease='서쪽 끝 골목에 한 짝뿐인 대문이 열려 있다';
 
-EV.inyeon={title:'장터의 목검',place:'장터 공터',pl:'아이들 구령 소리가 나는 쪽',kind:'free',zone:'town',ill:'market',tease:'공터 한쪽에서 아이들이 목검을 휘두르고 있다',
+EV.inyeon={title:'장터의 목검',place:'장터 공터',pl:'장터 공터 한쪽',kind:'free',zone:'town',ill:'market',tease:'공터 한쪽에서 아이들이 목검을 휘두르고 있다',
 when:()=>s.w===0&&!T('낙하검문의 대문'),
 text:`장터 공터 한쪽에서 깡마른 사내가 아이 열둘에게 목검을 가르치고 있었다. 구경꾼은 없었고, 쌀집 주인만 팔짱을 끼고 서 있었다.
 
@@ -2585,6 +2585,56 @@ G3.rumor.push(['danjeon','객잔 손님이 의원 집 마루에 사흘째 못 �
  ['bang','객잔 이층에 무림맹에서 나온 사람이 묵고 있다고 했다.']);
 
 G3.dc.jang.wp='몽둥이';G3.dc.gar0.wp='목검';G3.dc.cheong.wp='목검';
+
+EV.daemun={title:'서쪽 끝 골목',place:'낙하검문 대문 앞',pl:'낙하검문 대문 앞',kind:'sys',zone:'town',ill:'gate',must:1,
+why:()=>W('낙하검문의 대문','연 문주가 대문으로 오라고 했다'),
+text:`어제 들은 대로 서쪽 끝 골목으로 들어섰다. 골목이 끝나는 자리에 한 짝뿐인 대문이 열려 있었고, 지는 노을이라는 뜻의 현판 넉 자 낙하검문(落霞劍門)은 칠이 반쯤 벗겨져 있었다.
+
+안에서는 비질 소리만 났다.
+
+‘들어가면 배우는 거고, 돌아서면 남인 거지. 어느 쪽이 덜 후회될까.’`,
+ch:[
+{t:'대문 안으로 들어간다',o:[
+ {x:`문턱을 넘자 비질 소리가 그쳤다.`,f:[],go:'bin'},
+ {x:`문턱에 발을 올리는데 담 위에서 아이 하나가 고개를 내밀었다.
+
+“사부님! 어제 그 사람 왔어요!”`,f:[],go:'bin'}]},
+{t:'대문 앞에서 돌아선다',o:[
+ {x:`골목을 되짚어 나왔다. 등 뒤에서 비질 소리가 한 번 끊겼다가 다시 이어졌다.`,f:[['tag','대문 앞에서 돌아섬']]},
+ {x:`돌아서는데 담 위의 아이와 눈이 마주쳤다. 아이는 아무 말도 하지 않았고, 나도 하지 않았다.`,f:[['tag','대문 앞에서 돌아섬']]}]}
+]};
+
+EV.quiet={title:'빈 한나절',place:'객잔 뒷마당',pl:'객잔 뒷마당',kind:'sys',zone:'town',ill:'backyard',
+text:`오늘은 찾아오는 일도, 부르는 사람도 없었다. 객잔 뒷마당 빨랫줄 밑에 앉아 있으니 이 세상에 떨어진 뒤로 처음 맞는 한가한 한나절이었다.
+
+‘할 일이 없으면 불안한 건 여기 와서도 똑같네.’`,
+ch:[
+{t:'아는 동작을 처음부터 되풀이한다',q:{sk:1},o:[
+ {x:`같은 동작을 백 번쯤 되풀이하자 팔이 먼저 길을 외웠다.
+
+@〔보조〕 경로를 표시합니다.`,f:[['prof']]},
+ {x:`쉰 번을 넘기자 손바닥 물집이 터졌다. 헝겊으로 감고 쉰 번을 더 채웠다.`,f:[['prof']]}]},
+{t:'객잔 주방에 가서 품 팔 일이 없느냐고 묻는다',pj:'완력',o:[
+ {x:`장작 한 수레를 패고 국밥 한 그릇에 은자 한 냥을 받았다.
+
+“손이 야무지네. 내일도 와.”`,f:[['jae','완력'],['silver',1],['fed']]},
+ {x:`“일손은 안 모자라. 그릇이나 닦고 가.”
+
+그릇 서른 개를 닦고 식은 국밥 한 그릇을 얻어먹었다.`,f:[['jae','완력'],['fed']]}]},
+{t:'성벽 그늘에 앉아서 오가는 사람을 살핀다',pj:'안목',o:[
+ {x:`한나절을 앉아 있으니 누가 장사꾼이고 누가 무공을 익힌 사람인지 어깨만 봐도 갈렸다.`,f:[['jae','안목']]},
+ {x:`깜빡 졸았다. 눈을 뜨니 해가 한참 기울어 있었고, 누가 발치에 동전 두 푼을 놓고 갔다.
+
+‘……거지로 본 건가.’`,f:[['jae','안목']]}]}
+]};
+
+/* 사건이 찾아올 때 왜 그 자리에 있는지 한 줄 */
+[['danjeon','일거리를 찾아 기웃거리다가 약 달이는 냄새를 따라 의원 집 앞까지 왔다.'],
+ ['jolgae','방에 적힌 대로, 해가 기울 무렵 고을 밖 고갯길로 올라갔다.'],
+ ['saram','일거리가 있을까 싶어 고을 밖 고갯길까지 걸어 나갔을 때였다.'],
+ ['yak','땔나무라도 주워다 팔 생각으로 뒷산에 올랐다.']].forEach(a=>{EV[a[0]].text=a[1]+'\n\n'+EV[a[0]].text;});
+
+const EV1TEXT="날이 밝고 보니 사당 밖은 사방이 산이었다.\n휴대폰 지도는 당연히 열리지 않았고, 배터리는 밤사이 29%로 줄어 있었다.\n물소리를 따라 반 시진쯤 내려가자 길이 둘로 갈렸다.\n\n왼쪽은 잘 정돈된 흙길이었다.\n풀이 깎여 있었고, 깊게 팬 바퀴 자국 두 줄이 산 아래로 이어졌다.\n\n오른쪽은 숲이 무성한 길이었다.\n길이라기보다 누가 지나다닌 흔적에 가까웠는데, 풀이 두 줄로 눌려 있었고 나뭇가지가 어깨높이에서 꺾여 있었다.\n\n@〔분석〕 흙길 - 수레가 다니는 길. 최근에 지나간 자국이 있습니다.\n@〔분석〕 숲길 - 사람이 다닌 흔적. 둘 이상이 무거운 것을 들고 지나갔습니다.\n\n‘어느 쪽이 안전한지는 안 알려 주네.’\n\n무협지에서 큰길은 사람과 밥이 있는 곳이었고, 동시에 산적과 검문이 있는 곳이었다.\n숲길에 뭐가 있는지는 읽은 기억이 없었다.";
 
 /* ===== 사흘 판의 틀 (2026-12-21) =====
    하루 네 칸과 밤 · 갈 곳 고르기 · 재주 · 꼬리표와 인과 표시 · 상태이상 · 내공은 대결, 깨달음, 배움으로만 */
@@ -2759,7 +2809,7 @@ function renderStatus(){const hdr=$('#hdr');if(!s){hdr.hidden=true;return;}hdr.h
  $('#hNg').style.width=(s.realm?s.xp*10:Math.min(100,s.xp*2.5))+'%';$('#hNgN').textContent=s.realm?`${s.xp}/10`:`${s.xp}`;
  const c=$('#hChips');c.innerHTML='';const add=h=>{const x=document.createElement('span');x.innerHTML=h;c.append(x);};
  add(`은자 <b>${s.silver}</b>`);add(`먹을 것 <b>${s.rice}끼</b>`);
- if(s.phase==='sect')add(`가람과의 대결 <b>${gateLeft()}칸 뒤</b>`);
+ 
  {const er=$('#hEro');er.hidden=!(s.ero>0);er.firstElementChild.style.width=Math.min(100,s.ero||0)+'%';}const st=(t,k)=>add(`<span class="st ${k}">${t}</span>`);
  if(s.hunger===1)st('허기짐','warn');if(s.hunger>=2)st('굶주림','bad');if(s.bleed)st('출혈','bad');if(s.poison)st('중독','bad');if(s.ptS)st(`무공 점수 ${s.ptS}`,'good');}
 function openSheet(){if(!s)return;const box=$('#sheetBox');
@@ -2820,10 +2870,10 @@ const SASA={nh1:['낙하검법의 첫째 수를 청한다','검 초식 · 낙하
 @〔보조〕 비껴 딛기 - 디딜 자리를 표시합니다.`,'배움 · 연 문주에게서 삼분보의 비껴 딛기를 사사했다']};
 
 function play(key,resume,pre0){
- if(key==='~hub')return hub(resume);if(key==='~night')return night(resume);if(key==='~morn')return morning(resume);if(key==='~end')return endSeg(null,resume);if(key==='~solo')return hub(true);
+ if(key==='~hub')return nextScene();if(key==='~clash')return clash(resume);if(key==='~night')return night(resume);if(key==='~morn')return morning(resume);if(key==='~end')return endSeg(null,resume);if(key==='~solo')return hub(true);
  if(key==='~route')return route(resume);if(key==='~arrive')return arrive(resume);if(key==='~sasa')return sasa(resume);if(key==='~sasa2')return sasa2(resume);if(key==='~stay')return stayAsk(resume);if(key==='~fall')return fall(resume);
  wset();const e=EV[key];s.cur=key;const pre=pre0?pre0.slice():[];
- if(!resume){s.n++;s.seen[key]=1;if(e.kind==='spot')s.spotDay[key]=s.day;
+ if(!resume){s.n++;if(e.kind!=='sys'||key==='daemun')s.seen[key]=1;if(e.kind==='spot')s.spotDay[key]=s.day;s.lastPl=e.pl||e.place;
   if(e.why){const w=e.why();if(w){pre.push('# ⟲ '+w.t);link(w.t,`「${e.title}」이 찾아왔다`);}}
   if(DUELS[key])duelWhy().forEach(x=>pre.push(x));
   snap(key,pre);save(key);}
@@ -2859,41 +2909,34 @@ function result(key,i,oi){const e=EV[key],c=e.ch[i],o=c.o[oi],notes=[],chips=[],
 function advance(){const e=EV[s.cur];if(e&&e.night)return morning();
  s.slot+=1+(s.extra||0);s.extra=0;
  if(s.phase==='sect'&&s.day>=s.gate&&s.slot>=3){s.slot=3;return play('f1b');}
- if(s.slot>3)return night();return hub();}
+ if(s.slot>3)return night();return nextScene();}
 
 function avail(k){const e=EV[k];if(e.kind!=='free'&&e.kind!=='ret')return false;if(s.seen[k])return false;
  if(zoneOf(k)==='sect'&&!inSect())return false;if(e.when&&!e.when())return false;return true;}
-function mkOffer(){const un=k=>!s.seen[k],sect=s.phase==='sect';
- if(sect&&s.day===s.gate-1&&s.slot===2&&un('ssal')&&un('hwa'))return{clash:1,list:['ssal','hwa']};
+/* 다음에 찾아오는 사건을 정한다. 플레이어는 사건을 고르지 않고, 사건 안에서 어떻게 할지만 고른다. */
+function nextKey(){const un=k=>!s.seen[k],sect=s.phase==='sect';
+ if(sect&&s.day===s.gate-1&&s.slot===2&&un('ssal')&&un('hwa'))return'~clash';
+ if(s.w===0&&T('낙하검문의 대문')&&s.phase==='town'&&un('daemun')&&s.slot===0&&s.day>s.tags['낙하검문의 대문'].d)return'daemun';
+ if(s.phase==='town'&&(s.sasaDone||s.day>=3)&&s.slot===3&&s.spotDay.tteona!==s.day)return'tteona';
  const early=sect&&(s.day<s.gate-1||(s.day===s.gate-1&&s.slot<2));
  const keys=Object.keys(EV).filter(avail);
- const rets=keys.filter(k=>EV[k].kind==='ret');
- const free=shuf(keys.filter(k=>EV[k].kind==='free'&&!(early&&(k==='ssal'||k==='hwa'))));
- const spots=[];
- if(s.w===0&&T('낙하검문의 대문')&&s.phase==='town'&&un('bin'))spots.push('bin');
- if(s.spotDay.bimu!==s.day)spots.push('bimu');
- if(s.phase==='town'&&(s.sasaDone||s.day>=3))spots.push('tteona');
- const room=Math.max(1,3-spots.length),list=rets.slice(0,2),pls=new Set(list.map(k=>EV[k].pl));
- for(const k of free){if(list.length>=Math.max(room,rets.length?2:1)&&list.length>=room)break;if(pls.has(EV[k].pl))continue;pls.add(EV[k].pl);list.push(k);}
- return{list:list.concat(spots)};}
+ const rets=keys.filter(k=>EV[k].kind==='ret');if(rets.length)return rets[0];
+ if(s.w===0&&keys.includes('inyeon')&&s.lastPl!==EV.inyeon.pl&&(s.day>=2||rnd()<.5))return'inyeon';
+ let free=shuf(keys.filter(k=>EV[k].kind==='free'&&!(early&&(k==='ssal'||k==='hwa'))));
+ const alt=free.filter(k=>(EV[k].pl||EV[k].place)!==s.lastPl);if(alt.length)free=alt;
+ const bimu=s.spotDay.bimu!==s.day&&s.slot>=1&&s.slot<=2&&s.lastPl!==EV.bimu.pl;
+ if(bimu&&(!free.length||rnd()<.4))return'bimu';
+ if(free.length)return free[0];
+ return bimu?'bimu':(inSect()?'~solo2':'quiet');}
+function nextScene(){const k=nextKey();if(k==='~clash')return clash();if(k==='~solo2')return solo();return play(k);}
+function hub(){return nextScene();}
+function clash(resume){s.cur='~clash';if(!resume){s.n++;snap('~clash');save('~clash');}
+ setTime('day');const mk=(k,o,tag,pick,pre)=>()=>{s.seen[o]=1;const n=[],c=[];apply3([['tag',tag]],n,c,{title:'겹친 날',pick});play(k,false,[pre]);};
+ _back=2;scene('겹친 날',`${DN[s.day]} · 오후 · 대문 앞`,`쌀집 주인과 화산의 검객이 같은 때에 대문 앞에 섰다. 쌀집 주인은 수레를 세워 놓고 재촉했고, 검객은 문주를 찾았다.
 
-const HUBT=['객잔 앞 골목에 아침 장이 서고 있었다.','해가 지붕 위로 올라오자 장터가 시끄러워졌다.','점심때가 지나자 국밥집 굴뚝의 연기가 가늘어졌다.','해가 서쪽 성벽 쪽으로 기울기 시작했다.'];
-function hub(resume){s.cur='~hub';wset();if(!resume){s.offer=mkOffer();s.n++;snap('~hub');save('~hub');}
- setTime('day');const of=s.offer,L=[],sect=inSect();
- L.push(of.clash?'쌀집 주인과 화산의 검객이 같은 때에 대문 앞에 섰다.':(sect?HUBL:HUBT)[Math.min(3,s.slot)]);
- if(of.clash)L.push('# 한쪽만 맞을 수 있다. 다른 한쪽의 일은 나 없이 지나간다.');
- if(s.phase==='sect')L.push(`@〔퀘스트〕 낙하검문 - 가람과의 대결까지 낮의 칸 ${gateLeft()}개`);
- if(s.phase==='stay')L.push('@〔진행 중인 일〕 낙하검문에 머무는 중 - 오늘 밤에 하나를 더 배운다');
- L.push(`@〔진행 중인 일〕 생계 - 먹을 것 ${s.rice}끼 · 은자 ${s.silver}냥`);
- const tg=Object.keys(s.tags);if(tg.length)L.push(`@〔남은 것〕 ${tg.slice(-8).map(t=>'「'+t+'」').join(' ')}${tg.length>8?' 외 '+(tg.length-8):''}`);
- const opts=of.list.map(k=>{const e=EV[k];return{t:`${e.pl}${josa(e.pl)} 간다`,sub:wx(e.tease),tag:e.kind==='ret'?['ret','돌아온 일']:undefined,on:()=>{
-   if(of.clash){const o=of.list.find(x=>x!==k);s.seen[o]=1;const n=[],c=[];
-    if(o==='hwa'){apply3([['tag','혼자 맞은 전갈']],n,c,{title:'겹친 날',pick:'쌀 수레를 골랐다'});return play(k,false,['# 화산의 검객은 문주가 혼자 맞았다.']);}
-    apply3([['tag','쌀집의 서운함']],n,c,{title:'겹친 날',pick:'화산의 검객을 맞았다'});return play(k,false,['# 쌀집 주인은 기다리다가 옆집 장정을 데리고 갔다.']);}
-   play(k);}};});
- if(s.sk.sj1&&!of.clash)opts.push({t:sect?'연무장 구석에서 혼자 목검을 휘두른다':`객잔 뒷마당에서 혼자 ${MV.sj.n}${josaUl(MV.sj.n)} 되풀이한다`,sub:`사건 없이 이 칸을 쓴다 · ${MV.sj.n} 숙련`,on:solo});
- if(opts.length<2)opts.push({t:sect?'마당을 쓸면서 이 칸을 보낸다':'장터를 한 바퀴 돌면서 이 칸을 보낸다',on:advance});
- _back=2;scene(`${DN[s.day]} ${SLOT[Math.min(3,s.slot)]}`,sect?'낙하검문 · 어디로 갈까':'고을 · 어디로 갈까',L.join('\n\n'),opts,{k:sect?'gate':'market',seed:'hub'+s.day+s.slot,seal:sect?'落霞':''});sysAsk();}
+# 한쪽만 맞을 수 있다. 다른 한쪽의 일은 나 없이 지나간다.`,[
+  {t:'쌀집 주인을 따라나선다',on:mk('ssal','hwa','혼자 맞은 전갈','쌀 수레를 골랐다','# 화산의 검객은 문주가 혼자 맞았다.')},
+  {t:'화산의 검객을 맞는다',on:mk('hwa','ssal','쌀집의 서운함','화산의 검객을 맞았다','# 쌀집 주인은 기다리다가 옆집 장정을 데리고 갔다.')}],{k:'gate',seed:'clash',seal:'落霞'});sysAsk();}
 const josaGwa=w=>((w.charCodeAt(w.length-1)-0xAC00)%28===0?'와':'과');
 const josaUl=w=>{const c=(w.charCodeAt(w.length-1)-0xAC00)%28;return c===0?'를':'을';};
 function solo(){const notes=[],chips=[];apply3([['prof']],notes,chips,{});s.cur='~solo';const sect=inSect();
@@ -3040,20 +3083,18 @@ function prologue(){s=fresh();s.cur='0';setTime('night');HIST=[];snap('0');save(
 function pickWeapon(){twStop();scene('무너진 사당','서장(序章) · 병기',`무너진 사당 바닥에 녹슨 병기 몇 자루가 흩어져 있었다.
 
 @〔퀘스트〕 병기를 고르십시오. 한번 고르면 바꿀 수 없습니다.`,WPICK(),{k:'stone',seed:'pro',must:1});sysAsk();}
+const ROUTES=[
+ {x:`흙길에서 약재 수레를 만나 짐꾼으로 따라붙었다. 고갯마루에서 산적이 길을 막았을 때는 조 표두 옆에 서서 버텼고, 고을에 닿아서는 품삯과 함께 “내 이름을 대라”는 말을 들었다.`,f:[['tag','조 표두의 소개'],['tag','고개에서 산적과 싸움'],['tag','길에서 본 것'],['silver',2],['rice',1]]},
+ {x:`숲길에서 들것을 멘 장정들을 만나 같이 들었다. 들것 위의 백발 청년은 사람이 아니었고, 그는 내 냄새를 맡더니 밤새 이 세상 이야기를 들려주고 장터 무관에서나 가르치는 무공 하나와 기초 토납법을 일러 주었다. 내려오는 길에는 개울가에서 다친 사내를 보았다.`,f:[['tag','구미호를 만남'],['tag','길에서 본 것'],['sj'],['tn'],['silver',1],['rice',1]]},
+ {x:`숲길에서 들것을 멘 장정들에게 길을 비켜 주었다. 그들을 따라 내려간 마을에서 이장의 밥상을 받았고, 본 것을 말하지 않는 값으로 노자를 얻어 고을까지 걸었다.`,f:[['silver',2],['rice',2]]}];
 function route(resume){s.cur='~route';wset();if(!resume){s.n++;snap('~route');save('~route');}
- setTime('day');const go=fx=>()=>{const n=[],c=[];apply3(fx,n,c,{title:'산을 내려온 길',pick:''});arrive();};
- const base=[['tag','혈겁실기']];
- _back=2;scene('산을 내려온 길','시험판 안내',`# 시험판 안내 · 사당에서 고을까지 내려오는 길(사건 1~4)은 글을 줄이는 중입니다. 이번 판에서는 어느 길로 내려왔는지만 고릅니다.
-
-사당을 나서자 길이 둘로 갈렸다. 하나는 잘 정돈된 흙길이었고, 다른 하나는 숲이 무성한 길이었다.`,[
-  {t:'흙길에서 약재 수레를 따라 내려왔다',sub:'조 표두의 소개 · 고개에서 산적과 싸웠다 · 품삯 은자 2냥',on:go(base.concat([['tag','조 표두의 소개'],['tag','고개에서 산적과 싸움'],['tag','길에서 본 것'],['silver',2],['rice',1]]))},
-  {t:'숲길에서 백발 청년의 들것을 같이 들었다',sub:`${WB[s.w]}${josaGwa(WB[s.w])} 기초 토납법을 배웠다 · 개울가에서 다친 사내를 보았다 · 은자 1냥`,on:go(base.concat([['tag','구미호를 만남'],['tag','길에서 본 것'],['sj'],['tn'],['silver',1],['rice',1]]))},
-  {t:'숲길에서 길을 비켜 주고 이장의 마을을 거쳐 왔다',sub:'이장이 준 노자 은자 2냥 · 보리밥',on:go(base.concat([['silver',2],['rice',2]]))}],{k:'forest',seed:'route',must:1});sysAsk();}
+ setTime('day');const go=i=>()=>{const r=ROUTES[i],notes=[],chips=[];apply3([['tag','혈겁실기']].concat(r.f),notes,chips,{title:'산을 내려온 길',pick:''});
+  twStop();story.innerHTML='';chEl.innerHTML='';head('산을 내려온 길','시험판 안내');
+  addText('# 시험판 안내 · 이 길에서 겪는 일(사건 2~4)은 글을 다시 쓰는 중이라, 이번 판에서는 있었던 일만 적습니다.\n\n'+r.x);
+  const lg=ledger(chips,notes);if(lg)story.append(lg);_back=1;cont('고개를 넘는다',()=>arrive());window.scrollTo({top:0});renderStatus();};
+ _back=2;scene('갈림길','첫날 · 아침 · 사당 아래 산길',EV1TEXT,[{t:'잘 정돈된 흙길로 간다',on:go(0)},{t:'숲이 무성한 길로 간다',on:()=>go(rnd()<.5?1:2)()}],{k:'forest',seed:'route',must:1});sysAsk();}
 function arrive(resume){s.cur='~arrive';if(!resume){s.n++;snap('~arrive');save('~arrive');}
  setTime('day');_back=2;scene('큰 고을','첫날 · 아침 · 성문',`고개를 넘자 성벽이 보였다. 성문 안으로 좌판과 사람이 뒤섞여 흘러 다녔고, 어디선가 국밥 끓는 냄새가 났다.
-
-@〔상태〕 경지 없음 · 내공 ${s.xp} · 은자 ${s.silver}냥
-@〔안내〕 낮은 네 칸입니다. 갈 곳을 고르면 한 칸이 지나고, 네 칸을 다 쓰면 밤이 옵니다.
 
 ‘일단 먹고 잘 데부터 찾아야 되는데. 객잔이 하룻밤에 두 냥이라고?’`,[{t:'성문 안으로 들어간다',on:()=>hub()}],{k:'gate',seed:'arrive',must:1});sysAsk();}
 
