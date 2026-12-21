@@ -565,7 +565,7 @@ dl.rows small.eff{color:var(--goldtext)}
 .sk .mvl{font-size:12.5px;margin:0;display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--hair);padding-top:5px}.sk .mvl span{color:var(--sealtext);font-family:var(--display)}
 .sk .pips.p3 i{max-width:60px}
 .ero{height:5px;margin:6px 0 2px;border-radius:3px;background:rgba(179,38,30,.14);overflow:hidden}.ero i{display:block;height:100%;width:0;background:#c0261e;border-radius:3px;transition:width .9s}
-.skipbtn{display:block;margin:0 auto 14px}.lvst{display:none}.sum h4{margin:14px 0 4px;font-size:13px;letter-spacing:.06em}.sum ul.lk3{margin:0;padding-left:18px;font-size:13px;line-height:1.65}.opt .tag.ret{color:var(--blood)}</style>
+.duelfit .vs{display:grid}.opt small.tsub{display:inline;margin:0 0 0 8px;font-size:11.5px}.duelfit #choices .opt:not(.mini){min-height:50px;padding-block:8px;font-size:15.5px;line-height:1.45}.duelfit .dhint{font-size:14.5px;line-height:1.6;padding:8px 12px}.dsk.tri{grid-template-columns:1fr 1fr 1fr}@media(max-width:560px){.duelfit #choices .opt:not(.mini){min-height:46px;padding-block:5px;font-size:15px;line-height:1.4}.duelfit .dhint{font-size:14px;line-height:1.5;padding:6px 10px}.duelfit .dhint p+p{margin-top:2px}.duelfit .dsk.tri .opt.mini{padding:5px 6px 5px 8px;font-size:13px}.duelfit .dsk.tri .opt.mini small{font-size:11px;letter-spacing:-.02em}.duelfit .vs{margin-top:6px}.duelfit .side{padding:5px 10px}.duelfit .side .hp5{margin-top:5px}}.skipbtn{display:block;margin:0 auto 14px}.lvst{display:none}.sum h4{margin:14px 0 4px;font-size:13px;letter-spacing:.06em}.sum ul.lk3{margin:0;padding-left:18px;font-size:13px;line-height:1.65}.opt .tag.ret{color:var(--blood)}</style>
 </head><body>
 <div id="hdr" hidden>
   <div class="wrap">
@@ -1184,7 +1184,7 @@ function duelIll(){const c=bs.c,sc=ikScene(c.ill,'duel'+bs.key,true),id=sc.id;co
  return ikWrap(g+ikGrain(id),`대결 그림 · 나와 ${c.n}`);}
 const seg5=(n,max,p)=>Array.from({length:max},(_,i)=>`<i class="${i<n?'on':(p!=null&&i<p?'lost':'')}"></i>`).join('');
 function bRender(){_inDuel=true;twStop();const c=bs.c;story.innerHTML='';chEl.innerHTML='';
- head(c.n,`대결 · ${bs.turn}수 · ${c.rk}`);
+ head(c.n,`대결 · ${bs.turn}수`);
  const il=document.createElement('div');il.className='ill duel'+(bs.hitMe?' quake':bs.hitFoe?' jolt':'');il.innerHTML=duelIll();story.append(il);_cut=0;
  const d=document.createElement('div');d.innerHTML=`<div class="vs"><div class="side me${bs.hitMe?' hit':''}"><div class="nm">나</div><div class="rk">${REALM[s.realm]} · ${GATE[bs.key]?'남은 판':'체력'} ${Math.max(0,bs.me)}/${c.php}</div><div class="hp5">${seg5(bs.me,c.php,bs.pMe)}</div></div><div class="side foe${bs.hitFoe?' hit':''}"><div class="nm"></div><div class="rk">${c.rk} · 체력 ${Math.max(0,bs.en)}/${c.ehp}</div><div class="hp5">${seg5(bs.en,c.ehp,bs.pEn)}</div></div></div><div class="blog" id="bLog"></div>`;
  d.querySelector('.side.foe .nm').textContent=c.n;story.append(d);
@@ -1192,16 +1192,16 @@ function bRender(){_inDuel=true;twStop();const c=bs.c;story.innerHTML='';chEl.in
  const opts=[{t:wx('[[검을 내지른다|도를 내리친다|창을 내지른다|주먹을 내지른다]]'),tag:['atk','공격'],sub:'내공을 쓰지 않는다 · 1칸',on:()=>act({a:'hit'})},{t:wx('[[검을 세워 받아 낸다|도를 세워 받아 낸다|창대로 받아 낸다|팔뚝으로 받아 낸다]]'),tag:['def','방어'],sub:'막아 내면 내공 +1',on:()=>act({a:'guard'})},{t:'비켜 디디고 되받아친다',tag:['eva','회피'],sub:'피하면 한 칸을 깎는다',on:()=>act({a:'dodge'})}];
  Object.keys(s.sk).filter(i=>MV[i]&&MV[i].c).forEach(i=>{const v=MV[i];opts.push({t:`${shortN(v.n)} ${'●'.repeat(s.sk[i])}`,sub:`내공${v.c} · ${v.dm}칸${({quick:' · 선공',break:' · 깨기',open:' · 틈+1',parry:' · 지움',sure:' · 필중'})[v.ty]||''}`,cls:'mini',dis:bs.g<v.c,on:()=>act({a:'skill',v})});});
  setChoices(opts);
- const minis=[...chEl.querySelectorAll('.opt.mini')];if(minis.length){const gr=document.createElement('div');gr.className='dsk'+(minis.length>6?' many':'');if(minis.length>6)chEl.querySelectorAll('.opt:not(.mini) small').forEach(e=>e.remove());minis.forEach(b=>gr.append(b));chEl.append(gr);}
- const base=[...chEl.querySelectorAll(':scope > .opt:not(.mini)')];if(base.length){const bg=document.createElement('div');bg.className='dbase';base.forEach(b=>bg.append(b));chEl.prepend(bg);}
+ const minis=[...chEl.querySelectorAll('.opt.mini')];if(minis.length){const gr=document.createElement('div');gr.className='dsk'+(minis.length>6?' many':minis.length>=3?' tri':'');if(minis.length>6)chEl.querySelectorAll('.opt:not(.mini) small').forEach(e=>e.remove());minis.forEach(b=>gr.append(b));chEl.append(gr);}
+ chEl.querySelectorAll(':scope > .opt:not(.mini)').forEach(b=>{const sm=b.querySelector('small'),tg=b.querySelector('.tag');if(sm&&tg){sm.className='tsub';tg.after(sm);}});
  const hb=document.createElement('div');hb.className='hint dhint';const last=bs.log.slice(-(bs.fresh||0)).join(' ');
  hb.innerHTML=`<p class="dlast"></p><p></p><p class="pred"><b>시스템</b>간파 · 상대의 다음 수는 <b>${IN[bs.shown]}</b><i>적중 ${bs.sure?100:Math.round(bs.acc*100)}%</i></p><p class="pred qi"><b>내공</b>${'■'.repeat(bs.g)}${'□'.repeat(gmax()-bs.g)}</p>`;
  hb.children[0].textContent=last;hb.children[1].textContent=hw(pickOne(HINT4[bs.shown]));
- const dv=document.createElement('div');dv.className='dvs';dv.innerHTML=`<span class="dn"></span><div class="hp5 me${bs.hitMe?' hit':''}">${seg5(bs.me,c.php,bs.pMe)}</div><span class="dn"></span><div class="hp5 foe${bs.hitFoe?' hit':''}">${seg5(bs.en,c.ehp,bs.pEn)}</div>`;dv.children[0].textContent=`나 ${GATE[bs.key]?'남은 판 ':''}${Math.max(0,bs.me)}/${c.php}`;dv.children[2].textContent=`${c.n} ${Math.max(0,bs.en)}/${c.ehp}`;hb.prepend(dv);chEl.prepend(hb);chEl.classList.add('inbattle');document.body.classList.add('duelfit');syncDock();window.scrollTo({top:0});renderStatus();fitDuel();}
+ chEl.prepend(hb);chEl.classList.add('inbattle');document.body.classList.add('duelfit');syncDock();window.scrollTo({top:0});renderStatus();fitDuel();}
 function fitDuel(){if(!document.body.classList.contains('duelfit'))return;const il=story.querySelector('.ill.duel'),vs=story.querySelector('.vs');if(!il)return;
  il.style.height='';const sv=il.querySelector('svg');
  const vh=(window.visualViewport&&visualViewport.height)||innerHeight,top=il.getBoundingClientRect().top+scrollY;
- const avail=vh-dock.offsetHeight-top-(vs&&vs.offsetHeight||0)-14;const h=Math.max(120,Math.min(il.offsetHeight,avail));il.style.height=h+'px';
+ const avail=vh-dock.offsetHeight-top-(vs&&vs.offsetHeight||0)-14;const h=Math.max(72,Math.min(il.offsetHeight,avail));il.style.height=h+'px';
  if(sv){const o=sv.dataset.vb||(sv.dataset.vb=sv.getAttribute('viewBox'));const [x,y,W,H]=o.split(/[ ,]+/).map(Number);const nh=Math.min(H,W*h/il.clientWidth),y0=Math.max(0,Math.min(H-nh,H*.97-nh));sv.setAttribute('viewBox',`${x} ${y+y0} ${W} ${nh}`);sv.setAttribute('preserveAspectRatio','xMidYMid slice');}}
 addEventListener('resize',fitDuel);if(window.visualViewport)visualViewport.addEventListener('resize',fitDuel);
 function dmgRoll(base,lv){let x=base;if(lv===2&&rnd()<.5)x++;if(lv>=3)x++;return x;}
@@ -4895,7 +4895,7 @@ function play(key,resume,pre0){
  const opts=e.ch.map((c,i)=>{if(only&&!only.includes(i))return null;const r=reqOf(c);if(r.hide)return null;const t=wx(c.t);
   if(!r.ok)return{t,sub:`${r.label} ${r.lack}`,dis:true};
   if(c.end!==undefined)return{t,sub:r.tag?`${r.label} ${whenOf(r.tag)}에 얻었다`:(c.sub||undefined),on:()=>endSeg(i)};
-  if(c.du)return{t,sub:(r.label?r.label+' ':'')+(c.bimu?'비무에 나선다 · 져도 체력은 그대로':'대결에 나선다'),on:()=>{if(c.q&&c.q.si)s.stake=1;DC[key]=Object.assign({},G3.dc[c.du]);DC[key].n=wx(DC[key].n);DC[key].rk=wx(DC[key].rk);DC[key].rule=wx(DC[key].rule);DC[key].wp=wx(DC[key].wp||'검');startDuel(key,i);if(c.first){bs.en=Math.max(1,bs.en-1);bs.log.push('방심한 틈에 먼저 한 대를 먹였다.');bRender();}}};
+  if(c.du)return{t,sub:(r.label?r.label+' ':'')+(c.bimu?'비무에 나선다 · 져도 체력은 그대로':'대결에 나선다'),on:()=>{if(c.q&&c.q.si)s.stake=1;DC[key]=Object.assign({},G3.dc[c.du],{php:5,ehp:5});DC[key].n=wx(DC[key].n);DC[key].rk=wx(DC[key].rk);DC[key].rule=wx(DC[key].rule);DC[key].wp=wx(DC[key].wp||'검');startDuel(key,i);if(c.first){bs.en=Math.max(1,bs.en-1);bs.log.push('방심한 틈에 먼저 한 대를 먹였다.');bRender();}}};
   if(DUELS[key])return{t,sub:'대결에 나선다',on:()=>startDuel(key,i)};
   const sub=r.tag?`${r.label} ${whenOf(r.tag)}에 얻었다`:(r.label||undefined);
   return{t,sub,on:()=>result(key,i,rnd()<prob3(c)?0:1)};}).filter(Boolean);
@@ -5118,7 +5118,7 @@ const dAft=k=>!!(s.sd&&s.sd[k]!==undefined&&s.day>s.sd[k]);
 Object.assign(G3.dc,{
  maebok:{n:'검은 천을 감은 사내',wp:'도',rk:'흑풍채 · 도',php:3,ehp:3,ev:.3,dp:0,w:[.45,.3,.15,.1],crit:.1,ill:'market',rule:'골목 앞뒤가 막혔다. 먼저 상대의 칸을 다 깎는 쪽이 이긴다.'},
  pyo:{n:'뒤 수레에 붙은 산적',wp:'도',rk:'흑풍채 · 도',php:3,ehp:3,ev:.25,dp:0,w:[.45,.3,.15,.1],crit:.1,ill:'road',rule:'수레를 등지고 싸운다. 먼저 상대의 칸을 다 깎는 쪽이 이긴다.'},
- gwak:{n:'곽 관주',wp:'창',rk:'파진무관 관주 · 창',php:3,ehp:2,ev:.45,dp:-.05,w:[.4,.35,.15,.1],crit:.05,ill:'yard',rule:'관주는 창날을 헝겊으로 싸매고 창대로만 친다. 관주의 칸을 다 깎으면 한 번 닿은 것으로 쳐 준다.'}});
+ gwak:{n:'곽 관주',wp:'창',rk:'파진무관 관주 · 창',php:5,ehp:5,ev:.35,dp:-.05,w:[.4,.35,.15,.1],crit:.05,ill:'yard',rule:'관주는 창날을 헝겊으로 싸매고 창대로만 친다. 관주의 칸을 다 깎으면 한 번 닿은 것으로 쳐 준다.'}});
 
 /* ── 숨은 수치로 찾아오는 사건 ── */
 EV.yakjang2={title:'다시 온 약장수',place:'객잔 앞',pl:'객잔 앞',kind:'ret',zone:'town',ill:'market',
