@@ -565,7 +565,7 @@ dl.rows small.eff{color:var(--goldtext)}
 .sk .mvl{font-size:12.5px;margin:0;display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--hair);padding-top:5px}.sk .mvl span{color:var(--sealtext);font-family:var(--display)}
 .sk .pips.p3 i{max-width:60px}
 .ero{height:5px;margin:6px 0 2px;border-radius:3px;background:rgba(179,38,30,.14);overflow:hidden}.ero i{display:block;height:100%;width:0;background:#c0261e;border-radius:3px;transition:width .9s}
-.lvst{display:none}.sum h4{margin:14px 0 4px;font-size:13px;letter-spacing:.06em}.sum ul.lk3{margin:0;padding-left:18px;font-size:13px;line-height:1.65}.opt .tag.ret{color:var(--blood)}</style>
+.skipbtn{display:block;margin:0 auto 14px}.lvst{display:none}.sum h4{margin:14px 0 4px;font-size:13px;letter-spacing:.06em}.sum ul.lk3{margin:0;padding-left:18px;font-size:13px;line-height:1.65}.opt .tag.ret{color:var(--blood)}</style>
 </head><body>
 <div id="hdr" hidden>
   <div class="wrap">
@@ -592,7 +592,7 @@ dl.rows small.eff{color:var(--goldtext)}
 <div id="dock" hidden><div class="dockin"><div id="choices"></div></div></div>
 <div id="sheet" hidden><div class="sheetbox" id="sheetBox"></div></div>
 <script>
-const D={"prologue": "눈을 떴을 때 나는 퇴근길 지하철이 아니라 흙바닥에 누워 있었다. 머리 위에는 반쯤 내려앉은 기와지붕이 있었고, 그 틈으로 본 적 없이 많은 별이 보였다.\n\n‘……꿈이면 등이 이렇게 배길 리가 없는데.’\n\n휴대폰은 신호가 한 칸도 잡히지 않았다. 손전등을 켜 보니 목이 떨어져 나간 불상이 앉아 있는 작은 사당이었다. 그때 눈앞에 빛나는 글자가 떠올랐다.\n\n@〔시스템〕 사용자를 확인했습니다.\n@〔상태〕 경지 없음 · 내공 0 · 소지금 0\n@〔언어 보정〕 이 세계의 말과 글을 읽고 말할 수 있습니다.\n\n‘상태창? 이거 내가 맨날 읽던 그거잖아.’\n\n불상 뒤에는 겉장이 그슬린 책 한 권이 떨어져 있었다. 血劫實記(혈겁실기), 혈교 전쟁 기록서였다. 한자인데도 뜻이 저절로 읽혔다.\n\n서쪽에서 온 혈교는 적이 흘린 피로 제 상처를 메웠기에 베어도 베어도 일어섰고, 네 세력이 한편이 되어 싸웠는데도 문파의 절반이 무너졌다고 했다. 이름 모를 은거기인의 불꽃이 교주의 피를 한 방울도 남기지 않고 태운 끝에야 교주의 목이 떨어졌다.\n\n목이 잘린 혈교주는 웃으며 말했다.\n“피는 사라지지 않는다. 또다시 무림은 피로 물들 것이니, 이내 경배하라.”\n\n@〔분석〕 이 책이 쓰인 때 - 지금으로부터 10년 전\n\n‘끝난 얘기라더니, 마지막 줄이 왜 이래.’\n\n나는 책을 품에 넣고 바닥에 흩어진 병기들 쪽으로 손을 뻗었다.\n\n@〔퀘스트〕 병기를 고르십시오. 한번 고르면 바꿀 수 없습니다.", "events": {}, "mark": "\u0000", "hints": {}, "hintGiil": ""};
+const D={"prologue": "눈을 떴을 때 나는 퇴근길 지하철이 아니라 흙바닥에 누워 있었다.\n머리 위에는 반쯤 내려앉은 기와지붕이 있었고, 그 틈으로 본 적 없이 많은 별이 보였다.\n\n‘……꿈이면 등이 이렇게 배길 리가 없는데.’\n\n주머니의 휴대폰은 켜지기는 했지만 신호가 한 칸도 잡히지 않았다.\n손전등을 켜 보니 그곳은 목이 떨어져 나간 불상이 앉아 있는 작은 사당이었다.\n바닥에는 녹슨 병기 몇 자루와 깨진 그릇이 흩어져 있었는데, 누가 급하게 버리고 떠난 자리 같았다.\n\n그때 눈앞에 빛나는 글자가 떠올랐다.\n\n@〔시스템〕 사용자를 확인했습니다.\n@〔상태〕 경지 없음 · 내공 0 · 소지금 0\n@〔언어 보정〕 이 세계의 말과 글을 읽고 말할 수 있습니다.\n\n‘상태창? 이거 내가 맨날 읽던 그거잖아.’\n\n반가운 마음은 둘째 줄을 다시 읽는 순간 사라졌다.\n무협지를 십 년 넘게 읽었으니, 내공이 영인 놈이 이런 데서 어떻게 되는지는 누구보다 잘 알았다.\n\n불상 뒤쪽에는 손바닥만 한 책 한 권이 떨어져 있었다.\n겉장은 불에 그슬려 있었고, 제목 자리에는 붓으로 눌러 쓴 넉 자가 남아 있었다.\n\n# 血劫實記(혈겁실기) · 혈교 전쟁 기록서\n\n한자인데도 뜻이 저절로 읽혔다.\n나는 불상에 등을 기대고 앉아서 휴대폰 불빛으로 책장을 넘겼다.\n\n구파일방과 오대세가, 사파, 그리고 마교까지 네 세력이 칼끝을 맞댄 채 그럭저럭 균형을 이루던 때가 있었다고 했다.\n그 균형을 깬 것이 서쪽에서 온 혈교였다.\n\n혈교는 적이 흘린 피로 제 상처를 메웠기에 베어도 베어도 일어섰다.\n교주가 익힌 것은 상대의 피를 빨아들여 생기와 내공을 끝없이 갈취하는 적혈불멸신공(赤血不滅神功)이었고, 붉은 피가 남아 있는 한 그는 쓰러지지 않았다.\n\n‘피를 빨아서 안 죽는 최종 보스라. 설정 한번 고약하네.’\n\n네 세력이 한편이 되어 싸웠는데도 문파의 절반이 무너졌다.\n그때 이름 모를 은거기인 하나가 나타났다고 책은 적고 있었다.\n그의 손에서 피어난 태양진화결(太陽眞火訣)의 불꽃은 교주의 피를 닿는 족족 증발시켰고, 되살아날 피가 한 방울도 남지 않은 끝에 교주의 목이 떨어졌다.\n\n그다음 장은 한 줄만 적혀 있었다.\n글쓴이는 그 줄만 먹을 새로 갈아 쓴 듯, 다른 장보다 글씨가 짙었다.\n\n목이 잘린 혈교주는 웃으며 말했다.\n!!“피는 사라지지 않는다. 또다시 무림은 피로 물들 것이니, 이내 경배하라.”\n\n책은 거기서 끝났고, 뒷장에는 글쓴이가 붓을 놓은 해만 적혀 있었다.\n\n@〔분석〕 이 책이 쓰인 때 - 지금으로부터 10년 전\n\n‘끝난 얘기라더니, 마지막 줄이 왜 이래.’\n\n십 년이 지났다면 그 말이 헛소리였는지 아닌지는 바깥에 나가 봐야 알 일이었다.\n휴대폰 배터리는 31%가 남아 있었다.\n나는 화면을 끄고 바닥에 흩어진 병기들 쪽으로 손을 뻗었다.\n\n@〔퀘스트〕 병기를 고르십시오. 한번 고르면 바꿀 수 없습니다.", "events": {}, "mark": "\u0000", "hints": {}, "hintGiil": ""};
 const $=q=>document.querySelector(q);
 const story=$('#story'),chEl=$('#choices'),dock=$('#dock');
 const rnd=()=>Math.random();
@@ -2753,7 +2753,7 @@ function renderStatus(){const hdr=$('#hdr');if(!s){hdr.hidden=true;return;}hdr.h
  const night=document.documentElement.dataset.time==='night';
  $('#hRealm').innerHTML=s.realm?`${REALM[s.realm]}<small>Lv ${s.lv}</small>`:REALM[0];
  const sp=$('#hSp');sp.textContent=s.ptS||'';sp.hidden=!s.ptS;
- const e=EV[s.cur];$('#hPlace').textContent=e?e.place:(s.phase==='town'?'고을':'낙하검문');
+ const e=EV[s.cur];$('#hPlace').textContent=e?e.place:(s.cur==='0'?'사당':s.cur==='~route'?'산길':s.phase==='town'?'고을':'낙하검문');
  $('#hDay').innerHTML=`${night?MOONI:SUNI}<span></span>`;$('#hDay span').textContent=`${DN[s.day]} · ${s.slot===9?'밤':SLOT[Math.min(3,s.slot)]}`;
  const segs=n=>[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');$('#hHp').innerHTML=segs(s.hp);$('#hMd').innerHTML=segs(s.sp);
  $('#hNg').style.width=(s.realm?s.xp*10:Math.min(100,s.xp*2.5))+'%';$('#hNgN').textContent=s.realm?`${s.xp}/10`:`${s.xp}`;
@@ -3033,9 +3033,13 @@ function sumCard(){const d=document.createElement('div');d.className='card sum';
  d.innerHTML=`<span class="grp">여기까지 · ${DN[s.day]}</span><h3>${WN[s.w||0]} · ${s.realm?`${REALM[s.realm]} 레벨 ${s.lv}`:'경지 없음'}</h3><dl><dt>재주</dt><dd>${jj}</dd><dt>익힌 것</dt><dd>${sk}</dd><dt>남은 것</dt><dd>체력 ${s.hp} · 심력 ${s.sp} · 은자 ${s.silver}냥 · 먹을 것 ${s.rice}끼</dd><dt>꼬리표</dt><dd>${tg}</dd></dl><h4>지금까지 이어진 일</h4><ul class="lk3">${lk}</ul><h4>내공이 오른 곳</h4><ul class="lk3">${xl}</ul>`;return d;}
 
 /* 서장 → 병기 → 내려온 길 → 고을 */
+const WPICK=()=>{const pick=w=>()=>{s.w=w;wset();route();};return[{t:'녹슨 검을 집는다',sub:'검',on:pick(0)},{t:'이가 빠진 도를 집는다',sub:'도',on:pick(1)},{t:'자루가 갈라진 창을 집는다',sub:'창',on:pick(2)},{t:'아무것도 집지 않고 주먹을 쥔다',sub:'권',on:pick(3)}];};
 function prologue(){s=fresh();s.cur='0';setTime('night');HIST=[];snap('0');save('0');
- const pick=w=>()=>{s.w=w;wset();route();};
- scene('무너진 사당','서장(序章)',D.prologue,[{t:'녹슨 검을 집는다',sub:'검',on:pick(0)},{t:'이가 빠진 도를 집는다',sub:'도',on:pick(1)},{t:'자루가 갈라진 창을 집는다',sub:'창',on:pick(2)},{t:'아무것도 집지 않고 주먹을 쥔다',sub:'권',on:pick(3)}],{k:'stone',seed:'pro',must:1});sysAsk();}
+ scene('무너진 사당','서장(序章)',D.prologue,WPICK(),{k:'stone',seed:'pro',must:1});sysAsk();
+ const b=document.createElement('button');b.type='button';b.className='backlnk skipbtn';b.textContent='서장을 건너뛰고 병기를 고른다 →';b.addEventListener('click',pickWeapon);story.prepend(b);}
+function pickWeapon(){twStop();scene('무너진 사당','서장(序章) · 병기',`무너진 사당 바닥에 녹슨 병기 몇 자루가 흩어져 있었다.
+
+@〔퀘스트〕 병기를 고르십시오. 한번 고르면 바꿀 수 없습니다.`,WPICK(),{k:'stone',seed:'pro',must:1});sysAsk();}
 function route(resume){s.cur='~route';wset();if(!resume){s.n++;snap('~route');save('~route');}
  setTime('day');const go=fx=>()=>{const n=[],c=[];apply3(fx,n,c,{title:'산을 내려온 길',pick:''});arrive();};
  const base=[['tag','혈겁실기']];
