@@ -1286,7 +1286,7 @@ function prologue(){s=fresh();s.cur='0';setTime('night');HIST=[];snap('0');save(
  scene('무너진 사당','서장(序章)',D.prologue,[{t:'녹슨 검을 집는다',sub:'검 · 섬서 낙하검문',on:()=>{s.fl['검']=1;play('1');}},{t:'도를 집는다',sub:'잠금 · 나중에 연다',dis:true},{t:'창을 집는다',sub:'잠금 · 나중에 연다',dis:true},{t:'병기를 집지 않는다',sub:'권 · 잠금 · 나중에 연다',dis:true}],{k:'stone',seed:'pro',must:1});sysAsk();}
 function title(){setTime('day');s=null;bs=null;_inDuel=false;twStop();$('#hdr').hidden=true;story.innerHTML='';chEl.innerHTML='';document.body.classList.remove('duelfit');
  const sc=ikScene('mount','cover',false);
- const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${ikWrap(sc.s+ikGrain(sc.id),'표지 그림',sealP('武林天下'))}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">섬서 편 시험판 6 · 12월 23일</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
+ const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${ikWrap(sc.s+ikGrain(sc.id),'표지 그림',sealP('武林天下'))}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">섬서 편 시험판 6 · 12월 24일</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
  const sv=loadSave();const opts=[{t:'새로 시작한다',on:()=>{wipe();prologue();}}];
  if(sv&&sv.s&&sv.key)opts.push({t:'이어서 한다',sub:`${sv.s.sect?'낙하검문':'떠돌이'} · ${REALM[sv.s.realm]}${sv.s.realm?' Lv '+sv.s.lv:''} · 사건 ${sv.s.n}`,on:()=>{s=sv.s;if(sv.key==='0')return prologue();HIST=Array.isArray(sv.hist)?sv.hist:[];let h=HIST[HIST.length-1];if(!h||h.key!==sv.key){snap(sv.key);h=HIST[HIST.length-1];}play(sv.key,true,h.pre);}});
  setChoices(opts);window.scrollTo({top:0});}
@@ -4666,7 +4666,7 @@ function apply3(fx,notes,chips,ctx){(fx||[]).forEach(f=>{const t=f[0],sg=n=>(n>0
  else if(t==='silver'){s.silver=Math.max(0,s.silver+f[1]);chips.push([f[1]<0?'lose':'gain',`은자 ${sg(f[1])}냥`]);}
  else if(t==='sor'){if(s.silver>0){s.silver--;chips.push(['lose','은자 -1냥']);}else if(s.rice>0){s.rice--;chips.push(['lose','먹을 것 -1끼']);}}
  else if(t==='tag'){if(!s.tags[f[1]]){s.tags[f[1]]={d:s.day,sl:s.slot,ev:ctx.title||'',pick:ctx.pick||''};s.fl[f[1]]=1;if(ITEMS.has(f[1]))notes.push(['g',`손에 넣은 것 · ${f[1]}`]);}}
- else if(t==='untag'){if(s.tags[f[1]]){delete s.tags[f[1]];delete s.fl[f[1]];}}
+ else if(t==='untag'){if(s.tags[f[1]]){delete s.tags[f[1]];delete s.fl[f[1]];if(ITEMS.has(f[1])||f[2])chips.push(['lose',`${f[1]} -1`]);}}
  else if(t==='flag')s.fl[f[1]]=1;
  else if(t==='jae'){if(f[2])jaeUp(f[1],notes,f[2]);}
  else if(t==='xp'){addXp(f[1],f[2],notes);}
@@ -4773,10 +4773,10 @@ function night(resume,msg){s.cur='~night';s.slot=9;if(!resume){s.n++;snap('~nigh
  if(s.poison)L.push('# 몸에 오른 독이 가시지 않았다. 풀지 않고 밤을 넘기면 체력이 깎인다.');
  const heal=(lab,q,fn)=>{const r=reqOf({q});opts.push(r.ok?{t:lab,sub:r.label,on:fn}:{t:lab,sub:`${r.label} ${r.lack}`,dis:true});};
  const herb=()=>`${whenOf('약초꾼의 풀')} · 「약초꾼의 풀」`;
- if(s.bleed){heal('약초꾼의 풀을 씹어서 상처에 붙인다',{tg:'약초꾼의 풀'},()=>{link(herb(),'피가 나는 상처를 다스렸다');s.bleed=0;night(true,'풀을 씹어 붙이자 피가 잦아들었다.');});
-  heal('헝겊으로 상처를 단단히 묶는다',{j:['의술',1]},()=>{s.bleed=0;jaeUp('의술',[]);night(true,'배운 대로 묶으니 피가 잦아들었다.');});}
- if(s.poison)heal('약초꾼의 풀을 달여 마신다',{tg:'약초꾼의 풀'},()=>{link(herb(),'몸에 오른 독을 풀었다');s.poison=0;night(true,'쓴 물을 넘기자 부기가 가라앉기 시작했다.');});
- if(s.bleed||s.poison)heal('의원을 찾아가서 맡긴다',{si:1},()=>{s.silver--;s.bleed=0;s.poison=0;night(true,'의원은 은자 한 냥을 받고 상처를 꿰매고 침을 놓았다.');});
+ if(s.bleed){heal('약초꾼의 풀을 씹어서 상처에 붙인다',{tg:'약초꾼의 풀'},()=>{link(herb(),'피가 나는 상처를 다스렸다');s.bleed=0;endNight('풀을 씹어 붙이자 피가 잦아들었다.');});
+  heal('헝겊으로 상처를 단단히 묶는다',{j:['의술',1]},()=>{s.bleed=0;jaeUp('의술',[]);endNight('배운 대로 묶으니 피가 잦아들었다.');});}
+ if(s.poison)heal('약초꾼의 풀을 달여 마신다',{tg:'약초꾼의 풀'},()=>{link(herb(),'몸에 오른 독을 풀었다');s.poison=0;endNight('쓴 물을 넘기자 부기가 가라앉기 시작했다.');});
+ if(s.bleed||s.poison)heal('의원을 찾아가서 맡긴다',{si:1},()=>{s.silver--;s.bleed=0;s.poison=0;endNight('의원은 은자 한 냥을 받고 상처를 꿰매고 침을 놓았다.');});
  if(s.ate)opts.push({t:'일찍 눕는다',sub:'저녁은 이미 먹었다',on:()=>sleep({eat:1})});
  else{opts.push(s.rice>0?{t:'죽 한 그릇을 먹고 일찍 잔다',sub:'〔쌀 1끼〕',on:()=>{s.rice--;sleep({eat:1});}}:{t:'죽 한 그릇을 먹고 일찍 잔다',sub:'〔쌀 1끼〕 쌀이 없다',dis:true});
   opts.push({t:'쌀을 아끼느라 물만 마시고 잔다',sub:'끼니를 거른다 · 회복이 없다',on:()=>sleep({eat:0})});}
@@ -4785,11 +4785,12 @@ function night(resume,msg){s.cur='~night';s.slot=9;if(!resume){s.n++;snap('~nigh
  opts.push({t:'자는 척하다가 몰래 연무장으로 나간다',sub:'잠을 줄인다 · 회복이 없다',on:()=>{if(!s.ate&&s.rice>0){s.rice--;s.ate=1;}if(!s.seen.bam)play('bam');else soloNight();}});
  _back=2;scene(`${DN[s.day]} 밤`,'낙하검문 · 밤',L.join('\n\n'),opts,{k:'backyard',seed:'night'+s.day,seal:'落霞'});sysAsk();}
 function soloNight(){const notes=[],chips=[];apply3([['prof']],notes,chips,{});s.sleepNote={x:'달빛 아래에서 혼자 목검을 휘둘렀다. 문주의 방은 불이 꺼져 있었고, 닭이 울 무렵에야 방에 들어가 눈을 붙였다.',chips,notes};morning();}
+function endNight(msg){if(msg)s.nmsg=msg;if(!s.ate&&s.rice>0){s.rice--;s.ate=1;}sleep({eat:s.ate,rough:!inSect()});}
 function sleep(o){const notes=[],chips=[];if(o.eat)s.ate=1;
  if(s.ate){const hb=s.hp,sb=s.sp;if(s.hp<3)s.hp++;if(s.sp<3)s.sp++;if(s.hp>hb)chips.push(['hp','체력 +1 · 먹고 잤다']);if(s.sp>sb)chips.push(['sp','심력 +1 · 먹고 잤다']);}
  let x=o.inn?'객잔 이불은 은자 값을 했다. 눈을 감자마자 아침이었다.':o.host?'쌀집 사랑채 아랫목은 따뜻했다. 주인은 아침에 누룽지까지 긁어 주었다.':s.ate?'스물아홉 개의 빈 방 가운데 하나에 누웠다. 문풍지가 밤새 울었지만 배가 차니 잠은 왔다.':'물로 채운 배는 한밤중에 꺼졌다. 뒤척이다 보니 창이 밝아 있었다.';
  if(o.inn){const r=G3.rumor.filter(a=>!s.seen[a[0]]);if(r.length)x+='\n\n'+pickOne(r)[1];}
- s.sleepNote={x,chips,notes};morning();}
+ s.sleepNote={x:(s.nmsg?s.nmsg+'\n\n':'')+x,chips,notes};s.nmsg=0;morning();}
 function morning(resume){if(!resume){const notes=[],chips=[],L=[],sn=s.sleepNote;s.sleepNote=null;if(sn){L.push(sn.x);chips.push(...sn.chips);notes.push(...sn.notes);}
   if(s.ate)s.hunger=0;else s.hunger=Math.min(2,s.hunger+1);
   if(s.hunger>=2){s.sp=Math.max(0,s.sp-1);chips.push(['sp','심력 -1 · 굶주림']);L.push('이틀을 굶었더니 일어설 때 눈앞이 아득했다.');}
@@ -4973,10 +4974,10 @@ function night(resume,msg){
  if(s.poison)L.push('# 몸에 오른 독이 가시지 않았다. 풀지 않고 밤을 넘기면 체력이 깎인다.');
  const heal=(lab,q,fn)=>{const r=reqOf({q});opts.push(r.ok?{t:lab,sub:r.label,on:fn}:{t:lab,sub:`${r.label} ${r.lack}`,dis:true});};
  const herb=()=>`${whenOf('약초꾼의 풀')} · 「약초꾼의 풀」`;
- if(s.bleed){heal('약초꾼의 풀을 씹어서 상처에 붙인다',{tg:'약초꾼의 풀'},()=>{link(herb(),'피가 나는 상처를 다스렸다');s.bleed=0;night(true,'풀을 씹어 붙이자 피가 잦아들었다.');});
-  heal('헝겊으로 상처를 단단히 묶는다',{j:['의술',1]},()=>{s.bleed=0;jaeUp('의술',[]);night(true,'배운 대로 묶으니 피가 잦아들었다.');});}
- if(s.poison)heal('약초꾼의 풀을 달여 마신다',{tg:'약초꾼의 풀'},()=>{link(herb(),'몸에 오른 독을 풀었다');s.poison=0;night(true,'쓴 물을 넘기자 부기가 가라앉기 시작했다.');});
- if(s.bleed||s.poison)heal('의원을 찾아가서 맡긴다',{si:1},()=>{s.silver--;s.bleed=0;s.poison=0;night(true,'의원은 은자 한 냥을 받고 상처를 꿰매고 침을 놓았다.');});
+ if(s.bleed){heal('약초꾼의 풀을 씹어서 상처에 붙인다',{tg:'약초꾼의 풀'},()=>{link(herb(),'피가 나는 상처를 다스렸다');s.bleed=0;endNight('풀을 씹어 붙이자 피가 잦아들었다.');});
+  heal('헝겊으로 상처를 단단히 묶는다',{j:['의술',1]},()=>{s.bleed=0;jaeUp('의술',[]);endNight('배운 대로 묶으니 피가 잦아들었다.');});}
+ if(s.poison)heal('약초꾼의 풀을 달여 마신다',{tg:'약초꾼의 풀'},()=>{link(herb(),'몸에 오른 독을 풀었다');s.poison=0;endNight('쓴 물을 넘기자 부기가 가라앉기 시작했다.');});
+ if(s.bleed||s.poison)heal('의원을 찾아가서 맡긴다',{si:1},()=>{s.silver--;s.bleed=0;s.poison=0;endNight('의원은 은자 한 냥을 받고 상처를 꿰매고 침을 놓았다.');});
  const inn=()=>opts.push(s.silver>=2?{t:'객잔에 가서 국밥을 먹고 잔다',sub:'〔은자 2냥〕 체력과 심력이 돌아온다',on:()=>{s.silver-=2;sleep({eat:1,inn:1});}}:{t:'객잔에 가서 국밥을 먹고 잔다',sub:'〔은자 2냥〕 은자가 모자란다',dis:true});
  if(sect){
   if(s.ate)opts.push({t:'일찍 눕는다',sub:'저녁은 이미 먹었다',on:()=>sleep({eat:1})});
@@ -4997,12 +4998,13 @@ function night(resume,msg){
  if(s.phase==='town'&&s.seen.tteona)opts.push({t:'짐을 챙겨서 성문으로 간다',sub:'고을을 떠날 길을 고른다',on:leaveAgain});
  if(yungList().length)opts.push({t:'배운 것들을 하나로 꿰어 본다',sub:'융회(融會) · 마스터한 기술 둘을 하나로',on:yung});
  _back=2;scene(`${DN[s.day]} 밤`,sect?'낙하검문 · 밤':'고을 · 밤',L.join('\n\n'),opts,{k:sect?'backyard':'market',seed:'night'+s.day,seal:sect?'落霞':''});sysAsk();}
+function endNight(msg){if(msg)s.nmsg=msg;if(!s.ate&&s.rice>0){s.rice--;s.ate=1;}sleep({eat:s.ate,rough:!inSect()});}
 function sleep(o){const notes=[],chips=[];if(o.eat)s.ate=1;
  const tr=s.trainN===s.day?(s.trainK===1&&lieDown()?-1:s.trainK):-1;if(tr>=0)notes.push(['n',tr===0?'밤늦게까지 수련해서 체력이 돌아오지 않았다':'밤늦게까지 운기해서 심력이 돌아오지 않았다']);
  if(s.ate){const hb=s.hp,sb=s.sp;if(s.hp<3&&tr!==0)s.hp++;if(!o.rough&&s.sp<3&&tr!==1)s.sp++;if(s.hp>hb)chips.push(['hp','체력 +1 · 먹고 잤다']);if(s.sp>sb)chips.push(['sp','심력 +1 · 지붕 밑에서 먹고 잤다']);}
  let x=o.inn?'객잔 이불은 은자 값을 했다. 눈을 감자마자 아침이었다.':o.host?'쌀집 사랑채 아랫목은 따뜻했다. 주인은 아침에 누룽지까지 긁어 주었다.':o.rough?(s.ate?'객잔 뒷담 처마 밑에 등을 붙이고 누웠다. 배는 채웠어도 돌바닥의 찬 기운은 뼈까지 올라왔다.':'빈속으로 처마 밑에 웅크렸다. 국밥 냄새가 담을 넘어올 때마다 잠이 깼다.'):s.ate?'스물아홉 개의 빈 방 가운데 하나에 누웠다. 문풍지가 밤새 울었지만 배가 차니 잠은 왔다.':'물로 채운 배는 한밤중에 꺼졌다. 뒤척이다 보니 창이 밝아 있었다.';
  if(o.inn){const r=G3.rumor.filter(a=>!s.seen[a[0]]&&EV[a[0]]&&(zoneOf(a[0])==='town'||inSect()));if(r.length)x+='\n\n'+pickOne(r)[1];}
- s.sleepNote={x,chips,notes};morning();}
+ s.sleepNote={x:(s.nmsg?s.nmsg+'\n\n':'')+x,chips,notes};s.nmsg=0;morning();}
 function morning(resume){if(!resume){const notes=[],chips=[],L=[],sn=s.sleepNote;s.sleepNote=null;if(sn){L.push(sn.x);chips.push(...sn.chips);notes.push(...sn.notes);}
   if(s.ate)s.hunger=0;else s.hunger=Math.min(2,s.hunger+1);
   if(s.hunger>=2){s.sp=Math.max(0,s.sp-1);chips.push(['sp','심력 -1 · 굶주림']);L.push('이틀을 굶었더니 일어설 때 눈앞이 아득했다.');}
@@ -8189,7 +8191,7 @@ ch:[
 
 그는 고기를 한 번 뒤집었다.
 
-“책에는 이긴 얘기만 남아. 굶은 얘기, 무서웠던 얘기는 쓰는 놈이 빼지. 역사란 게 원래 그런 거다. 너는 빠진 데까지 읽어라.”
+“책에는 늘 주인공만 이야기하기 마련이지. 같이 죽은 놈들도 기억해 줘야 하는데 말이야. 아무튼 역사란 그런 것이거늘…….”
 
 @〔기록〕 책에 없는 이야기 1건을 저장했습니다.`,f:[['xp',3,'깨달음 · 책에 적힌 싸움과 실제 싸움이 어떻게 다른지 들었다'],['tag','책에 없는 이야기'],['g','기인',2]]},
  {x:`“밥 앞에서 죽은 놈들 얘기를 꺼내는 건 어디서 배운 버릇이냐.”
@@ -9128,7 +9130,7 @@ ch:[
 
 그는 좌판 위에 은자 한 냥을 올려놓았다.
 
-“치렀소. 처음 부른 값 그대로.”`,f:[['untag','혈겁실기'],['silver',1],['xp',2,'대결 · 책 거간꾼의 덩치에게 졌다'],['tag','빼앗긴 책']]}]},
+“치렀소. 처음 부른 값 그대로.”`,f:[['untag','혈겁실기',1],['silver',1],['xp',2,'대결 · 책 거간꾼의 덩치에게 졌다'],['tag','빼앗긴 책']]}]},
 {t:'덩치가 저는 다리 쪽으로 돌아서 선다',q:{j:['안목',1]},du:'z_deongchi',first:1,fmsg:'저는 다리 쪽으로 돌자 덩치는 몸을 트는 것이 한발 늦었다. 그 틈에 먼저 한 대를 넣었다.',o:[
  {x:`덩치는 궤짝을 끌어안고 주저앉았다. 거간꾼이 부채 너머로 물었다.
 
@@ -9147,7 +9149,7 @@ ch:[
 
 “값은 치르리다. 처음 부른 대로 한 냥.”
 
-은자 한 냥이 좌판 위에서 한참 돌다가 멈췄다.`,f:[['untag','혈겁실기'],['silver',1],['xp',2,'대결 · 책 거간꾼의 덩치에게 졌다'],['tag','빼앗긴 책']]}]}
+은자 한 냥이 좌판 위에서 한참 돌다가 멈췄다.`,f:[['untag','혈겁실기',1],['silver',1],['xp',2,'대결 · 책 거간꾼의 덩치에게 졌다'],['tag','빼앗긴 책']]}]}
 ]},[{c:()=>T('혈겁실기'),x:'품에 넣은 『혈겁실기』는 두꺼워서, 옷깃 사이로 모서리가 늘 삐져나와 있었다.',l:LT('혈겁실기','『혈겁실기』를 손에 넣었다')}]);
 
 addEv('jim',{title:'열세 번째 지게',place:'싸전 골목',pl:'싸전 골목',ill:'market',dz:1,
@@ -9176,7 +9178,11 @@ ch:[
 
 맨 앞의 사내가 담 밑에 자리 하나를 손바닥으로 쓸어 주었다.
 
-“밀어내는 건 옛날 얘기고, 요새는 일이 많아서 이긴 놈만 더 받소. 지게는 내일 주리다.”`,f:[['xp',5,'대결 · 싸전 골목의 막내 짐꾼을 이겼다'],['tag','짐꾼 자리']]},
+“밀어내는 건 옛날 얘기고, 요새는 일이 많아서 이긴 놈만 더 받소. 지게는 내일 주리다.”
+
+그는 곰방대 쌈지에서 은자 한 냥을 꺼내 그 자리 위에 올려놓았다.
+
+“들임 턱이오. 새로 온 사람이 첫날 굶으면 지게를 못 지니까 골목에서 걷어 주는 거요.”`,f:[['silver',1],['xp',5,'대결 · 싸전 골목의 막내 짐꾼을 이겼다'],['tag','짐꾼 자리']]},
  {x:`작대기가 맞부딪치자 내 것이 먼저 손에서 빠졌다. 막내는 치지 않고 작대기 끝으로 내 가슴을 가만히 밀었다. 그것만으로 담까지 밀려갔다.
 
 “형님, 이 손님 가벼워요.”
@@ -9194,7 +9200,9 @@ ch:[
 
 “섬을 질 줄 알고 작대기도 쓸 줄 아는 놈은 오랜만이오. 댁이 열셋째요. 지게는 내일 주리다.”
 “막내는 어떻게 됩니까?”
-“막내는 막내지. 댁이 들어와도 제일 어린 건 저놈이오.”`,f:[['xp',5,'대결 · 싸전 골목의 막내 짐꾼을 이겼다'],['jae','완력','쌀 한 섬을 지고 일어섰다'],['tag','짐꾼 자리']]},
+“막내는 막내지. 댁이 들어와도 제일 어린 건 저놈이오.”
+
+그는 곰방대 쌈지에서 은자 한 냥을 꺼내 내 손에 놓았다. 새로 온 사람이 첫날 굶지 말라고 골목에서 걷어 주는 돈이라고 했다.`,f:[['silver',1],['xp',5,'대결 · 싸전 골목의 막내 짐꾼을 이겼다'],['jae','완력','쌀 한 섬을 지고 일어섰다'],['tag','짐꾼 자리']]},
  {x:`먼저 넣은 한 대에 막내가 정신을 차렸다. 그다음부터는 작대기가 맞부딪칠 때마다 내 손바닥이 울렸고, 네 번째에 놓쳤다.
 
 “섬은 잘 지더니 작대기는 가볍네.”
@@ -9235,7 +9243,7 @@ ch:[
 
 “읽었으면 됐다. 뭐라고 써 있는지는 말하지 마. 나는 모르는 게 낫겠다.”
 
-마삼은 책을 덮고, 업혀 온 값이라면서 내 주머니에서 나오는 대로 가져갔다.`,f:[['sor'],['xp',2,'대결 · 마삼이 보낸 사내에게 졌다'],['tag','줄 사이의 이름들'],['g','흑풍채',1]]}]},
+마삼은 책을 덮었다. 업혀 온 값을 받으려고 손을 내밀다가, 읽어 준 값과 맞비긴다면서 도로 거두었다.`,f:[['xp',2,'대결 · 마삼이 보낸 사내에게 졌다'],['tag','줄 사이의 이름들'],['g','흑풍채',1]]}]},
 {t:'따라가는 척하다가 골목 모퉁이에서 돌아선다',q:{j:['경신',1]},du:'z_meongseok',first:1,fmsg:'모퉁이를 돌자마자 돌아섰다. 사내는 뒤따라오다가 먼저 한 대를 맞았다.',o:[
  {x:`사내는 모퉁이 담에 등을 대고 미끄러져 앉았다.
 
@@ -9256,7 +9264,7 @@ ch:[
 
 “읽었으면 됐다. 뭐라고 써 있는지는 말하지 마.”
 
-그는 책을 덮고, 업혀 온 값이라면서 내 주머니에서 나오는 대로 가져갔다.`,f:[['sor'],['xp',2,'대결 · 마삼이 보낸 사내에게 졌다'],['tag','줄 사이의 이름들'],['g','흑풍채',1]]}]}
+그는 책을 덮었다. 업혀 온 값은 읽어 준 값과 맞비긴다고 했다.`,f:[['xp',2,'대결 · 마삼이 보낸 사내에게 졌다'],['tag','줄 사이의 이름들'],['g','흑풍채',1]]}]}
 ]},[{c:()=>SN('tujeon'),x:()=>`${ago('tujeon')} 마구간 투전판에서 마삼 옆에 앉아 있던 사내가 객잔 뒷골목에서 나를 기다리고 있었다.`,l:LS('tujeon')}]);
 
 addEv('sanyang2',{title:'산에 데려갈 사람',place:'가죽전 앞',pl:'가죽전 앞',ill:'gate',dz:1,
@@ -9283,7 +9291,9 @@ ch:[
 
 그는 가죽을 풀면서 가죽전 쪽으로 턱짓을 했다.
 
-“길잡이 자리는 댁 거요. 산에 드는 날은 가죽전 주인이 정하오. 그때까지 고을에 있으면 부르리다.”`,f:[['xp',5,'대결 · 사냥패의 창잡이를 이겼다'],['tag','사냥패의 길잡이 자리'],['g','패',1]]},
+“길잡이 자리는 댁 거요. 산에 드는 날은 가죽전 주인이 정하오. 그때까지 고을에 있으면 부르리다.”
+
+그는 가죽전에 들어갔다 나와서 은자 한 냥을 내밀었다. 길잡이 삯의 선금이라고 했다.`,f:[['silver',1],['xp',5,'대결 · 사냥패의 창잡이를 이겼다'],['tag','사냥패의 길잡이 자리'],['g','패',1]]},
  {x:`싸맨 창끝이 가슴을 밀었고, 나는 가죽전 문턱에 걸터앉았다.
 
 “업고 내려올 사람이구먼.”
@@ -9305,7 +9315,9 @@ ch:[
 
 그는 한참 창끝을 내려다보다가 가죽을 풀었다.
 
-“길잡이 자리는 댁 거요. 엄 영감 얘기는 내가 패에 전하리다. 듣는 놈이 있을지는 모르겠소.”`,f:[['xp',5,'대결 · 사냥패의 창잡이를 이겼다'],['tag','사냥패의 길잡이 자리'],['g','협',1],['g','사냥꾼',1]]},
+“길잡이 자리는 댁 거요. 엄 영감 얘기는 내가 패에 전하리다. 듣는 놈이 있을지는 모르겠소.”
+
+그는 가죽전에 들어갔다 나와서 은자 한 냥을 내밀었다. 길잡이 삯의 선금이라고 했다.`,f:[['silver',1],['xp',5,'대결 · 사냥패의 창잡이를 이겼다'],['tag','사냥패의 길잡이 자리'],['g','협',1],['g','사냥꾼',1]]},
  {x:`“덤비지도 않고 비키지도 않았답니다. 뭘 잡으러 왔는지 다 아는 눈이었다고요.”
 “겁쟁이들은 다 그렇게 말하오.”
 
@@ -9574,7 +9586,11 @@ ch:[
 
 거적 두른 셋이 서로 얼굴을 건너다보았다. 왕초가 그쪽에 대고 소리를 질렀다.
 
-“뭘 봐! 이긴 놈이 안쪽이야. 그게 법이야.”`,f:[['xp',5,'대결 · 처마 밑의 왕초를 이겼다'],['tag','처마 밑 안쪽 자리'],['g','패',1]]},
+“뭘 봐! 이긴 놈이 안쪽이야. 그게 법이야.”
+
+그는 거적 밑에서 꼬질꼬질한 주머니를 꺼내 은자 한 냥을 던졌다.
+
+“삼십 년 동안 나한테 진 놈들이 낸 자릿세다. 이긴 놈 몫으로 떼어 놨는데 줄 놈이 없었어.”`,f:[['silver',1],['xp',5,'대결 · 처마 밑의 왕초를 이겼다'],['tag','처마 밑 안쪽 자리'],['g','패',1]]},
  {x:`지팡이가 내 정강이를 걸었고, 나는 담 밑에 주저앉았다. 왕초는 지팡이를 다시 바로 짚었다. 손이 도로 떨리기 시작했다.
 
 “닷 푼이 없으면 일로 내.”
@@ -9589,7 +9605,9 @@ ch:[
 “자릿세는 안 내도 됩니까?”
 “안 내도 돼. 그런데 너, 담은 잘 타면서 왜 처마 밑에서 자냐. 지붕 위가 더 따뜻해. 굴뚝 옆이.”
 
-거적 두른 셋이 일제히 객잔 지붕을 올려다보았다. 삼십 년 동안 아무도 그 생각을 못 한 얼굴이었다.`,f:[['xp',5,'대결 · 처마 밑의 왕초를 이겼다'],['jae','경신','담 위로 올라서서 지팡이를 피했다'],['tag','처마 밑 안쪽 자리']]},
+거적 두른 셋이 일제히 객잔 지붕을 올려다보았다. 삼십 년 동안 아무도 그 생각을 못 한 얼굴이었다.
+
+왕초는 거적 밑의 주머니에서 은자 한 냥을 꺼내 던졌다. 삼십 년 동안 진 놈들이 낸 자릿세에서 이긴 놈 몫으로 떼어 둔 것이라고 했다.`,f:[['silver',1],['xp',5,'대결 · 처마 밑의 왕초를 이겼다'],['jae','경신','담 위로 올라서서 지팡이를 피했다'],['tag','처마 밑 안쪽 자리']]},
  {x:`먼저 넣은 한 대에 왕초는 눈도 깜짝하지 않았다. 지팡이가 담 위의 내 발목을 걸었고, 나는 담 안쪽이 아니라 바깥쪽으로 떨어졌다. 그나마 다행이었다. 안쪽은 객잔 장독대였다.
 
 “담은 타는데 내려오는 건 못 배웠구먼.”
@@ -9675,7 +9693,11 @@ ch:[
 
 그는 열두 번째 칸에 ‘졌음. 이름 모름.’이라고 적었다. 글씨는 반듯했다.
 
-“다음에 만나면 이름을 받아 내겠소. 그때까지 다른 놈한테 지지 마시오. 내가 진 사람이 약하면 곤란하니까.”`,f:[['xp',5,'대결 · 이름을 적는 떠돌이를 이겼다'],['tag','이름 모름이라고 적힌 사람'],['g','패',1]]},
+“다음에 만나면 이름을 받아 내겠소. 그때까지 다른 놈한테 지지 마시오. 내가 진 사람이 약하면 곤란하니까.”
+
+그는 대나무 조각 사이에 끼워 둔 은자 한 냥을 빼서 내밀었다.
+
+“진 값이오. 열한 번은 내가 받았으니 열두 번째는 내가 내야지.”`,f:[['silver',1],['xp',5,'대결 · 이름을 적는 떠돌이를 이겼다'],['tag','이름 모름이라고 적힌 사람'],['g','패',1]]},
  {x:`검집이 내 어깨 위에서 섰다. 떠돌이는 붓을 꺼내 들고 기다렸다.
 
 “이름.”
@@ -9694,7 +9716,9 @@ ch:[
 
 얼굴이 붉어진 채로 들어온 검은 길이 뻔했다. 검집째 우물가로 굴러갔고, 그는 그쪽을 건너다보다가 열두 번째 칸에 ‘졌음. 이름 모름.’이라고 적었다.
 
-“열세 번째부터는 무사만 적겠소. 댁 때문이오.”`,f:[['xp',5,'대결 · 이름을 적는 떠돌이를 이겼다'],['tag','이름 모름이라고 적힌 사람'],['g','은',1]]},
+“열세 번째부터는 무사만 적겠소. 댁 때문이오.”
+
+그는 진 값이라면서 은자 한 냥을 내 손에 놓았다. 앞의 열하나한테서는 자기가 받았다고 했다. 염소 치는 노인한테서도 받았느냐고는 묻지 않았다.`,f:[['silver',1],['xp',5,'대결 · 이름을 적는 떠돌이를 이겼다'],['tag','이름 모름이라고 적힌 사람'],['g','은',1]]},
  {x:`“나무꾼 장 씨, 떡 장수 아들, 염소 치는 노인…… 무사는 없네요.”
 “이름은 이름이오!”
 
@@ -9845,7 +9869,11 @@ ch:[
 
 그는 방망이를 주워서 다시 찼다.
 
-“고을에 있는 동안은 싸워도 내가 눈감아 주리다. 대신 죽이지는 마시오. 사람이 죽으면 내가 글을 길게 써야 하오.”`,f:[['xp',6,'대결 · 관아의 포두를 이겼다'],['tag','포두가 눈감아 준 외지인'],['g','관',1]]},
+“고을에 있는 동안은 싸워도 내가 눈감아 주리다. 대신 죽이지는 마시오. 사람이 죽으면 내가 글을 길게 써야 하오.”
+
+그는 돌아서다 말고 관아 고시문 두 장과 은자 한 냥을 내밀었다.
+
+“쓸 놈이면 써야지. 이걸 장터 어귀에 붙이시오. 삯은 선불이오.”`,f:[['silver',1],['xp',6,'대결 · 관아의 포두를 이겼다'],['tag','포두가 눈감아 준 외지인'],['g','관',1]]},
  {x:`방망이가 내 어깨 위에서 섰다. 포두는 한숨을 쉬었다.
 
 “쓸 놈은 아니고, 쫓아낼 만큼 위험한 놈도 아니구먼. 제일 적기 귀찮은 쪽이오.”
@@ -9861,7 +9889,9 @@ ch:[
 
 방망이는 그다음에 들어왔고, 그의 손에서 빠져 포졸의 발등에 떨어졌다.
 
-“말도 맞고 손도 맞구먼. 장부에는 ‘외지인 하나, 걸려서 싸움, 솜씨 있음’이라고 적소. 고을에 있는 동안은 내가 눈감아 주리다.”`,f:[['xp',6,'대결 · 관아의 포두를 이겼다'],['tag','포두가 눈감아 준 외지인'],['g','관',1],['g','은',1]]},
+“말도 맞고 손도 맞구먼. 장부에는 ‘외지인 하나, 걸려서 싸움, 솜씨 있음’이라고 적소. 고을에 있는 동안은 내가 눈감아 주리다.”
+
+그는 관아 고시문 두 장과 은자 한 냥을 내밀었다. 장터 어귀에 붙이는 삯이고, 쓸 놈은 써야 한다고 했다.`,f:[['silver',1],['xp',6,'대결 · 관아의 포두를 이겼다'],['tag','포두가 눈감아 준 외지인'],['g','관',1],['g','은',1]]},
  {x:`“받기 전에, 누가 먼저 걸었는지부터 적어 주십시오. 그다음에 받겠습니다.”
 “……적으라고 하는 놈은 처음이네.”
 
@@ -10719,8 +10749,8 @@ addLead('dol',[
  {c:()=>s.silver===0,x:'맡길 것도 없으면서 전당포 앞을 지나간 것은, 주머니가 비면 발이 그쪽으로 가기 때문이었다.',l:()=>'주머니가 비었다'},
  {c:()=>true,x:'고을에 며칠 있다 보니 골목 안쪽까지 발이 닿았다.',l:()=>'큰 고을에 며칠을 머물렀다'}]);
 addLead('bimu',[
- {c:()=>DH().length>=1,x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}${josaWa(d.n)} 붙은 뒤로, 남이 싸우는 소리가 나면 발이 먼저 갔다.`;},l:LD(null,'')},
- {c:()=>true,x:'징 소리가 장터를 다 울리고 있었다. 일거리를 찾는 사람한테는 돈 얘기가 제일 잘 들렸다.',l:L_ARR}]);
+ {c:()=>DH().length>=1,x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}${josaWa(d.n)} 붙은 뒤로, 남이 싸우는 소리가 나면 발이 먼저 갔다. 이번에는 주머니에 걸 돈도 있었다.`;},l:LD(null,'')},
+ {c:()=>true,x:'징 소리가 장터를 다 울리고 있었다. 주머니에 은자가 든 날에는 돈 얘기가 유난히 잘 들렸다.',l:()=>'주머니에 은자가 생겼다'}]);
 addLead('inyeon',[
  {c:()=>true,x:'허리에 찬 검을 쓸 줄 모른다는 것은 내가 제일 잘 알았다. 그래서 목검 소리가 나는 쪽으로 갔다.',l:()=>'첫날에 검을 집었다'}]);
 
@@ -10789,7 +10819,7 @@ ${hasSj()?'@〔보조〕 경로의 어긋남이 줄었습니다.\n\n':''}‘내�
 
 ‘쌓이긴 쌓이는 건가. 통장에 이자 붙는 속도 같은데.’`;}
  twStop();story.innerHTML='';chEl.innerHTML='';head(k===0?'밤 수련':'운기',`${DN[s.day]} · 밤 · 결과`);
- addText(x);const lg=ledger(chips,notes);if(lg)story.append(lg);save('~night');_back=1;cont('다음으로',()=>night(true));window.scrollTo({top:0});renderStatus();}
+ addText(x);const lg=ledger(chips,notes);if(lg)story.append(lg);save('~night');_back=1;cont('다음으로',()=>endNight());window.scrollTo({top:0});renderStatus();}
 
 /* 섬서 편 시험판 4 (2026-12-22): 시작 지점 셋 · 비급 고르는 팝업 · 레벨업 알림 · 경지 팝업 · 체력과 심력 효과 */
 (function(){const st=document.createElement('style');st.textContent=`
@@ -10956,7 +10986,7 @@ function hwan(full){const notes=[],chips=[];let x;
 @〔알림〕 내공이 늘었습니다.
 
 ‘삼류면 된다더니. 그 양반, 사람 몸은 책으로만 배웠다고 했지.’`;}}
- resShow('영환',`${DN[s.day]} · 밤 · 결과`,null,x,notes,chips,()=>night(true));save('~night');}
+ resShow('영환',`${DN[s.day]} · 밤 · 결과`,null,x,notes,chips,()=>endNight());save('~night');}
 
 /* ── 레벨업 알림, 경지 팝업, 체력과 심력 효과 ── */
 let _fxS=null,_fxV=null,_fxLast=null,_lvT=0;
@@ -11002,7 +11032,7 @@ const _sl6=sleep;sleep=function(o){if(o&&o.rough&&s.phase==='town')s.roughD=s.da
 const _sd6=startDuel0;startDuel0=function(key,ap){_sd6.apply(this,arguments);try{if(s.w!==3&&(T('녹을 벗긴 병기')||T('숫돌 영감이 갈아 준 날'))&&!(bs.c.rule||'').includes('목')){bs.pw=(bs.pw||0)+.15;}}catch(e){}};
 
 /* ── 다음에 찾아오는 사건: 한 사건은 한 판에 한 번. 고을에서는 하루에 한 번 대결이 벌어질 수밖에 없는 사건이 끼어든다 ── */
-const DZ_AM=.5,DZ_2ND=.35;
+const DZ_AM=.5,DZ_2ND=.35,BIMU_P=.2;
 nextKey=function(){const un=k=>!s.seen[k],sect=s.phase==='sect',tw=s.phase==='town';
  if(sect&&s.day===s.gate-1&&s.slot===2&&un('ssal')&&un('hwa'))return'~clash';
  if(s.w===0&&T('낙하검문의 대문')&&tw&&un('daemun')&&s.slot===0&&s.day>s.tags['낙하검문의 대문'].d)return'daemun';
@@ -11019,11 +11049,15 @@ nextKey=function(){const un=k=>!s.seen[k],sect=s.phase==='sect',tw=s.phase==='to
  /* 원인이 있는 사건을 먼저 꺼낸다: 방금 한 일이 곧 돌아오게 */
  const alt=free.filter(notHere);if(alt.length)free=alt;
  const cz=free.filter(k=>EV[k].cz);if(cz.length&&rnd()<.35)free=[wpick(cz)];
- const bimu=un('bimu')&&s.slot>=1&&s.slot<=2&&s.lastPl!==EV.bimu.pl;
- if(bimu&&(!free.length||rnd()<.4))return'bimu';
+ /* 장터의 비무판(사용자 12-24): 은자가 있을 때만 찾아온다. 판마다 나오지는 않게, 다른 사건이 떨어졌다고 대신 나오는 일도 없다 */
+ const bimu=un('bimu')&&s.silver>=1&&s.slot>=1&&s.slot<=2&&s.lastPl!==EV.bimu.pl;
+ if(bimu&&rnd()<BIMU_P)return'bimu';
  if(free.length)return free[0];
  if(tw&&dz.length){s.duDay=s.day;return wpick(dz);}
- return bimu?'bimu':(inSect()?'~solo2':'quiet');};
+ /* 빈 한나절도 한 판에 한 번만. 그 뒤로 찾아올 일이 없는 낮은 그대로 저문다 */
+ if(inSect())return'~solo2';if(!s.qz){s.qz=1;return'quiet';}return'~pass';};
+nextScene=function(){const k=nextKey();if(k==='~clash')return clash();if(k==='~solo2')return solo();
+ if(k==='~pass'){s.slot=3;return night(false,'낮에는 찾아오는 일도, 부르는 사람도 없었다.');}return play(k);};
 
 /* ── 떠나는 길: 장면으로는 한 번만 찾아온다. 그 뒤로는 밤에 내가 고를 때만 성문으로 간다 ── */
 const TT_TEXT0=EV.tteona.text;
