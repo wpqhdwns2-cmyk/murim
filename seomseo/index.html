@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>무림 천하 대전 · 섬서 편 시험판 6</title>
+<title>무림 천하 대전 · 섬서 편 시험판 7</title>
 <meta name="claude:search" content="1인칭 소설형 무협 텍스트 로그라이크 게임의 체험판. 현대인이 무림 세계에 떨어져 낙하검문에 들어가 일류에 오르기까지를 직접 플레이한다. 선택지마다 결과가 둘, 체력과 심력, 레벨과 능력, 초식 찍기, 수를 읽는 대결.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1166,7 +1166,7 @@ const HINT4=[['상대의 어깨가 앞으로 쏠리고 뒤꿈치가 들렸다. �
  ['상대가 검을 머리 위로 크게 치켜들었다. 온 힘을 다 싣겠다는 자세였다.','상대가 뒷발에 무게를 모으고 검을 뒤로 길게 뺐다. 막아도 밀릴 한 수가 올 것 같았다.'],
  ['상대가 검을 몸 앞에 세우고 무게를 뒤로 내려앉혔다. 받아 낸 다음에 되돌려 주겠다는 자세였다.','상대가 한 걸음 물러서며 검을 가로로 눕혔다. 먼저 들어올 생각은 없어 보였다.'],
  ['상대의 검끝이 잠깐 아래로 처졌고, 자세를 고쳐 잡느라 어깨가 열렸다.','상대가 디딘 발이 미끄러져서 몸이 한쪽으로 기울었다.']];
-const gmax=()=>5+(s.sk.mh2||0)+(s.sk.ym7?4:0);
+const gmax=()=>5+(s.sk.mh2||0)+(s.sk.ym7?4:0)+PX('gm');
 function startDuel0(key,ap){const c=DC[key];let acc=.6+(s.st.agi-3)*.02;if(has('어깨를 볼 줄 앎'))acc+=.1;if(!GATE[key]&&has('낙하검법 다섯 수를 눈에 담음'))acc+=.2;if(key==='duel'&&has('화산의 검을 눈으로 봄'))acc+=.1;if(s.hunger)acc-=.2;
  let g=Math.floor(s.st.mp/6)+((s.sk.tn||0)>=2?1:0)+(s.sk.gi2?1:0)+ymG(),ev=c.ev,pw=0;
  if(GATE[key]){ev=Math.max(.4,ev-.1*['sj1','sj2','sj3'].reduce((a,i)=>a+((s.sk[i]||1)-1),0));if(ap===0){g+=1;if(has('손수 깎은 목검'))ev-=.1;}else{acc+=.1;if(has('발로 쓰는 비질'))acc+=.1;}if(has('가람과 먼저 마주침'))ev+=.05;}
@@ -1210,14 +1210,15 @@ function dmgRoll(base,lv){let x=base;if(lv===2&&rnd()<.5)x++;if(lv>=3)x++;return
 function take(n){if(n>0&&rnd()<s.st.con*.02)n--;if(GATE[bs.key])n=Math.min(1,n);bs.me=Math.max(0,bs.me-n);return n;}
 function act(p){const it=bs.intent,c=bs.c,L=[];const me0=bs.me,en0=bs.en;
  const eAtk=it===0?1:it===1?2:0;
- if(p.a==='guard'){if(it===0){L.push(`${c.n}의 수를 받아 냈다.`);bs.g++;if(rnd()<(s.sk.dp2||0)*.3+(s.sk.yp3?1:0))bs.g++;}else if(it===1){const t=take(1);L.push('온 힘을 실은 검은 막아도 밀렸다.'+(t?' 한 칸을 잃었다.':' 가까스로 버텼다.'));}else{L.push('상대는 들어오지 않았다. 그사이 기운을 모았다.');bs.g++;}}
- else if(p.a==='dodge'){if(eAtk){const ch=Math.min(.9,.5+c.dp+s.st.agi*.03+(s.sk.dp1||0)*.05+(s.sk.mj||0)*.07+(s.sk.ys||0)*.14+(s.sk.gs||0)*.05+(s.sk.yp1||0)*.12+(s.sk.yp2||0)*.12);if(rnd()<ch){if(GATE[bs.key]&&rnd()<bs.ev*.8){L.push(wx('비켜 디뎠지만 되받아친 [[검은|도는|창은|주먹은]] 허공을 갈랐다.'));}else{let x=1;if(rnd()<(s.sk.dp3||0)*.3+(s.sk.yp2?.5:0)+(s.sk.yp3?1:0))x++;if(rnd()<s.st.str*.03)x++;bs.en=Math.max(0,bs.en-x);L.push(`비켜 디디며 되받아쳤다. ${c.n}의 칸이 ${x} 깎였다.`);}}else{const t=take(eAtk+(rnd()<c.crit?1:0));L.push('피하지 못했다. '+(t?`${t}칸을 잃었다.`:'살갗만 스쳤다.'));}}else{L.push('상대는 들어오지 않았고, 헛걸음만 했다.');}}
- else{let v=p.v,base=1,lv=1,ty='',nm=wx('[[검을 내질렀다|도를 내리쳤다|창을 내질렀다|주먹을 내질렀다]]');if(v){bs.g-=v.c;base=v.dm;lv=s.sk[v.id];ty=v.ty;nm=shortN(v.n);}
-  let x=dmgRoll(base,lv);if(rnd()<s.st.str*.03+bs.pw)x++;if(tyh(ty,'open')&&it===3)x++;
+ if(p.a==='guard'){if(it===0){L.push(`${c.n}의 수를 받아 냈다.`);bs.g++;if(rnd()<(s.sk.dp2||0)*.3+(s.sk.yp3?1:0)+PX('grd'))bs.g++;}else if(it===1){const t=take(1);L.push('온 힘을 실은 검은 막아도 밀렸다.'+(t?' 한 칸을 잃었다.':' 가까스로 버텼다.'));}else{L.push('상대는 들어오지 않았다. 그사이 기운을 모았다.');bs.g++;}}
+ else if(p.a==='dodge'){if(eAtk){const ch=Math.min(.9,.5+c.dp+s.st.agi*.03+(s.sk.dp1||0)*.05+(s.sk.mj||0)*.07+(s.sk.ys||0)*.14+(s.sk.gs||0)*.05+(s.sk.yp1||0)*.12+(s.sk.yp2||0)*.12+PX('ev'));if(rnd()<ch){if(GATE[bs.key]&&rnd()<bs.ev*.8){L.push(wx('비켜 디뎠지만 되받아친 [[검은|도는|창은|주먹은]] 허공을 갈랐다.'));}else{let x=1;if(rnd()<(s.sk.dp3||0)*.3+(s.sk.yp2?.5:0)+(s.sk.yp3?1:0)+PX('cnt'))x++;if(rnd()<s.st.str*.03)x++;bs.en=Math.max(0,bs.en-x);L.push(`비켜 디디며 되받아쳤다. ${c.n}의 칸이 ${x} 깎였다.`);}}else{const t=take(eAtk+(rnd()<c.crit?1:0));L.push('피하지 못했다. '+(t?`${t}칸을 잃었다.`:'살갗만 스쳤다.'));}}else{L.push('상대는 들어오지 않았고, 헛걸음만 했다.');}}
+ else{let v=p.v,base=1,lv=1,ty='',nm=wx('[[검을 내질렀다|도를 내리쳤다|창을 내질렀다|주먹을 내질렀다]]');if(v){bs.g-=v.c;base=v.dm;lv=s.sk[v.id];ty=v.ty;nm=shortN(v.n);if(v.c>=3&&rnd()<PX('ref')){bs.g++;bs.rf=1;}}
+  let x=dmgRoll(base,lv);if(rnd()<s.st.str*.03+bs.pw)x++;if(tyh(ty,'open')&&it===3)x++;if(it===3&&rnd()<PX('opn'))x++;if(bs.nx&&rnd()<PX('nxt'))x++;
   if(it===2&&!tyh(ty,'break')){L.push(`${nm}. 그러나 상대가 받아 냈다.`);x=0;}
   else if(!tyh(ty,'sure')&&it!==3&&rnd()<bs.ev){L.push(`${nm}. 상대가 비켜섰다.`);x=0;}
   else{bs.en=Math.max(0,bs.en-x);L.push(`${nm}. ${c.n}의 칸이 ${x} 깎였다.`);}
-  if(eAtk&&bs.en>0){const first=tyh(ty,'quick')&&rnd()<(.3+.2*lv)&&x>0,par=tyh(ty,'parry');if(first)L.push('먼저 닿아서 상대의 수가 끊겼다.');else if(par)L.push(wx('걷어 올린 [[검에|도에|창에|팔에]] 상대의 수가 지워졌다.'));else{const t=take(eAtk+(rnd()<c.crit?1:0));L.push(t?`맞받은 ${IN[it]}에 ${t}칸을 잃었다.`:'맞받은 수는 살갗만 스쳤다.');}}}
+  if(eAtk&&bs.en>0){const first=tyh(ty,'quick')&&rnd()<(.3+.2*lv+PX('qk'))&&x>0,par=tyh(ty,'parry');if(first)L.push('먼저 닿아서 상대의 수가 끊겼다.');else if(par)L.push(wx('걷어 올린 [[검에|도에|창에|팔에]] 상대의 수가 지워졌다.'));else{const t=take(eAtk+(rnd()<c.crit?1:0));L.push(t?`맞받은 ${IN[it]}에 ${t}칸을 잃었다.`:'맞받은 수는 살갗만 스쳤다.');}}}
+ if(bs.rf){L.push('터뜨린 기운 한 가닥이 단전으로 되돌아왔다.');bs.rf=0;}bs.nx=(p.a==='guard'&&it===0)?1:0;
  bs.g=Math.min(gmax(),bs.g+1+(rnd()<(s.sk.mh1||0)*.15+ymT()?1:0));
  bs.log.push(...L);bs.fresh=L.length;bs.lastMe=p.a;bs.lastFoe=it;bs.hitMe=bs.me<me0;bs.hitFoe=bs.en<en0;bs.pMe=me0;bs.pEn=en0;
  if((bs.hitMe||bs.hitFoe)&&!navigator.webdriver)sfxPlay(bs.hitMe?'퍽':'챙');
@@ -1237,7 +1238,7 @@ const muGot=m=>m.mv?m.mv.some(v=>s.sk[v.id]):!!s.sk[m.id];
 function skSvg(sel){const P=skPos(),D=Math.PI/180,f=v=>Math.round(v*10)/10;let o='';
  MUV().forEach(m=>{const p=P[m.id],got=muGot(m);o+=`<line class="we ${got?'on':''}" x1="${SKW.cx}" y1="${SKW.cy}" x2="${f(p.x)}" y2="${f(p.y)}"/>`;
   if(m.mv)m.mv.forEach(v=>{const q=P[v.id];o+=`<line class="we ${s.sk[v.id]?'on':''}" x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}"/>`;});});
- o+=`<circle class="wh" cx="${SKW.cx}" cy="${SKW.cy}" r="${SKW.r0}"/><text class="wht" x="${SKW.cx}" y="${SKW.cy+5}">검</text>`;
+ o+=`<circle class="wh" cx="${SKW.cx}" cy="${SKW.cy}" r="${SKW.r0}"/><text class="wht" x="${SKW.cx}" y="${SKW.cy+5}">${WN[s.w||0]}</text>`;
  const node=(id,nm,ch,r,L,got,seen,can,cls)=>{const p=P[id],sa=Math.sin(p.a*D);let seg='';
   if(L>0){let da='';for(let i=0;i<L;i++)da+='28 5.33 ';seg=`<circle class="wp0" cx="${f(p.x)}" cy="${f(p.y)}" r="${r+4}" pathLength="100" stroke-dasharray="28 5.33" transform="rotate(-90 ${f(p.x)} ${f(p.y)})"/><circle class="wp1" cx="${f(p.x)}" cy="${f(p.y)}" r="${r+4}" pathLength="100" stroke-dasharray="${da}0 100" transform="rotate(-90 ${f(p.x)} ${f(p.y)})"/>`;}
   const up=cls==='ch'&&sa<-.25,ly=up?p.y-r-(L>0?9:6):p.y+r+(L>0?16:13);
@@ -1248,16 +1249,16 @@ function skSvg(sel){const P=skPos(),D=Math.PI/180,f=v=>Math.round(v*10)/10;let o
 function skCard(id){if(!id)return '<p class="sklegend skhint">마디를 누르면 그 무공의 풀이가 나온다.</p>';const n=MV[id],isMu=!!MU.find(m=>m.id===id),m=isMu?n:MV[n.mu];
  const seen=isMu?muGot(n):!!s.sk[id];
  if(!seen)return `<div class="sk locked"><div class="skh"><b>???</b><span class="skt">${isMu?'무공':'초식'}</span></div><p class="skd">아직 열리지 않았다.</p><p class="skp">여는 조건 · ${m.hid?'끊긴 비급을 찾아야 한다':'이야기에서 배운다'}</p><div class="skbtn no">무공 점수로는 열 수 없다</div></div>`;
- if(isMu&&n.mv)return `<div class="sk got"><div class="skh"><b>${n.n}</b><span class="skt">무공</span></div><p class="skd">${n.d}</p>${n.mv.map(v=>`<p class="mvl">${s.sk[v.id]?shortN(v.n):'???'}<span>${s.sk[v.id]?LVN[s.sk[v.id]]:'—'}</span></p>`).join('')}<p class="skn">초식 마디를 눌러서 하나씩 올린다.</p></div>`;
+ if(isMu&&n.mv)return `<div class="sk got"><div class="skh"><b>${n.n}</b><span class="skt">무공</span></div><p class="skd">${n.d}</p>${n.mv.map(v=>`<p class="mvl">${s.sk[v.id]?shortN(v.n):'???'}<span>${s.sk[v.id]?(GRD[v.id]!==undefined?GN[GRD[v.id]]+' · ':'')+LVN[s.sk[v.id]]:'—'}</span></p>`).join('')}<p class="skn">초식 마디를 눌러서 하나씩 올린다.</p></div>`;
  const L=s.sk[id]||0;const eff=n.e||((n.c?`내공 ${n.c} · ${n.dm}칸. `:'')+n.d);
  const btn=L>=3?'<div class="skbtn done">마스터</div>':s.ptS>0?`<button type="button" class="skbtn" data-up="${id}">${LVN[L+1]}${L+1<3?'로':'로'} 올린다 · 무공 점수 1</button>`:'<div class="skbtn no">무공 점수가 없다 · 레벨이 오르면 1점을 받는다</div>';
- return `<div class="sk got"><div class="skh"><b>${n.n}</b><span class="skt">${ycat(id)}</span><span class="skl">${LVN[L]}</span></div><div class="pips p3">${[0,1,2].map(i=>`<i class="${i<L?'on':''}"></i>`).join('')}</div>${isMu?`<p class="skd">${n.d}</p>`:`<p class="skd">${m.n}</p>`}<p class="ske">${eff}</p>${n.c?`<p class="skn">2레벨은 절반의 확률로, 마스터는 늘 한 칸을 더 깎는다.</p>`:''}${btn}</div>`;}
+ return `<div class="sk got"><div class="skh"><b>${n.n}</b><span class="skt">${ycat(id)}${grL(id)}</span><span class="skl">${LVN[L]}</span></div><div class="pips p3">${[0,1,2].map(i=>`<i class="${i<L?'on':''}"></i>`).join('')}</div>${isMu?`<p class="skd">${n.d}</p>`:`<p class="skd">${m.n}</p>`}<p class="ske">${eff}</p>${n.c?`<p class="skn">2레벨은 절반의 확률로, 마스터는 늘 한 칸을 더 깎는다.</p>`:''}${btn}</div>`;}
 function openSkills(){if(!s)return;const box=$('#sheetBox');const cap=s.realm&&s.lv>=CAP[s.realm];
  const tabs=`<div class="sktabs"><button type="button" data-tab="mu" class="${_skTab==='mu'?'on':''}">무공${s.ptS?`<i>${s.ptS}</i>`:''}</button><button type="button" data-tab="st" class="${_skTab==='st'?'on':''}">레벨${s.ptA?`<i>${s.ptA}</i>`:''}</button></div>`;
  const mu=`<div class="skpane"${_skTab==='mu'?'':' hidden'}><div class="skkey"><span><i class="k1"></i>익힌 것</span><span><i class="k3"></i>??? 열리지 않음</span><b>무공 점수 ${s.ptS}</b></div>${skSvg(_skSel)}<div class="skdet">${skCard(_skSel)}</div></div>`;
  const st=`<div class="skpane"${_skTab==='st'?'':' hidden'}><div class="lvbox lvtop"><div class="lvh"><b>${s.realm?`${REALM[s.realm]} · 레벨 ${s.lv}`:'경지 없음'}</b><span>${!s.realm?'문도가 되어 내공의 길이 트여야 레벨이 생긴다':cap?`${REALM[s.realm]}의 한계 · 벽을 넘을 계기가 필요하다`:`다음 레벨까지 내공 ${10-s.xp}`}</span></div><div class="lvbar"><i style="width:${s.realm?(cap?100:s.xp*10):0}%"></i></div><p class="trt">삼류 1~5 · 이류 6~13 · 일류 14~25. 레벨이 오를 때마다 무공 점수 1을 받는다. 내공은 대결, 초식에 대한 깨달음, 배움으로만 오른다.</p></div>
  <div class="lvbox lvst"><div class="skkey"><span>지금 경지의 한도 ${STCAP[s.realm]}</span><b>능력 점수 ${s.ptA}</b></div>${Object.keys(STN).map(k=>`<div class="strow"><span class="stn">${STN[k][0]}</span><b>${s.st[k]}</b><span class="ste">${STN[k][1]}</span>${s.st[k]>=STCAP[s.realm]?'<span class="stmax">한도</span>':s.ptA>0?`<button type="button" class="stbtn" data-st="${k}">+1</button>`:''}</div>`).join('')}</div></div>`;
- box.innerHTML=`<div class="grab"></div><button type="button" class="shx" onclick="closeSheet()" aria-label="기술 창 닫기">닫기 ✕</button><h3>기술(技術)</h3><div class="sub">${s.sect?'낙하검문':'떠돌이'} · 검 · ${REALM[s.realm]}${s.realm?' Lv '+s.lv:''}</div>${tabs}${mu}${st}`;
+ box.innerHTML=`<div class="grab"></div><button type="button" class="shx" onclick="closeSheet()" aria-label="기술 창 닫기">닫기 ✕</button><h3>기술(技術)</h3><div class="sub">${s.phase==='town'?'떠돌이':'낙하검문'} · ${WN[s.w||0]} · ${REALM[s.realm]}${s.realm?' Lv '+s.lv:''}</div>${tabs}${mu}${st}`;
  box.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{_skTab=b.dataset.tab;openSkills();});
  box.querySelectorAll('.wn').forEach(g=>{const f=()=>{_skSel=g.dataset.n;openSkills();};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
  box.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const id=b.dataset.up;if(s.ptS<1||(s.sk[id]||0)>=3)return;s.sk[id]++;s.ptS--;save(s.cur);openSkills();renderStatus();});
@@ -1286,7 +1287,7 @@ function prologue(){s=fresh();s.cur='0';setTime('night');HIST=[];snap('0');save(
  scene('무너진 사당','서장(序章)',D.prologue,[{t:'녹슨 검을 집는다',sub:'검 · 섬서 낙하검문',on:()=>{s.fl['검']=1;play('1');}},{t:'도를 집는다',sub:'잠금 · 나중에 연다',dis:true},{t:'창을 집는다',sub:'잠금 · 나중에 연다',dis:true},{t:'병기를 집지 않는다',sub:'권 · 잠금 · 나중에 연다',dis:true}],{k:'stone',seed:'pro',must:1});sysAsk();}
 function title(){setTime('day');s=null;bs=null;_inDuel=false;twStop();$('#hdr').hidden=true;story.innerHTML='';chEl.innerHTML='';document.body.classList.remove('duelfit');
  const sc=ikScene('mount','cover',false);
- const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${ikWrap(sc.s+ikGrain(sc.id),'표지 그림',sealP('武林天下'))}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">섬서 편 시험판 6 · 12월 24일</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
+ const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${ikWrap(sc.s+ikGrain(sc.id),'표지 그림',sealP('武林天下'))}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">섬서 편 시험판 7 · 12월 24일</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
  const sv=loadSave();const opts=[{t:'새로 시작한다',on:()=>{wipe();prologue();}}];
  if(sv&&sv.s&&sv.key)opts.push({t:'이어서 한다',sub:`${sv.s.sect?'낙하검문':'떠돌이'} · ${REALM[sv.s.realm]}${sv.s.realm?' Lv '+sv.s.lv:''} · 사건 ${sv.s.n}`,on:()=>{s=sv.s;if(sv.key==='0')return prologue();HIST=Array.isArray(sv.hist)?sv.hist:[];let h=HIST[HIST.length-1];if(!h||h.key!==sv.key){snap(sv.key);h=HIST[HIST.length-1];}play(sv.key,true,h.pre);}});
  setChoices(opts);window.scrollTo({top:0});}
@@ -5067,7 +5068,7 @@ function sasa2(resume){s.cur='~sasa2';s.slot=9;if(!resume){s.n++;snap('~sasa2');
  setTime('night');_back=2;
  scene('하나 더',`${DN[s.day]} · 밤 · 뒷마당`,`저녁상을 물리자 문주가 목검 두 자루를 들고 뒷마당으로 나왔다.
 
-“하루 더 있었으니 하나 더다. 어제 안 고른 것 가운데서 골라라.”`,sasaLeft().length>1?bookOpts({ids:sasaLeft(),title:'어제 고르지 않은 것',note:'하나만 고를 수 있습니다.',t:'어제 고르지 않은 것들을 살핀다',on:id=>learnSasa(id,()=>night()),close:()=>sasa2(true)}):sasaLeft().map(id=>({t:SASA[id][0],sub:SASA[id][1],on:()=>learnSasa(id,()=>night())})),{k:'backyard',seed:'sasa2'+s.day,seal:'落霞'});sysAsk();}
+“하루 더 있었으니 하나 더다. 어제 안 고른 것 가운데서 골라라.”`,sasaLeft().length>1?bookOpts({ids:sasaLeft(),title:'어제 고르지 않은 것',note:'하나만 고를 수 있습니다.',t:'어제 고르지 않은 것들을 살핀다',on:id=>learnSasa(id,()=>{s.askStay=1;night();}),close:()=>sasa2(true)}):sasaLeft().map(id=>({t:SASA[id][0],sub:SASA[id][1],on:()=>learnSasa(id,()=>{s.askStay=1;night();})})),{k:'backyard',seed:'sasa2'+s.day,seal:'落霞'});sysAsk();}
 function stayAsk(resume){s.cur='~stay';if(!resume){s.askStay=0;s.n++;snap('~stay');save('~stay');}
  setTime('day');const can=s.stay<2&&sasaLeft().length>0;
  const x=can?(s.stay?`아침에 문주가 빗자루를 세워 놓고 또 물었다.
@@ -8816,7 +8817,8 @@ Object.keys(WHYFIX).forEach(k=>{const [e,i,j]=k.split(':'),o=EV[e]&&EV[e].ch[+i]
    재료 둘을 다 마스터해야 한다 / 공격 무공은 공격 무공끼리, 경신법은 경신법끼리, 심법은 심법끼리.
    어떤 둘이 무엇이 되는지와 이름, 숫자는 전부 Claude가 지은 임시다. */
 const YKY=['dp1','dp2','dp3','mj','gs'],YSIM=['tn','mh1','mh2','gi2','gi3'];
-const ycat=id=>YKY.includes(id)?'경신법':YSIM.includes(id)?'심법':(YOUT[id]&&YOUT[id].pas)?ycat(RECIPE.find(x=>x.out===id).a):'초식';
+const YCATX={};
+const ycat=id=>YCATX[id]?YCATX[id]:YKY.includes(id)?'경신법':YSIM.includes(id)?'심법':(YOUT[id]&&YOUT[id].pas)?ycat(RECIPE.find(x=>x.out===id).a):'초식';
 /* 결과: 초식은 c(내공), dm(칸), ty(성질, +로 겹친다). 경신법과 심법은 e(효과). han·rd·mean은 책 겉장과 풀이 */
 const YOUT={
  /* 공격 · 어느 병기나 */
@@ -8876,13 +8878,13 @@ const tyh=(t,k)=>(t||'').split('+').includes(k);
 const TYL={quick:'선공',break:'깨기',open:'틈+1',parry:'지움',sure:'필중'};
 const tyLab=t=>(t||'').split('+').filter(k=>TYL[k]).map(k=>' · '+TYL[k]).join('');
 /* 심법 결과의 효과 */
-const ymG=()=>(s.sk.ym1?2:0)+(s.sk.ym2?3:0)+(s.sk.ym3?1:0)+(s.sk.ym5?2:0);
-const ymT=()=>s.sk.ym5||s.sk.ym7?.6:s.sk.ym1||s.sk.ym6?.5:0;
-const ymU=()=>(s.sk.ym3?2:0)+(s.sk.ym6?3:0)+(s.sk.ym1?1:0)+(s.sk.ym7?1:0)+(s.sk.ym5?1:0);
+const ymG=()=>(s.sk.ym1?2:0)+(s.sk.ym2?3:0)+(s.sk.ym3?1:0)+(s.sk.ym5?2:0)+PX('st');
+const ymT=()=>(s.sk.ym5||s.sk.ym7?.6:s.sk.ym1||s.sk.ym6?.5:0)+PX('tk');
+const ymU=()=>(s.sk.ym3?2:0)+(s.sk.ym6?3:0)+(s.sk.ym1?1:0)+(s.sk.ym7?1:0)+(s.sk.ym5?1:0)+PX('un');
 /* 기초 무공(첫 세 수)을 배운 적이 있는가: 융회로 사라진 뒤에도 배운 사람으로 친다 */
 const hasSj=()=>!!(s.sk['sj1']||s.sk['sj2']||s.sk['sj3']||(s.fused&&(s.fused.sj1||s.fused.sj2||s.fused.sj3)));
-const lieDown=()=>!!(s.sk.gi3||s.sk.ym3||s.sk.ym6);
-const hasSim=()=>YSIM.some(i=>s.sk[i])||['ym1','ym2','ym3','ym5','ym6','ym7'].some(i=>s.sk[i]);
+const lieDown=()=>!!(s.sk.gi3||s.sk.ym3||s.sk.ym6||PX('lie'));
+const hasSim=()=>YSIM.some(i=>s.sk[i])||SIMX.some(i=>s.sk[i])||['ym1','ym2','ym3','ym5','ym6','ym7'].some(i=>s.sk[i]);
 
 /* 섬서 편 시험판 6 (2026-12-23): 원인이 있는 사건 서른 개.
    사용자가 정한 것(12-23 08:13~08:14): 한 판의 대결을 5번쯤으로 / 대결이 벌어질 수밖에 없는 사건 20종류를 무작위로 /
@@ -10754,6 +10756,1020 @@ addLead('bimu',[
 addLead('inyeon',[
  {c:()=>true,x:'허리에 찬 검을 쓸 줄 모른다는 것은 내가 제일 잘 알았다. 그래서 목검 소리가 나는 쪽으로 갔다.',l:()=>'첫날에 검을 집었다'}]);
 
+/* 섬서 편 시험판 7 (2026-12-24): 무공 등급, 병기마다 고유 무공 20, 융회 조합 75(결과 셋).
+   사용자가 정한 것(12-24 13:59): 병기마다 고유 무공 20 · 무공마다 등급 · 늘어난 만큼 융회 조합 · 같은 두 무공을 꿰어도 상위가 될 때와 하위가 될 때가 있다.
+   새 무공의 이름, 한자, 수치, 등급, 융회 결과, 확률은 전부 Claude가 지은 임시다. 이 파일은 design/gen2.py가 만든다. */
+const GN=['하급','중급','상급','절기','신공'];
+const GRD={},PXT={};
+PXT.pb1={"grd": 0.2, "lv": 1};
+PXT.pb2={"ev": 0.05, "lv": 1};
+PXT.pb3={"nxt": 0.25, "lv": 1};
+PXT.ps1={"gm": 1, "lv": 1};
+PXT.ps2={"st": 1, "lv": 1};
+PXT.cb1={"ev": 0.05, "lv": 1};
+PXT.cb2={"cnt": 0.25, "lv": 1};
+PXT.cb3={"opn": 0.3, "lv": 1};
+PXT.cs1={"grd": 0.3, "lv": 1};
+PXT.cs2={"tk": 0.15, "lv": 1};
+PXT.kb1={"ev": 0.05, "lv": 1};
+PXT.kb2={"cnt": 0.25, "lv": 1};
+PXT.kb3={"qk": 0.1, "lv": 1};
+PXT.ks1={"st": 1, "lv": 1};
+PXT.ks2={"ref": 0.2, "lv": 1};
+NEWMU.find(m=>m.id==='pd').mv.push(...[{"id": "pd3", "n": "낮게 쓸기", "c": 1, "dm": 1, "ty": "quick", "d": "수레 밑으로 파고드는 발목을 낮게 쓸어 내는 초식. 먼저 닿는다."}, {"id": "pd4", "n": "등 지고 베기", "c": 2, "dm": 2, "ty": "open", "d": "수레를 등진 채 물러서지 않고 맞받아 베는 초식. 틈을 보인 상대에게 한 칸을 더 깎는다."}, {"id": "pd5", "n": "고개 넘기", "c": 3, "dm": 3, "ty": "", "d": "고갯마루를 넘듯 머리 위로 크게 돌려 내리치는 초식. 느리지만 표행도 전반에서 가장 무겁다."}]);
+NEWMU.find(m=>m.id==='pc').mv.push(...[{"id": "pc3", "n": "탐마(探馬, 말을 더듬듯 찔러 본다)", "c": 1, "dm": 1, "ty": "quick", "d": "상대의 자세를 더듬듯 가볍게 먼저 찔러 보는 초식. 먼저 닿는다."}, {"id": "pc4", "n": "압창(壓槍, 창으로 눌러서 잡는다)", "c": 2, "dm": 2, "ty": "parry", "d": "들어오는 병기를 창대로 눌러서 잡아 두는 초식. 상대의 이번 공격을 지운다."}, {"id": "pc5", "n": "봉후(封喉, 목을 겨누어 막는다)", "c": 3, "dm": 3, "ty": "", "d": "창끝을 상대의 목 높이에 세우고 그대로 밀어 넣는 초식. 느리지만 나찰파진창 전반에서 가장 무겁다."}]);
+NEWMU.find(m=>m.id==='pk').mv.push(...[{"id": "pk3", "n": "운뢰(雲雷, 구름 속에서 우는 우레)", "c": 2, "dm": 2, "ty": "break", "d": "구름 속에서 우레가 구르듯 주먹을 감아 돌려서 막은 팔을 비집고 드는 초식. 방어를 뚫는다."}, {"id": "pk4", "n": "경칩(驚蟄, 잠든 것을 깨우는 우레)", "c": 2, "dm": 2, "ty": "parry", "d": "상대의 수가 나오는 첫머리를 쳐서 흩어 버리는 주먹. 상대의 이번 공격을 지운다."}, {"id": "pk5", "n": "원뢰(遠雷, 먼 데서 오는 우레)", "c": 2, "dm": 2, "ty": "open", "d": "멀리서 우레가 오듯 한 호흡 늦게 닿는 주먹. 틈을 보인 상대에게 깊이 들어간다. 틈을 보인 상대에게 한 칸을 더 깎는다."}]);
+NEWMU.push(...[{"id": "ps1", "n": "석우심결(石牛心訣, 돌소의 심법)", "sn": "석우심결", "ch": "心", "x7": 1, "d": "석우표국에 전하는 심법. 쌓이는 것은 더디지만 담는 그릇이 크다.", "e": "내공 게이지 한도가 레벨마다 1 는다", "pas": 1}, {"id": "ps2", "n": "석우심결 후편", "sn": "석우심결 후편", "ch": "心", "x7": 1, "d": "석우심결의 뒤편. 길을 떠나기 전에 미리 채워 두는 법을 적었다.", "e": "대결을 시작할 때 내공 게이지가 레벨마다 하나 더 차 있다", "pas": 1}, {"id": "cs1", "n": "진중결(陣中訣, 진 한가운데에서 고르는 구결)", "sn": "진중결", "ch": "心", "x7": 1, "d": "전장 한가운데에서 선 채로 돌리는 구결. 앉을 틈이 없는 사람들이 만들었다.", "e": "막아 냈을 때 내공 게이지를 하나 더 얻을 확률이 레벨마다 30% 오른다", "pas": 1}, {"id": "cs2", "n": "진중결 후편", "sn": "진중결 후편", "ch": "心", "x7": 1, "d": "진중결의 뒤편. 치는 동안에도 기운이 끊기지 않게 한다.", "e": "수마다 내공 게이지를 하나 더 얻을 확률이 레벨마다 15% 오른다", "pas": 1}, {"id": "ks1", "n": "뇌정심결(雷霆心訣, 단전에 벼락의 씨를 심는 심법)", "sn": "뇌정심결", "ch": "心", "x7": 1, "d": "단전 깊은 데에 벼락의 씨를 심어 키우는 권문의 심법. 맥을 가려서 전한다.", "e": "대결을 시작할 때 내공 게이지가 레벨마다 하나 더 차 있다", "pas": 1}, {"id": "ks2", "n": "뇌정심결 후편", "sn": "뇌정심결 후편", "ch": "心", "x7": 1, "d": "뇌정심결의 뒤편. 터뜨린 벼락을 다시 거두는 법을 적었다.", "e": "내공 3 이상인 수를 쓰면 내공 게이지 하나를 돌려받을 확률이 레벨마다 20% 오른다", "pas": 1}, {"id": "ne", "n": "낙하비전 사식(落霞秘傳 四式)", "sn": "낙하비전", "ch": "秘", "x7": 1, "d": "낙하검문의 조사가 여덟 초식 너머에 따로 남겼다는 네 수. 문주도 이름만 전해 들었다고 한다.", "mv": [{"id": "ne1", "n": "고홍일선(孤鴻一線, 외기러기가 긋는 한 줄)", "c": 3, "dm": 4, "ty": "quick", "d": "무리에서 떨어진 기러기처럼 홀로 길게 뻗어 나가는 일검. 뽑는 것과 닿는 것이 한 줄이라 한다. 먼저 닿는다."}, {"id": "ne2", "n": "적하만천(赤霞滿天, 붉은 노을이 하늘에 가득하다)", "c": 3, "dm": 4, "ty": "break", "d": "검끝이 지나간 자리마다 붉은 노을이 번지듯 겹쳐 베어서 막아 선 자세를 덮어 버리는 초식. 방어를 뚫는다."}, {"id": "ne3", "n": "일몰무성(日沒無聲, 해가 소리 없이 진다)", "c": 3, "dm": 4, "ty": "sure", "d": "해가 지는 데 소리가 없듯 기척을 지우고 들어가는 일검. 피할 수 없다."}, {"id": "ne4", "n": "낙하무흔(落霞無痕, 노을이 자국 없이 진다)", "c": 5, "dm": 6, "ty": "sure+break", "d": "낙하검법 여덟 수를 지나온 끝에 남는다는 한 수. 검이 지나간 자리에 자국이 없고, 맞은 뒤에야 베인 줄 안다고 한다. 피할 수 없다. 방어를 뚫는다."}]}, {"id": "pdx", "n": "표행도 후반", "sn": "표행 후반", "ch": "刀", "x7": 1, "d": "표두 이상에게만 전하는 표행도의 뒤 세 초식. 수레 하나가 아니라 표행 전체를 지키는 도라고 한다.", "mv": [{"id": "pd6", "n": "호표횡단(護鏢橫斷, 표물을 지키며 가로로 끊는다)", "c": 3, "dm": 3, "ty": "break", "d": "수레 앞을 가로막고 서서 들어오는 것을 통째로 끊어 내는 초식. 방어를 뚫는다."}, {"id": "pd7", "n": "일도개로(一刀開路, 칼 한 자루로 길을 연다)", "c": 2, "dm": 2, "ty": "quick+break", "d": "막힌 길에 칼 한 자루로 틈을 내는 초식. 빠르게 들어가서 막은 것을 가른다. 먼저 닿는다. 방어를 뚫는다."}, {"id": "pd8", "n": "만리귀표(萬里歸鏢, 만 리를 간 표물이 돌아온다)", "c": 4, "dm": 4, "ty": "parry", "d": "어떤 길을 돌아서라도 표물이 제자리로 돌아오듯, 들어온 수를 받아서 그대로 되돌려 보내는 초식. 상대의 이번 공격을 지운다."}]}, {"id": "pe", "n": "석우도법(石牛刀法)", "sn": "석우도법", "ch": "牛", "x7": 1, "d": "석우표국을 세운 초대 국주가 썼다는 도법. 돌로 깎은 소처럼 느리지만 한번 움직이면 막을 길이 없다고 한다.", "mv": [{"id": "pe1", "n": "석우경지(石牛耕地, 돌소가 밭을 간다)", "c": 3, "dm": 4, "ty": "break", "d": "돌소가 밭을 갈듯 낮게 밀고 들어가서 막은 자세를 뒤엎는 초식. 방어를 뚫는다."}, {"id": "pe2", "n": "석우분산(石牛奔山, 돌소가 산을 달린다)", "c": 3, "dm": 4, "ty": "quick", "d": "무거운 도를 가볍게 내모는 초식. 돌소가 산을 달리는 것 같다고 한다. 먼저 닿는다."}, {"id": "pe3", "n": "석우망월(石牛望月, 돌소가 달을 올려다본다)", "c": 3, "dm": 4, "ty": "sure", "d": "달을 올려다보듯 아래에서 위로 올려 긋는 일도. 피할 수 없다."}, {"id": "pe4", "n": "석우개천(石牛開天, 돌소가 하늘을 연다)", "c": 5, "dm": 6, "ty": "break+sure", "d": "석우도법의 끝 수. 돌소가 하늘을 열듯 한 번 내리긋는다. 방어를 뚫는다. 피할 수 없다."}]}, {"id": "pb", "n": "표행보(鏢行步)", "sn": "표행보", "ch": "步", "x7": 1, "d": "표사들이 수레를 따라 걸으며 익히는 보법. 수레에서 한 팔 넘게 떨어지지 않는 것이 첫째다.", "mv": [{"id": "pb1", "n": "수레 곁 걷기", "pas": 1, "d": "막아 냈을 때 내공 게이지를 하나 더 얻을 확률이 레벨마다 20% 오른다."}, {"id": "pb2", "n": "진창 딛기", "pas": 1, "d": "회피에 성공할 확률이 레벨마다 5% 오른다."}, {"id": "pb3", "n": "고갯길 타기", "pas": 1, "d": "막아 낸 다음에 치는 수가 한 칸을 더 깎을 확률이 레벨마다 25% 오른다."}]}, {"id": "pcx", "n": "나찰파진창 후반", "sn": "파진 후반", "ch": "槍", "x7": 1, "d": "곽 관주가 전장에서 돌아온 뒤에 덧붙였다는 뒤 세 초식. 혼자서 여럿을 상대하던 때의 창이라고 한다.", "mv": [{"id": "pc6", "n": "횡소천군(橫掃千軍, 천 명의 군사를 가로로 쓴다)", "c": 3, "dm": 3, "ty": "break", "d": "창대를 길게 잡고 가로로 크게 쓸어서 막아 선 것을 밀어내는 초식. 방어를 뚫는다."}, {"id": "pc7", "n": "철쇄횡강(鐵鎖橫江, 쇠사슬이 강을 가로막는다)", "c": 2, "dm": 2, "ty": "parry+break", "d": "창을 가로로 눕혀 들어오는 것을 막고, 그대로 밀어서 자세를 무너뜨리는 초식. 상대의 이번 공격을 지운다. 방어를 뚫는다."}, {"id": "pc8", "n": "파진일점(破陣一點, 진을 깨는 한 점)", "c": 4, "dm": 4, "ty": "sure", "d": "진 전체가 아니라 그 한가운데의 한 점만 찌르는 초식. 피할 수 없다."}]}, {"id": "ce", "n": "진변창(鎭邊槍)", "sn": "진변창", "ch": "邊", "x7": 1, "d": "변방의 군문에서 쓰던 창법. 곽 관주가 젊어서 몸담았던 곳의 것이라고 한다.", "mv": [{"id": "ce1", "n": "황사만리(黃沙萬里, 누런 모래가 만 리)", "c": 3, "dm": 4, "ty": "quick", "d": "모래바람처럼 낮고 빠르게 깔려 들어가는 초식. 먼저 닿는다."}, {"id": "ce2", "n": "고성낙일(孤城落日, 외로운 성에 해가 진다)", "c": 3, "dm": 4, "ty": "open", "d": "물러서는 척 성벽에 기대었다가 해가 지듯 내리꽂는 초식. 틈을 보인 상대에게 한 칸을 더 깎는다."}, {"id": "ce3", "n": "철기돌진(鐵騎突陣, 쇠 말이 진으로 뛰어든다)", "c": 3, "dm": 4, "ty": "break", "d": "말을 탄 채로 진에 뛰어들듯 온몸의 무게를 창끝에 싣는 초식. 방어를 뚫는다."}, {"id": "ce4", "n": "일창진변(一槍鎭邊, 창 한 자루로 변방을 누른다)", "c": 5, "dm": 6, "ty": "break+sure", "d": "진변창의 끝 수. 창 한 자루를 세워 두는 것만으로 한 고을의 문을 닫는다고 한다. 방어를 뚫는다. 피할 수 없다."}]}, {"id": "cb", "n": "파진삼보(破陣三步)", "sn": "파진삼보", "ch": "步", "x7": 1, "d": "창을 쓰는 사람의 세 걸음. 창은 손이 아니라 상대와의 사이로 쓴다는 것이 곽 관주의 말이다.", "mv": [{"id": "cb1", "n": "물러 재기", "pas": 1, "d": "회피에 성공할 확률이 레벨마다 5% 오른다."}, {"id": "cb2", "n": "돌아 서기", "pas": 1, "d": "피하고 되받아칠 때 한 칸을 더 깎을 확률이 레벨마다 25% 오른다."}, {"id": "cb3", "n": "밀고 들기", "pas": 1, "d": "틈을 보인 상대를 칠 때 한 칸을 더 깎을 확률이 레벨마다 30% 오른다."}]}, {"id": "pkx", "n": "뇌룡권 후반", "sn": "뇌룡 후반", "ch": "拳", "x7": 1, "d": "뇌정심결이 자리를 잡은 뒤에야 쓸 수 있다는 뇌룡권의 뒤 세 초식.", "mv": [{"id": "pk6", "n": "뇌룡출해(雷龍出海, 우레 용이 바다에서 솟는다)", "c": 3, "dm": 3, "ty": "break", "d": "낮게 웅크렸다가 솟구치며 올려 치는 주먹. 방어를 뚫는다."}, {"id": "pk7", "n": "뇌룡번신(雷龍翻身, 우레 용이 몸을 뒤집는다)", "c": 2, "dm": 2, "ty": "parry+quick", "d": "몸을 뒤집어 상대의 수를 흘리고, 뒤집은 힘으로 먼저 치는 초식. 상대의 이번 공격을 지운다. 먼저 닿는다."}, {"id": "pk8", "n": "구천뇌동(九天雷動, 아홉 하늘에 우레가 인다)", "c": 4, "dm": 4, "ty": "sure", "d": "단전의 벼락을 한꺼번에 터뜨리는 주먹. 피할 수 없다."}]}, {"id": "ke", "n": "진뢰사식(震雷四式)", "sn": "진뢰사식", "ch": "震", "x7": 1, "d": "권문의 문주만 익힌다는 네 수. 뇌룡권 여덟 수를 다 익힌 사람에게도 이름만 일러 준다고 한다.", "mv": [{"id": "ke1", "n": "청천벽력(靑天霹靂, 맑은 하늘의 날벼락)", "c": 3, "dm": 4, "ty": "quick", "d": "아무 기척 없이 맑은 하늘에서 떨어지는 벼락 같은 주먹. 먼저 닿는다."}, {"id": "ke2", "n": "뇌화교가(雷火交加, 우레와 불이 한꺼번에 덮친다)", "c": 3, "dm": 4, "ty": "break", "d": "주먹과 손바닥이 번갈아 떨어져서 막은 팔을 부수는 초식. 방어를 뚫는다."}, {"id": "ke3", "n": "만뢰귀종(萬雷歸宗, 만 갈래 우레가 한 줄기로 돌아온다)", "c": 3, "dm": 4, "ty": "sure", "d": "여러 갈래로 흩어 친 주먹이 끝에는 한 곳에 모이는 초식. 피할 수 없다."}, {"id": "ke4", "n": "뇌룡승천(雷龍昇天, 우레 용이 하늘로 오른다)", "c": 5, "dm": 6, "ty": "break+sure", "d": "진뢰사식의 끝 수. 맞은 사람보다 친 사람의 발밑이 먼저 꺼진다고 한다. 방어를 뚫는다. 피할 수 없다."}]}, {"id": "kb", "n": "섬뢰보(閃雷步)", "sn": "섬뢰보", "ch": "步", "x7": 1, "d": "번개가 가지를 치듯 짧게 끊어서 딛는 보법. 주먹이 닿으려면 발이 먼저 닿아야 한다는 것이 진 문주의 말이다.", "mv": [{"id": "kb1", "n": "끊어 딛기", "pas": 1, "d": "회피에 성공할 확률이 레벨마다 5% 오른다."}, {"id": "kb2", "n": "흘려 딛기", "pas": 1, "d": "피하고 되받아칠 때 한 칸을 더 깎을 확률이 레벨마다 25% 오른다."}, {"id": "kb3", "n": "품에 들기", "pas": 1, "d": "선공이 상대보다 먼저 닿을 확률이 레벨마다 10% 오른다."}]}]);
+YKY.push(...["pb1", "pb2", "pb3", "cb1", "cb2", "cb3", "kb1", "kb2", "kb3"]);YSIM.push(...["ps1", "ps2", "cs1", "cs2", "ks1", "ks2"]);
+PXT.z06={"ev": 0.2, "cnt": 0.6};
+PXT.z16={"ev": 0.18, "grd": 0.7};
+PXT.z17={"ev": 0.2, "nxt": 0.8};
+PXT.z18={"ev": 0.3, "nxt": 1};
+PXT.z19={"gm": 4, "st": 4};
+PXT.z20={"gm": 3, "st": 2};
+PXT.z30={"ev": 0.18, "cnt": 0.7};
+PXT.z31={"cnt": 0.8, "opn": 0.9};
+PXT.z32={"ev": 0.36};
+PXT.z33={"grd": 1, "tk": 0.6};
+PXT.z34={"st": 2, "grd": 1};
+PXT.z44={"ev": 0.18, "cnt": 0.7};
+PXT.z45={"cnt": 0.8, "qk": 0.35};
+PXT.z46={"ev": 0.3, "qk": 1};
+PXT.z47={"st": 4, "ref": 0.7};
+PXT.z48={"lie": 1, "un": 3, "st": 3};
+Object.assign(YOUT,{"z01": {"n": "고홍사양", "han": "孤鴻斜陽", "mean": "비낀 볕을 가르는 외기러기", "c": 2, "dm": 4, "ty": "quick+sure", "d": "사양일점, 고홍일선 두 수를 녹여서 하나로 꿴 수."}, "z02": {"n": "적하귀조", "han": "赤霞歸潮", "mean": "붉은 노을이 밀물로 돌아온다", "c": 4, "dm": 5, "ty": "break", "d": "만하귀조, 적하만천 두 수를 녹여서 하나로 꿴 수."}, "z03": {"n": "삼광무성", "han": "三光無聲", "mean": "세 줄기 빛이 소리 없이 든다", "c": 4, "dm": 5, "ty": "sure+parry", "d": "삼광귀일, 일몰무성 두 수를 녹여서 하나로 꿴 수."}, "z04": {"n": "일선무흔", "han": "一線無痕", "mean": "자국이 남지 않는 한 줄", "c": 4, "dm": 6, "ty": "sure+break", "d": "낙하무흔, 낙하일선 두 수를 녹여서 하나로 꿴 수."}, "z05": {"n": "단하고홍", "han": "斷霞孤鴻", "mean": "노을을 끊고 나는 외기러기", "c": 3, "dm": 4, "ty": "parry+quick", "d": "일검단하, 고홍일선 두 수를 녹여서 하나로 꿴 수."}, "z06": {"n": "사입보", "han": "斜入步", "mean": "비껴서 파고드는 걸음", "pas": 1, "d": "비껴 딛기, 파고들기 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 20% 오르고, 피하고 되받아칠 때 한 칸을 더 깎을 확률이 60% 오른다"}, "z07": {"n": "상하일도", "han": "上下一刀", "mean": "위아래가 한 칼", "c": 2, "dm": 2, "ty": "quick+open", "d": "낮게 쓸기, 올려치기 두 수를 녹여서 하나로 꿴 수."}, "z08": {"n": "배수횡단", "han": "背水橫斷", "mean": "물을 등지고 가로로 끊는다", "c": 3, "dm": 3, "ty": "break+open", "d": "등 지고 베기, 가로 끊기 두 수를 녹여서 하나로 꿴 수."}, "z09": {"n": "월령벽", "han": "越嶺劈", "mean": "고개를 넘어 내리찍는다", "c": 3, "dm": 4, "ty": "", "d": "고개 넘기, 내려찍기 두 수를 녹여서 하나로 꿴 수."}, "z10": {"n": "호표요도", "han": "護鏢撩刀", "mean": "표물을 지키며 걷어 올린다", "c": 3, "dm": 3, "ty": "parry+break", "d": "걷어 올리기, 호표횡단 두 수를 녹여서 하나로 꿴 수."}, "z11": {"n": "개로소지", "han": "開路掃地", "mean": "길을 열며 땅을 쓴다", "c": 2, "dm": 3, "ty": "quick+break", "d": "일도개로, 낮게 쓸기 두 수를 녹여서 하나로 꿴 수."}, "z12": {"n": "만리호표", "han": "萬里護鏢", "mean": "만 리 길에 표물을 지킨다", "c": 4, "dm": 5, "ty": "parry+break", "d": "만리귀표, 호표횡단 두 수를 녹여서 하나로 꿴 수."}, "z13": {"n": "석우쌍행", "han": "石牛雙行", "mean": "돌소 두 마리가 나란히 간다", "c": 4, "dm": 5, "ty": "quick+break", "d": "석우경지, 석우분산 두 수를 녹여서 하나로 꿴 수."}, "z14": {"n": "망월귀표", "han": "望月歸鏢", "mean": "달을 보며 돌아오는 표물", "c": 4, "dm": 5, "ty": "sure+parry", "d": "석우망월, 만리귀표 두 수를 녹여서 하나로 꿴 수."}, "z15": {"n": "개천경지", "han": "開天耕地", "mean": "하늘을 열고 땅을 간다", "c": 5, "dm": 7, "ty": "break+sure", "d": "석우개천, 석우경지 두 수를 녹여서 하나로 꿴 수."}, "z16": {"n": "이행보", "han": "泥行步", "mean": "진창을 가는 걸음", "pas": 1, "d": "수레 곁 걷기, 진창 딛기 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 18% 오르고, 막아 냈을 때 내공 게이지를 하나 더 얻을 확률이 70% 오른다"}, "z17": {"n": "등령보", "han": "登嶺步", "mean": "고개를 오르는 걸음", "pas": 1, "d": "진창 딛기, 고갯길 타기 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 20% 오르고, 막아 낸 다음에 치는 수가 한 칸을 더 깎을 확률이 80% 오른다"}, "z18": {"n": "무적등령", "han": "無跡登嶺", "mean": "자국 없이 고개를 오른다", "pas": 1, "d": "고갯길 타기, 무적보 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 30% 오르고, 막아 낸 다음에 치는 수가 반드시 한 칸을 더 깎는다"}, "z19": {"n": "석우대성", "han": "石牛大成", "mean": "돌소의 심법을 크게 이루다", "pas": 1, "d": "석우심결, 석우심결 후편 둘을 녹여서 하나로 꿴 것.", "e": "내공 게이지 한도가 넷 늘고, 대결을 시작할 때 내공 게이지가 넷 차 있다"}, "z20": {"n": "석우토납", "han": "石牛吐納", "mean": "돌소처럼 느리게 들이고 뱉는다", "pas": 1, "d": "석우심결, 기초 토납법 둘을 녹여서 하나로 꿴 것.", "e": "내공 게이지 한도가 셋 늘고, 대결을 시작할 때 내공 게이지가 둘 차 있다"}, "z21": {"n": "연환탐마", "han": "連環探馬", "mean": "고리처럼 이어서 찔러 본다", "c": 2, "dm": 2, "ty": "quick+open", "d": "탐마, 찌르기 두 수를 녹여서 하나로 꿴 수."}, "z22": {"n": "중압", "han": "重壓", "mean": "겹쳐서 누른다", "c": 2, "dm": 3, "ty": "parry", "d": "압창, 누르기 두 수를 녹여서 하나로 꿴 수."}, "z23": {"n": "발초봉후", "han": "撥草封喉", "mean": "풀을 헤치고 목을 막는다", "c": 3, "dm": 3, "ty": "break", "d": "봉후, 걷어 내기 두 수를 녹여서 하나로 꿴 수."}, "z24": {"n": "소군파진", "han": "掃軍破陣", "mean": "군사를 쓸고 진을 깬다", "c": 3, "dm": 4, "ty": "break", "d": "횡소천군, 파진 두 수를 녹여서 하나로 꿴 수."}, "z25": {"n": "철쇄압강", "han": "鐵鎖壓江", "mean": "쇠사슬로 강을 누른다", "c": 2, "dm": 3, "ty": "parry+break", "d": "철쇄횡강, 압창 두 수를 녹여서 하나로 꿴 수."}, "z26": {"n": "탐마일점", "han": "探馬一點", "mean": "더듬어서 찾은 한 점", "c": 3, "dm": 4, "ty": "quick+sure", "d": "파진일점, 탐마 두 수를 녹여서 하나로 꿴 수."}, "z27": {"n": "황사낙일", "han": "黃沙落日", "mean": "누런 모래 위로 해가 진다", "c": 4, "dm": 5, "ty": "quick+open", "d": "황사만리, 고성낙일 두 수를 녹여서 하나로 꿴 수."}, "z28": {"n": "철기횡소", "han": "鐵騎橫掃", "mean": "쇠 말이 가로로 쓸고 간다", "c": 4, "dm": 5, "ty": "break", "d": "철기돌진, 횡소천군 두 수를 녹여서 하나로 꿴 수."}, "z29": {"n": "진변일점", "han": "鎭邊一點", "mean": "변방을 누르는 한 점", "c": 5, "dm": 7, "ty": "sure+break", "d": "일창진변, 파진일점 두 수를 녹여서 하나로 꿴 수."}, "z30": {"n": "퇴환보", "han": "退換步", "mean": "물러서며 자리를 바꾸는 걸음", "pas": 1, "d": "물러 재기, 돌아 서기 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 18% 오르고, 피하고 되받아칠 때 한 칸을 더 깎을 확률이 70% 오른다"}, "z31": {"n": "환진보", "han": "換進步", "mean": "자리를 바꾸며 밀고 드는 걸음", "pas": 1, "d": "돌아 서기, 밀고 들기 둘을 녹여서 하나로 꿴 것.", "e": "피하고 되받아칠 때 한 칸을 더 깎을 확률이 80% 오르고, 틈을 보인 상대를 칠 때 한 칸을 더 깎을 확률이 90% 오른다"}, "z32": {"n": "답초퇴보", "han": "踏草退步", "mean": "풀을 밟으며 물러서는 걸음", "pas": 1, "d": "물러 재기, 답초보 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 36% 오른다"}, "z33": {"n": "진중대성", "han": "陣中大成", "mean": "진 한가운데의 구결을 크게 이루다", "pas": 1, "d": "진중결, 진중결 후편 둘을 녹여서 하나로 꿴 것.", "e": "막아 내면 내공 게이지를 반드시 하나 더 얻고, 수마다 내공 게이지를 하나 더 얻을 확률이 60%다"}, "z34": {"n": "진중잔화", "han": "陣中殘火", "mean": "진 한가운데의 불씨", "pas": 1, "d": "진중결, 잔화 둘을 녹여서 하나로 꿴 것.", "e": "대결을 시작할 때 내공 게이지가 둘 차 있고, 막아 내면 내공 게이지를 반드시 하나 더 얻는다"}, "z35": {"n": "운뢰소퇴", "han": "雲雷掃腿", "mean": "구름 우레와 함께 다리를 쓴다", "c": 2, "dm": 2, "ty": "break+open", "d": "운뢰, 쓸어 차기 두 수를 녹여서 하나로 꿴 수."}, "z36": {"n": "경칩일권", "han": "驚蟄一拳", "mean": "잠을 깨우는 한 주먹", "c": 2, "dm": 2, "ty": "parry+quick", "d": "경칩, 지르기 두 수를 녹여서 하나로 꿴 수."}, "z37": {"n": "원뢰선풍", "han": "遠雷旋風", "mean": "먼 우레에 도는 바람", "c": 2, "dm": 3, "ty": "open", "d": "원뢰, 돌려 차기 두 수를 녹여서 하나로 꿴 수."}, "z38": {"n": "출해낙뢰", "han": "出海落雷", "mean": "바다에서 솟아 벼락으로 떨어진다", "c": 4, "dm": 5, "ty": "break", "d": "뇌룡출해, 낙뢰 두 수를 녹여서 하나로 꿴 수."}, "z39": {"n": "번신경칩", "han": "翻身驚蟄", "mean": "몸을 뒤집으며 잠을 깨운다", "c": 2, "dm": 3, "ty": "parry+quick", "d": "뇌룡번신, 경칩 두 수를 녹여서 하나로 꿴 수."}, "z40": {"n": "구천뇌성", "han": "九天雷聲", "mean": "아홉 하늘의 우렛소리", "c": 3, "dm": 4, "ty": "quick+sure", "d": "구천뇌동, 뇌성 두 수를 녹여서 하나로 꿴 수."}, "z41": {"n": "벽력교가", "han": "霹靂交加", "mean": "날벼락이 겹쳐서 친다", "c": 4, "dm": 5, "ty": "quick+break", "d": "청천벽력, 뇌화교가 두 수를 녹여서 하나로 꿴 수."}, "z42": {"n": "만뢰구천", "han": "萬雷九天", "mean": "만 갈래 우레가 아홉 하늘에 찬다", "c": 4, "dm": 5, "ty": "sure+parry", "d": "만뢰귀종, 구천뇌동 두 수를 녹여서 하나로 꿴 수."}, "z43": {"n": "출해승천", "han": "出海昇天", "mean": "바다에서 나와 하늘로 오른다", "c": 5, "dm": 7, "ty": "break+sure", "d": "뇌룡승천, 뇌룡출해 두 수를 녹여서 하나로 꿴 수."}, "z44": {"n": "단류보", "han": "斷流步", "mean": "끊고 흘리는 걸음", "pas": 1, "d": "끊어 딛기, 흘려 딛기 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 18% 오르고, 피하고 되받아칠 때 한 칸을 더 깎을 확률이 70% 오른다"}, "z45": {"n": "입회보", "han": "入懷步", "mean": "품으로 드는 걸음", "pas": 1, "d": "흘려 딛기, 품에 들기 둘을 녹여서 하나로 꿴 것.", "e": "피하고 되받아칠 때 한 칸을 더 깎을 확률이 80% 오르고, 선공이 먼저 닿을 확률이 35% 오른다"}, "z46": {"n": "무적입회", "han": "無跡入懷", "mean": "자국 없이 품으로 든다", "pas": 1, "d": "품에 들기, 무적보 둘을 녹여서 하나로 꿴 것.", "e": "회피에 성공할 확률이 30% 오르고, 선공은 반드시 먼저 닿는다"}, "z47": {"n": "뇌정대성", "han": "雷霆大成", "mean": "벼락의 심법을 크게 이루다", "pas": 1, "d": "뇌정심결, 뇌정심결 후편 둘을 녹여서 하나로 꿴 것.", "e": "대결을 시작할 때 내공 게이지가 넷 차 있고, 내공 3 이상인 수를 쓰면 내공 게이지 하나를 돌려받을 확률이 70%다"}, "z48": {"n": "와룡식", "han": "臥龍息", "mean": "누운 용의 호흡", "pas": 1, "d": "뇌정심결, 와식 둘을 녹여서 하나로 꿴 것.", "e": "밤에 운기해도 심력이 돌아오고, 운기로 얻는 내공이 3 는다. 대결을 시작할 때 내공 게이지가 셋 차 있다"}});
+const RECIPE2=[{"a": "sj1", "b": "sj3", "out": "yg1", "up": "ua1", "dn": "da", "new": 0}, {"a": "sj2", "b": "sj3", "out": "yg2", "up": "ua1", "dn": "da", "new": 0}, {"a": "sj1", "b": "sj2", "out": "yg3", "up": "ua1", "dn": "da", "new": 0}, {"a": "jh1", "b": "jh2", "out": "yg4", "up": "ua2", "dn": "da", "new": 0}, {"a": "gi1", "b": "jh2", "out": "yg5", "up": "ua2", "dn": "da", "new": 0}, {"a": "gi1", "b": "jh1", "out": "yg6", "up": "ua2", "dn": "da", "new": 0}, {"a": "sj1", "b": "nh1", "out": "yh0", "up": "us3", "dn": "ds", "new": 0}, {"a": "nh2", "b": "nh4", "out": "yn1", "up": "us3", "dn": "ds", "new": 0}, {"a": "nh3", "b": "nh5", "out": "yn2", "up": "us3", "dn": "ds", "new": 0}, {"a": "nh6", "b": "nh7", "out": "yn3", "up": "us4", "dn": "ds", "new": 0}, {"a": "nh8", "b": "nh1", "out": "yn4", "up": "us4", "dn": "ds", "new": 0}, {"a": "sj2", "b": "pd1", "out": "yh1", "up": "ud3", "dn": "dd", "new": 0}, {"a": "sj3", "b": "pd2", "out": "yd2", "up": "ud3", "dn": "dd", "new": 0}, {"a": "sj1", "b": "pc1", "out": "yh2", "up": "uc3", "dn": "dc", "new": 0}, {"a": "sj1", "b": "pc2", "out": "yc2", "up": "uc3", "dn": "dc", "new": 0}, {"a": "sj1", "b": "pk1", "out": "yh3", "up": "uk3", "dn": "dk", "new": 0}, {"a": "sj2", "b": "pk2", "out": "yk2", "up": "uk3", "dn": "dk", "new": 0}, {"a": "dp1", "b": "mj", "out": "ys", "up": "uy3", "dn": "dy", "new": 0}, {"a": "gs", "b": "dp1", "out": "yp1", "up": "uy3", "dn": "dy", "new": 0}, {"a": "gs", "b": "mj", "out": "yp2", "up": "uy3", "dn": "dy", "new": 0}, {"a": "dp2", "b": "dp3", "out": "yp3", "up": "uy3", "dn": "dy", "new": 0}, {"a": "tn", "b": "mh1", "out": "ym1", "up": "um3", "dn": "dm", "new": 0}, {"a": "tn", "b": "gi2", "out": "ym2", "up": "um3", "dn": "dm", "new": 0}, {"a": "tn", "b": "gi3", "out": "ym3", "up": "um3", "dn": "dm", "new": 0}, {"a": "mh1", "b": "gi2", "out": "ym5", "up": "um3", "dn": "dm", "new": 0}, {"a": "mh1", "b": "gi3", "out": "ym6", "up": "um3", "dn": "dm", "new": 0}, {"a": "mh1", "b": "mh2", "out": "ym7", "up": "um4", "dn": "dm", "new": 0}, {"a": "nh2", "b": "ne1", "out": "z01", "up": "us4", "dn": "ds", "new": 1}, {"a": "nh5", "b": "ne2", "out": "z02", "up": "us4", "dn": "ds", "new": 1}, {"a": "nh8", "b": "ne3", "out": "z03", "up": "us4", "dn": "ds", "new": 1}, {"a": "ne4", "b": "nh1", "out": "z04", "up": "us4", "dn": "ds", "new": 1}, {"a": "nh6", "b": "ne1", "out": "z05", "up": "us4", "dn": "ds", "new": 1}, {"a": "dp1", "b": "dp3", "out": "z06", "up": "uy3", "dn": "dy", "new": 1}, {"a": "pd3", "b": "sj1", "out": "z07", "up": "ud3", "dn": "dd", "new": 1}, {"a": "pd4", "b": "pd1", "out": "z08", "up": "ud3", "dn": "dd", "new": 1}, {"a": "pd5", "b": "sj2", "out": "z09", "up": "ud3", "dn": "dd", "new": 1}, {"a": "pd2", "b": "pd6", "out": "z10", "up": "ud3", "dn": "dd", "new": 1}, {"a": "pd7", "b": "pd3", "out": "z11", "up": "ud3", "dn": "dd", "new": 1}, {"a": "pd8", "b": "pd6", "out": "z12", "up": "ud4", "dn": "dd", "new": 1}, {"a": "pe1", "b": "pe2", "out": "z13", "up": "ud4", "dn": "dd", "new": 1}, {"a": "pe3", "b": "pd8", "out": "z14", "up": "ud4", "dn": "dd", "new": 1}, {"a": "pe4", "b": "pe1", "out": "z15", "up": "ud4", "dn": "dd", "new": 1}, {"a": "pb1", "b": "pb2", "out": "z16", "up": "uy3", "dn": "dy", "new": 1}, {"a": "pb2", "b": "pb3", "out": "z17", "up": "uy3", "dn": "dy", "new": 1}, {"a": "pb3", "b": "mj", "out": "z18", "up": "uy4", "dn": "dy", "new": 1}, {"a": "ps1", "b": "ps2", "out": "z19", "up": "um4", "dn": "dm", "new": 1}, {"a": "ps1", "b": "tn", "out": "z20", "up": "um3", "dn": "dm", "new": 1}, {"a": "pc3", "b": "sj1", "out": "z21", "up": "uc3", "dn": "dc", "new": 1}, {"a": "pc4", "b": "sj2", "out": "z22", "up": "uc3", "dn": "dc", "new": 1}, {"a": "pc5", "b": "sj3", "out": "z23", "up": "uc3", "dn": "dc", "new": 1}, {"a": "pc6", "b": "pc1", "out": "z24", "up": "uc3", "dn": "dc", "new": 1}, {"a": "pc7", "b": "pc4", "out": "z25", "up": "uc3", "dn": "dc", "new": 1}, {"a": "pc8", "b": "pc3", "out": "z26", "up": "uc4", "dn": "dc", "new": 1}, {"a": "ce1", "b": "ce2", "out": "z27", "up": "uc4", "dn": "dc", "new": 1}, {"a": "ce3", "b": "pc6", "out": "z28", "up": "uc4", "dn": "dc", "new": 1}, {"a": "ce4", "b": "pc8", "out": "z29", "up": "uc4", "dn": "dc", "new": 1}, {"a": "cb1", "b": "cb2", "out": "z30", "up": "uy3", "dn": "dy", "new": 1}, {"a": "cb2", "b": "cb3", "out": "z31", "up": "uy3", "dn": "dy", "new": 1}, {"a": "cb1", "b": "gs", "out": "z32", "up": "uy3", "dn": "dy", "new": 1}, {"a": "cs1", "b": "cs2", "out": "z33", "up": "um4", "dn": "dm", "new": 1}, {"a": "cs1", "b": "gi2", "out": "z34", "up": "um3", "dn": "dm", "new": 1}, {"a": "pk3", "b": "sj3", "out": "z35", "up": "uk3", "dn": "dk", "new": 1}, {"a": "pk4", "b": "sj1", "out": "z36", "up": "uk3", "dn": "dk", "new": 1}, {"a": "pk5", "b": "sj2", "out": "z37", "up": "uk3", "dn": "dk", "new": 1}, {"a": "pk6", "b": "pk2", "out": "z38", "up": "uk3", "dn": "dk", "new": 1}, {"a": "pk7", "b": "pk4", "out": "z39", "up": "uk3", "dn": "dk", "new": 1}, {"a": "pk8", "b": "pk1", "out": "z40", "up": "uk4", "dn": "dk", "new": 1}, {"a": "ke1", "b": "ke2", "out": "z41", "up": "uk4", "dn": "dk", "new": 1}, {"a": "ke3", "b": "pk8", "out": "z42", "up": "uk4", "dn": "dk", "new": 1}, {"a": "ke4", "b": "pk6", "out": "z43", "up": "uk4", "dn": "dk", "new": 1}, {"a": "kb1", "b": "kb2", "out": "z44", "up": "uy3", "dn": "dy", "new": 1}, {"a": "kb2", "b": "kb3", "out": "z45", "up": "uy3", "dn": "dy", "new": 1}, {"a": "kb3", "b": "mj", "out": "z46", "up": "uy4", "dn": "dy", "new": 1}, {"a": "ks1", "b": "ks2", "out": "z47", "up": "um4", "dn": "dm", "new": 1}, {"a": "ks1", "b": "gi3", "out": "z48", "up": "um3", "dn": "dm", "new": 1}];
+PXT.uy3={"ev": 0.48};
+PXT.uy4={"ev": 0.55, "cnt": 1};
+PXT.um3={"st": 3, "tk": 0.6, "gm": 2};
+PXT.um4={"st": 4, "tk": 0.7, "gm": 4};
+PXT.dy={"ev": 0.06};
+PXT.dm={"tk": 0.1};
+const YPOOL={"ua1": {"n": "귀원일수", "han": "歸元一手", "mean": "근원으로 돌아간 한 수", "c": 3, "dm": 4, "ty": "quick+break", "d": "기초 세 수가 본래 한 수였음을 깨달은 끝에 남는 수.", "cat": "초식", "up": 1}, "ua2": {"n": "천라수", "han": "天羅手", "mean": "하늘 그물 같은 손", "c": 2, "dm": 3, "ty": "parry+quick", "d": "받고, 감고, 튕기는 것이 그물처럼 한꺼번에 덮이는 손.", "cat": "초식", "up": 1}, "us3": {"n": "만하일검", "han": "晩霞一劍", "mean": "저녁노을 한 자루", "c": 3, "dm": 4, "ty": "break+quick", "d": "낙하검법의 여러 줄이 저녁노을 한 자락으로 합쳐진 일검.", "cat": "초식", "up": 1}, "us4": {"n": "낙하천애", "han": "落霞天涯", "mean": "노을이 하늘 끝에 진다", "c": 4, "dm": 6, "ty": "sure+break", "d": "노을이 하늘 끝까지 번지듯 닿지 않는 데가 없는 일검.", "cat": "초식", "up": 1}, "ud3": {"n": "표행무적", "han": "鏢行無敵", "mean": "표행 길에 맞수가 없다", "c": 3, "dm": 4, "ty": "break+parry", "d": "표행도의 앞뒤가 한 길로 이어진 도. 수레를 등진 사람을 넘어간 이가 없다고 한다.", "cat": "초식", "up": 1}, "ud4": {"n": "석우진악", "han": "石牛鎭嶽", "mean": "돌소가 큰 산을 누른다", "c": 4, "dm": 6, "ty": "break+sure", "d": "돌소가 큰 산을 눌러 앉히듯 내리누르는 일도.", "cat": "초식", "up": 1}, "uc3": {"n": "파진무쌍", "han": "破陣無雙", "mean": "진을 깨는 데 짝이 없다", "c": 3, "dm": 4, "ty": "break+open", "d": "찌르고 쓸고 누르는 것이 끊기지 않고 이어지는 창.", "cat": "초식", "up": 1}, "uc4": {"n": "만군벽역", "han": "萬軍辟易", "mean": "만 명의 군사가 물러선다", "c": 4, "dm": 6, "ty": "sure+break", "d": "창끝이 향한 쪽의 사람들이 저절로 물러선다는 창.", "cat": "초식", "up": 1}, "uk3": {"n": "뇌룡쌍격", "han": "雷龍雙擊", "mean": "우레 용이 두 번 친다", "c": 3, "dm": 4, "ty": "quick+break", "d": "한 번 친 자리에 벼락이 한 번 더 떨어지는 주먹.", "cat": "초식", "up": 1}, "uk4": {"n": "벽력만균", "han": "霹靂萬鈞", "mean": "날벼락의 무게가 만 근", "c": 4, "dm": 6, "ty": "sure+break", "d": "벼락의 무게를 통째로 실어 내리는 주먹.", "cat": "초식", "up": 1}, "uy3": {"n": "무영보", "han": "無影步", "mean": "그림자가 남지 않는 걸음", "pas": 1, "d": "딛는 자리에 그림자도 남지 않는다는 걸음.", "e": "회피에 성공할 확률이 48% 오른다", "cat": "경신법", "up": 1}, "uy4": {"n": "답허", "han": "踏虛", "mean": "허공을 딛는다", "pas": 1, "d": "땅이 아니라 허공을 딛는다는 걸음.", "e": "회피에 성공할 확률이 55% 오르고, 피하고 되받아치면 반드시 한 칸을 더 깎는다", "cat": "경신법", "up": 1}, "um3": {"n": "혼원일기", "han": "混元一氣", "mean": "섞이기 전의 한 기운", "pas": 1, "d": "서로 다른 두 심법이 섞이기 전의 한 기운으로 돌아간 것.", "e": "대결을 시작할 때 내공 게이지가 셋 차 있고, 수마다 내공 게이지를 하나 더 얻을 확률이 60%다. 내공 게이지 한도가 둘 는다", "cat": "심법", "up": 1}, "um4": {"n": "태허일기", "han": "太虛一氣", "mean": "텅 빈 데서 나온 한 기운", "pas": 1, "d": "텅 빈 데서 저절로 차오른다는 기운. 두 심법의 이름이 다 지워진 자리에 남는다.", "e": "대결을 시작할 때 내공 게이지가 넷 차 있고, 수마다 내공 게이지를 하나 더 얻을 확률이 70%다. 내공 게이지 한도가 넷 는다", "cat": "심법", "up": 1}, "da": {"n": "엉킨 손", "han": "", "mean": "", "c": 1, "dm": 1, "ty": "", "d": "두 수가 서로 걸려서 풀리지 않게 된 손.", "cat": "초식", "up": 0}, "ds": {"n": "엇결", "han": "", "mean": "", "c": 1, "dm": 1, "ty": "", "d": "결이 어긋난 채로 굳어 버린 검.", "cat": "초식", "up": 0}, "dd": {"n": "무딘 날", "han": "", "mean": "", "c": 1, "dm": 1, "ty": "", "d": "힘만 남고 날이 죽은 도.", "cat": "초식", "up": 0}, "dc": {"n": "꺾인 대", "han": "", "mean": "", "c": 1, "dm": 1, "ty": "", "d": "끝이 흔들려서 한 점에 모이지 않는 창.", "cat": "초식", "up": 0}, "dk": {"n": "풀린 주먹", "han": "", "mean": "", "c": 1, "dm": 1, "ty": "", "d": "쥐는 것과 치는 것이 따로 노는 주먹.", "cat": "초식", "up": 0}, "dy": {"n": "엇디딤", "han": "", "mean": "", "pas": 1, "d": "두 걸음이 서로 발을 밟는 걸음.", "e": "회피에 성공할 확률이 6% 오른다", "cat": "경신법", "up": 0}, "dm": {"n": "탁기", "han": "濁氣", "mean": "두 기운이 섞여서 흐려진 것", "pas": 1, "d": "두 기운이 섞여서 흐려진 것.", "e": "수마다 내공 게이지를 하나 더 얻을 확률이 10%다", "cat": "심법", "up": 0}};
+Object.assign(GRD,{"sj1": 0, "sj2": 0, "sj3": 0, "nh1": 1, "nh2": 1, "nh3": 1, "nh4": 1, "nh5": 1, "nh6": 2, "nh7": 2, "nh8": 3, "ne1": 3, "ne2": 3, "ne3": 3, "ne4": 4, "dp1": 0, "dp2": 1, "dp3": 2, "mh1": 1, "mh2": 2, "pd1": 1, "pd2": 1, "pd3": 1, "pd4": 1, "pd5": 1, "pd6": 2, "pd7": 2, "pd8": 3, "pe1": 3, "pe2": 3, "pe3": 3, "pe4": 4, "pb1": 0, "pb2": 1, "pb3": 2, "ps1": 1, "ps2": 2, "pc1": 1, "pc2": 1, "pc3": 1, "pc4": 1, "pc5": 1, "pc6": 2, "pc7": 2, "pc8": 3, "ce1": 3, "ce2": 3, "ce3": 3, "ce4": 4, "cb1": 0, "cb2": 1, "cb3": 2, "cs1": 1, "cs2": 2, "pk1": 1, "pk2": 1, "pk3": 1, "pk4": 1, "pk5": 1, "pk6": 2, "pk7": 2, "pk8": 3, "ke1": 3, "ke2": 3, "ke3": 3, "ke4": 4, "kb1": 0, "kb2": 1, "kb3": 2, "ks1": 1, "ks2": 2, "jh1": 0, "jh2": 0, "gi1": 1, "mj": 2, "gs": 0, "tn": 0, "gi2": 1, "gi3": 1, "yg1": 1, "yg2": 1, "yg3": 1, "yg4": 1, "yg5": 1, "yg6": 1, "yh0": 1, "yn1": 2, "yn2": 2, "yn3": 3, "yn4": 3, "yh1": 1, "yd2": 1, "yh2": 1, "yc2": 1, "yh3": 1, "yk2": 1, "ys": 2, "yp1": 1, "yp2": 2, "yp3": 2, "ym1": 1, "ym2": 1, "ym3": 1, "ym5": 2, "ym6": 2, "ym7": 3, "z01": 3, "z02": 3, "z03": 3, "z04": 4, "z05": 3, "z06": 2, "z07": 1, "z08": 2, "z09": 1, "z10": 2, "z11": 2, "z12": 3, "z13": 3, "z14": 3, "z15": 4, "z16": 1, "z17": 2, "z18": 3, "z19": 3, "z20": 1, "z21": 1, "z22": 1, "z23": 1, "z24": 2, "z25": 2, "z26": 3, "z27": 3, "z28": 3, "z29": 4, "z30": 1, "z31": 2, "z32": 1, "z33": 3, "z34": 2, "z35": 1, "z36": 1, "z37": 1, "z38": 2, "z39": 2, "z40": 3, "z41": 3, "z42": 3, "z43": 4, "z44": 1, "z45": 2, "z46": 3, "z47": 3, "z48": 2, "ua1": 3, "ua2": 3, "us3": 3, "us4": 4, "ud3": 3, "ud4": 4, "uc3": 3, "uc4": 4, "uk3": 3, "uk4": 4, "uy3": 3, "uy4": 4, "um3": 3, "um4": 4, "da": 0, "ds": 0, "dd": 0, "dc": 0, "dk": 0, "dy": 0, "dm": 0});
+Object.assign(BK,{"ne1": {"han": "孤鴻一線", "rd": "고홍일선", "mean": "외기러기가 긋는 한 줄", "kind": "초식"}, "ne2": {"han": "赤霞滿天", "rd": "적하만천", "mean": "붉은 노을이 하늘에 가득하다", "kind": "초식"}, "ne3": {"han": "日沒無聲", "rd": "일몰무성", "mean": "해가 소리 없이 진다", "kind": "초식"}, "ne4": {"han": "落霞無痕", "rd": "낙하무흔", "mean": "노을이 자국 없이 진다", "kind": "초식"}, "pd3": {"han": "式", "rd": "식", "mean": "한 수", "kind": "초식"}, "pd4": {"han": "式", "rd": "식", "mean": "한 수", "kind": "초식"}, "pd5": {"han": "式", "rd": "식", "mean": "한 수", "kind": "초식"}, "pd6": {"han": "護鏢橫斷", "rd": "호표횡단", "mean": "표물을 지키며 가로로 끊는다", "kind": "초식"}, "pd7": {"han": "一刀開路", "rd": "일도개로", "mean": "칼 한 자루로 길을 연다", "kind": "초식"}, "pd8": {"han": "萬里歸鏢", "rd": "만리귀표", "mean": "만 리를 간 표물이 돌아온다", "kind": "초식"}, "pe1": {"han": "石牛耕地", "rd": "석우경지", "mean": "돌소가 밭을 간다", "kind": "초식"}, "pe2": {"han": "石牛奔山", "rd": "석우분산", "mean": "돌소가 산을 달린다", "kind": "초식"}, "pe3": {"han": "石牛望月", "rd": "석우망월", "mean": "돌소가 달을 올려다본다", "kind": "초식"}, "pe4": {"han": "石牛開天", "rd": "석우개천", "mean": "돌소가 하늘을 연다", "kind": "초식"}, "pb1": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "pb2": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "pb3": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "ps1": {"han": "石牛心訣", "rd": "석우심결", "mean": "돌소의 심법", "kind": "심법"}, "ps2": {"han": "心", "rd": "심", "mean": "마음", "kind": "심법"}, "pc3": {"han": "探馬", "rd": "탐마", "mean": "말을 더듬듯 찔러 본다", "kind": "초식"}, "pc4": {"han": "壓槍", "rd": "압창", "mean": "창으로 눌러서 잡는다", "kind": "초식"}, "pc5": {"han": "封喉", "rd": "봉후", "mean": "목을 겨누어 막는다", "kind": "초식"}, "pc6": {"han": "橫掃千軍", "rd": "횡소천군", "mean": "천 명의 군사를 가로로 쓴다", "kind": "초식"}, "pc7": {"han": "鐵鎖橫江", "rd": "철쇄횡강", "mean": "쇠사슬이 강을 가로막는다", "kind": "초식"}, "pc8": {"han": "破陣一點", "rd": "파진일점", "mean": "진을 깨는 한 점", "kind": "초식"}, "ce1": {"han": "黃沙萬里", "rd": "황사만리", "mean": "누런 모래가 만 리", "kind": "초식"}, "ce2": {"han": "孤城落日", "rd": "고성낙일", "mean": "외로운 성에 해가 진다", "kind": "초식"}, "ce3": {"han": "鐵騎突陣", "rd": "철기돌진", "mean": "쇠 말이 진으로 뛰어든다", "kind": "초식"}, "ce4": {"han": "一槍鎭邊", "rd": "일창진변", "mean": "창 한 자루로 변방을 누른다", "kind": "초식"}, "cb1": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "cb2": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "cb3": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "cs1": {"han": "陣中訣", "rd": "진중결", "mean": "진 한가운데에서 고르는 구결", "kind": "심법"}, "cs2": {"han": "心", "rd": "심", "mean": "마음", "kind": "심법"}, "pk3": {"han": "雲雷", "rd": "운뢰", "mean": "구름 속에서 우는 우레", "kind": "초식"}, "pk4": {"han": "驚蟄", "rd": "경칩", "mean": "잠든 것을 깨우는 우레", "kind": "초식"}, "pk5": {"han": "遠雷", "rd": "원뢰", "mean": "먼 데서 오는 우레", "kind": "초식"}, "pk6": {"han": "雷龍出海", "rd": "뇌룡출해", "mean": "우레 용이 바다에서 솟는다", "kind": "초식"}, "pk7": {"han": "雷龍翻身", "rd": "뇌룡번신", "mean": "우레 용이 몸을 뒤집는다", "kind": "초식"}, "pk8": {"han": "九天雷動", "rd": "구천뇌동", "mean": "아홉 하늘에 우레가 인다", "kind": "초식"}, "ke1": {"han": "靑天霹靂", "rd": "청천벽력", "mean": "맑은 하늘의 날벼락", "kind": "초식"}, "ke2": {"han": "雷火交加", "rd": "뇌화교가", "mean": "우레와 불이 한꺼번에 덮친다", "kind": "초식"}, "ke3": {"han": "萬雷歸宗", "rd": "만뢰귀종", "mean": "만 갈래 우레가 한 줄기로 돌아온다", "kind": "초식"}, "ke4": {"han": "雷龍昇天", "rd": "뇌룡승천", "mean": "우레 용이 하늘로 오른다", "kind": "초식"}, "kb1": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "kb2": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "kb3": {"han": "步", "rd": "보", "mean": "걸음", "kind": "경신법"}, "ks1": {"han": "雷霆心訣", "rd": "뇌정심결", "mean": "단전에 벼락의 씨를 심는 심법", "kind": "심법"}, "ks2": {"han": "心", "rd": "심", "mean": "마음", "kind": "심법"}});
+Object.assign(BK,{"pd3": {"han": "掃", "rd": "소", "mean": "쓸어 낸다", "kind": "초식"}, "pd4": {"han": "背車", "rd": "배거", "mean": "수레를 등진다", "kind": "초식"}, "pd5": {"han": "越嶺", "rd": "월령", "mean": "고개를 넘는다", "kind": "초식"}, "pb1": {"han": "傍車", "rd": "방거", "mean": "수레 곁에 붙는다", "kind": "경신법"}, "pb2": {"han": "泥步", "rd": "이보", "mean": "진창을 딛는 걸음", "kind": "경신법"}, "pb3": {"han": "登嶺", "rd": "등령", "mean": "고개를 오른다", "kind": "경신법"}, "cb1": {"han": "退量", "rd": "퇴량", "mean": "물러서서 잰다", "kind": "경신법"}, "cb2": {"han": "環身", "rd": "환신", "mean": "몸을 돌린다", "kind": "경신법"}, "cb3": {"han": "進逼", "rd": "진핍", "mean": "밀고 들어간다", "kind": "경신법"}, "kb1": {"han": "斷步", "rd": "단보", "mean": "끊어서 딛는다", "kind": "경신법"}, "kb2": {"han": "流步", "rd": "유보", "mean": "흘려서 딛는다", "kind": "경신법"}, "kb3": {"han": "入懷", "rd": "입회", "mean": "품으로 든다", "kind": "경신법"}, "ps2": {"han": "石牛後篇", "rd": "석우후편", "mean": "돌소의 심법 뒤편", "kind": "심법"}, "cs2": {"han": "陣中後篇", "rd": "진중후편", "mean": "진중결의 뒤편", "kind": "심법"}, "ks2": {"han": "雷霆後篇", "rd": "뇌정후편", "mean": "뇌정심결의 뒤편", "kind": "심법"}});
+/* 새 조합을 조합표에 올리고, 옛 조합에는 대성·어긋남의 결과를 붙인다 */
+RECIPE2.forEach(r=>{const o=RECIPE.find(x=>(x.a===r.a&&x.b===r.b)||(x.a===r.b&&x.b===r.a));if(o){o.up=r.up;o.dn=r.dn;}else RECIPE.push({a:r.a,b:r.b,out:r.out,up:r.up,dn:r.dn});});
+const SIMX=[];
+/* 새 결과와 대성·어긋남의 결과를 기술로 올린다 */
+RECIPE2.filter(r=>r.new).forEach(r=>{const id=r.out,o=YOUT[id],kind=ycat(r.a),nm=`${o.n}(${o.han}, ${o.mean})`;BK[id]={han:o.han,rd:o.n,mean:o.mean,kind};
+ if(o.pas){if(kind==='심법')SIMX.push(id);NEWMU.push({id,n:nm,sn:o.n,ch:kind==='심법'?'心':'步',x7:1,yh:1,d:o.d+' 융회로 얻은 것이라 다시 융회할 수는 없다.',e:o.e,pas:1});}
+ else NEWMU.push({id:'Y'+id,n:o.n,sn:'융회',ch:'融',x7:1,yh:1,d:'서로 다른 무공을 녹여 하나로 꿴 수. 재료가 된 무공은 사라지고 그 정수만 남는다. 다시 융회할 수는 없다.',mv:[{id,n:nm,c:o.c,dm:o.dm,ty:o.ty,yh:1,d:o.d+tySent(o.ty)}]});});
+Object.keys(YPOOL).forEach(id=>{const o=YPOOL[id],kind=o.cat,nm=o.han?`${o.n}(${o.han}, ${o.mean})`:o.n;YCATX[id]=kind;
+ BK[id]={han:o.han||(o.up?'融':'亂'),rd:o.n,mean:o.mean||(o.up?'녹아서 하나가 된 것':'어긋나서 엉킨 것'),kind};
+ const tail=o.up?' 융회가 크게 이루어져서 얻은 것이다. 다시 융회할 수는 없다.':' 융회가 어긋나서 남은 것이다. 다시 융회할 수는 없다.';
+ if(o.pas){if(kind==='심법')SIMX.push(id);NEWMU.push({id,n:nm,sn:o.n,ch:kind==='심법'?'心':'步',x7:1,yh:1,d:o.d+tail,e:o.e,pas:1});}
+ else NEWMU.push({id:'Y'+id,n:o.n,sn:o.up?'대성':'어긋남',ch:o.up?'成':'亂',x7:1,yh:1,d:(o.up?'두 무공을 녹이다가 둘 어느 쪽에도 없던 길이 열린 수.':'두 무공을 녹이다가 서로 걸려서 굳어 버린 수.')+' 다시 융회할 수는 없다.',mv:[{id,n:nm,c:o.c,dm:o.dm,ty:o.ty,yh:1,d:o.d+tySent(o.ty)}]});});
+/* 경신법·심법의 효과를 한데 모아서 센다: lv가 붙은 것은 레벨마다 */
+const PX=k=>{let x=0;for(const id in PXT){const L=s.sk[id];if(L&&PXT[id][k])x+=PXT[id][k]*(PXT[id].lv?L:1);}return x;};
+const grL=id=>GRD[id]!==undefined?' · '+GN[GRD[id]]:'';
+/* 섬서 편 시험판 7 (2026-12-24): 새 무공을 얻는 사건 열여섯(병기마다 넷).
+   사용자가 정한 것(12-24 15:51): 새 무공을 얻는 사건을 만들어서 자연스럽게 녹아들게.
+   지켜 온 규칙: 한 사건은 한 판에 한 번 / 모든 사건은 앞에서 일어난 일에 원인이 있다 / 선택지는 행동, 결과는 둘 / 대결 선택지는 이김·짐.
+   스승을 다시 찾아가는 짜임, 누가 무엇을 가르치는지, 글과 숫자는 전부 Claude가 지은 임시다.
+   단계: ① 둘째 수(사사 다음 날부터) ② 발(대결을 치른 뒤) ③ 심법이냐 무거운 수냐(①이나 ②를 겪은 뒤) ④ 뒤의 수(대결에서 세 번 이긴 뒤, 상급) */
+let _tcOn=0;
+const hadSk=id=>!!(s.sk[id]||(s.fused&&s.fused[id]));
+const nightAgo=()=>{const d=s.day-(s.learnDay||s.day);return d<=1?'어젯밤':d===2?'그저께 밤':'며칠 전 밤';};
+const dAfter=()=>dhLast(d=>d.d>(s.learnDay||0));
+const WINN=()=>{const n=dhWin().length;return (HN[n]||n)+' 번';};
+const LDA=()=>{const d=dAfter();return d?`${DN[d.d]}에 ${d.n}${josaWa(d.n)} 붙었다`:'';};
+const LDL=()=>{const d=dhLast();return d?`${DN[d.d]}에 ${d.n}${josaWa(d.n)} 붙었다`:'';};
+/* 스승에게 다시 배우는 사건을 올린다. tier: 단계, w: 병기. text는 글이거나 글을 돌려주는 함수 */
+function addTc(key,tier,w,def,causes){CZ[key]=causes;const body=def.text,w0=def.when;
+ Object.defineProperty(def,'text',{get(){if(!s)return typeof body==='function'?'':body;const c=czOf(key);const lead=c?(typeof c.x==='function'?c.x():c.x):'';return (lead?lead+'\n\n':'')+(typeof body==='function'?body():body);},enumerable:true,configurable:true});
+ def.when=()=>!!_tcOn&&town()&&s.w===w&&!!s.sasaDone&&(!w0||w0())&&czPick(key)>=0;
+ def.why=()=>{const i=czPick(key);(s.cz=s.cz||{})[key]=i;const c=CZ[key][i];const t=c&&c.l?c.l():'';return t?{t}:null;};
+ def.kind='free';def.zone='town';def.cz=1;def.tc=tier;EV[key]=def;}
+
+Object.assign(G3.dc,{
+ z_jo:{n:'조 표두',wp:'목도',rk:'석우표국 표두 · 도',php:5,ehp:5,ev:.35,dp:-.05,w:[.4,.3,.2,.1],crit:.05,ill:'gate',rule:'목도로 겨룬다. 표두의 칸을 다 깎으면 한 판을 따낸 것으로 쳐 준다. 져도 몸은 상하지 않는다.'},
+ z_jin:{n:'진 문주',wp:'주먹',rk:'권문 문주 · 권',php:5,ehp:5,ev:.35,dp:-.05,w:[.4,.3,.2,.1],crit:.05,ill:'forest',rule:'문주는 한 손을 등 뒤로 돌렸다. 문주의 칸을 다 깎으면 한 번 닿은 것으로 쳐 준다. 져도 몸은 상하지 않는다.'},
+ z_garam:{n:'가람',wp:'목검',rk:'내공 없음 · 목검 삼 년',php:5,ehp:5,ev:.4,dp:-.1,w:[.5,.25,.15,.1],crit:.05,ill:'yard',rule:'목검으로 한 판만 한다. 먼저 상대의 칸을 다 깎는 쪽이 이긴다. 져도 몸은 상하지 않는다.'}
+});
+
+/* ══ 도 · 조 표두와 표국 지부 ══ */
+addTc('do1',1,1,{title:'바퀴 값',place:'표국 지부 마당',pl:'표국 지부',ill:'gate',
+text:()=>hadSk('pd1')||!hadSk('pd2')?`지부 마당에는 ${nightAgo()}의 그 수레가 그대로 서 있었다. 조 표두는 바퀴 앞에 쪼그리고 앉아서 손가락으로 무언가를 세고 있었다.
+
+“열둘.”
+“……뭐가 말입니까?”
+“네가 밤새 바퀴에 낸 도 자국. 표국 수레는 바퀴 한 짝에 은자 두 냥이다.”
+“품삯도 없이 배운 건데, 바퀴 값은 받으십니까?”
+“돈으로 받겠다는 게 아니다.”
+
+그는 일어나서 무릎을 털었다.
+
+“가로 끊기 하나로 열두 번을 긁었다는 건 수레 밑하고 수레 앞이 비었다는 소리다. 오늘 그 둘 중에 하나를 메워라. 그게 바퀴 값이다.”
+
+‘빚을 지면 무공이 는다. 이 세상의 금융은 이렇게 돌아가는구나.’`
+:`지부 마당에 들어서자 조 표두가 턱으로 처마를 가리켰다. 기와 위에 목도 두 자루가 얹혀 있었다.
+
+“${nightAgo()}에 네가 걷어 올린 거다. 올라가서 내려와라.”
+“……올린 건 저지만 휘두른 건 표두님이신데요.”
+“그래서 사다리는 내가 잡아 준다.”
+
+목도 두 자루를 안고 내려오자 그가 하나를 도로 받아 들었다.
+
+“걷어 올리기 하나만 가지고 있으면 올려 보낸 다음에 할 게 없다. 수레 밑하고 수레 앞이 비었다는 소리다. 오늘 그 둘 중에 하나를 메워라.”
+
+‘지붕에 올라갔다 왔더니 배울 게 하나 늘었다. 이 표국은 일을 시키는 순서가 늘 이렇다.’`,
+ch:[
+{t:'수레 밑으로 기어드는 표사의 발목을 도등으로 쓸어 낸다',o:[
+ {x:`젊은 표사 하나가 수레 밑으로 기어들었고, 나는 바퀴 옆에 엎드리다시피 해서 도등으로 그의 발목을 쓸었다.
+스무 번은 바퀴살만 쳤다. 스물한 번째부터는 수레 밑에서 욕이 나오기 시작했다.
+
+“표두님, 이제 맞습니다! 그만 나가도 됩니까!”
+“열 번만 더 맞아라.”
+
+조 표두는 바퀴살에 새로 난 자국은 세지 않았다.
+
+“고을에 더 있을 거면 내일도 와라. 수레에는 아직 멀쩡한 데가 많다.”
+
+@〔보조〕 낮게 쓸기 - 경로를 표시합니다.`,f:[['lv','pd3',2],['xp',4,'배움 · 조 표두에게서 낮게 쓸기를 배웠다'],['g','표국',1]]},
+ {x:`젊은 표사 하나가 수레 밑으로 기어들었고, 나는 바퀴 옆에 엎드리다시피 해서 도등으로 그의 발목을 쓸었다.
+도는 번번이 바퀴살에 걸렸다. 해가 머리 위에 올 때까지 표사의 발목에 닿은 것은 세 번이었다.
+
+“셋이면 길은 손이 안다. 나머지는 혼자 채워라.”
+“바퀴살은요?”
+“그것도 달아 둔다. 고을에 더 있을 거면 내일도 와라. 갚을 게 늘었으니까.”
+
+@〔보조〕 낮게 쓸기 - 경로를 표시합니다.`,f:[['lv','pd3',1],['xp',2,'배움 · 조 표두에게서 낮게 쓸기를 배웠다']]}]},
+{t:'수레에 등을 붙이고 서서 표두의 목도를 맞받는다',o:[
+ {x:`수레에 등을 붙이고 섰다. 조 표두의 목도가 들어올 때마다 발이 저절로 뒤로 갔고, 그때마다 등이 수레 널빤지에 부딪혔다.
+
+“물러설 데가 없다는 건 머리가 아니라 등이 배워야 한다.”
+
+쉰 번쯤 부딪히고 나자 발이 더는 뒤로 가지 않았다. 그다음부터는 들어오는 목도를 맞받아 베는 것 말고 할 수 있는 일이 없었고, 그게 이 수였다.
+
+“그거다. 등에 든 멍은 사흘 간다. 고을에 더 있을 거면 멍이 빠지기 전에 한 번 더 와라.”
+
+@〔보조〕 등 지고 베기 - 경로를 표시합니다.`,f:[['lv','pd4',2],['xp',4,'배움 · 조 표두에게서 등 지고 베기를 배웠다'],['g','표국',1]]},
+ {x:`수레에 등을 붙이고 섰다. 조 표두의 목도가 들어올 때마다 발이 저절로 뒤로 갔고, 그때마다 등이 수레 널빤지에 부딪혔다.
+한나절을 부딪히고도 발은 버릇을 고치지 못했다. 제대로 맞받아 벤 것은 끝의 두 번뿐이었다.
+
+“두 번은 나왔으니 수는 네 거다. 발이 안 물러서게 되는 건 진짜 수레가 네 등 뒤에 있을 때다.”
+
+@〔보조〕 등 지고 베기 - 경로를 표시합니다.`,f:[['lv','pd4',1],['xp',2,'배움 · 조 표두에게서 등 지고 베기를 배웠다']]}]}
+]},[
+ {c:()=>!!dAfter(),x:()=>{const d=dAfter();return `${agoD(d.d)} ${d.n}${josaWa(d.n)} 붙은 뒤로 도 한 수로는 모자란다는 생각이 떠나지 않았다. 표국 지부로 갔다.`;},l:LDA},
+ {c:()=>true,x:'아침에 표국 지부의 문지기가 나를 찾아왔다. 조 표두가 부른다고 했다.',l:()=>`${DN[s.learnDay]} 밤에 조 표두에게서 표행도를 사사했다`}
+]);
+
+addTc('do2',2,1,{title:'수레에서 떨어진 발',place:'표국 지부 마당',pl:'표국 지부',ill:'gate',
+text:`조 표두는 행수에게 불려 가고 없었다. 마당에서는 허리가 굽은 수레꾼 노인이 빈 수레에 소를 매고 있었다.
+
+“표두한테 도 배운다는 게 댁이오?”
+“예.”
+“그럼 저기서 여기까지 와 보시오. 도 뽑아 들고.”
+
+시키는 대로 마당을 가로질렀다. 노인의 눈은 내 손이 아니라 발만 따라왔다.
+
+“도는 표두한테 배웠는데 발은 아무한테도 안 배웠구먼. 표사가 죽는 건 도가 느려서가 아니오. 수레에서 한 팔 넘게 떨어져서 죽지.”
+“어르신도 표사셨습니까?”
+“수레꾼이오. 삼십 년 동안 표사들 발만 보고 살았소. 죽은 놈 발하고 산 놈 발이 어떻게 다른지는 표두보다 내가 잘 아오.”
+
+‘삼십 년 치 관찰 자료를 가진 사람이다. 이런 사람 말은 듣는 게 남는 거다.’`,
+ch:[
+{t:'소가 끄는 빈 수레 곁에 붙어서 마당을 돈다',o:[
+ {x:`수레가 움직이자 노인이 고삐를 쥔 채로 말했다.
+
+“손을 뻗으면 널빤지가 닿아야 하오. 안 닿으면 떨어진 거요.”
+
+소는 제멋대로 빨라졌다 느려졌다 했다. 처음 열 바퀴는 수레를 쫓아다녔고, 그다음 열 바퀴는 수레에 치였다. 서른 바퀴째에는 소가 서기 전에 내 발이 먼저 섰다.
+
+“됐소. 이제 뭐가 날아오면 수레가 한 번은 대신 맞아 줄 거요.”
+
+@〔보조〕 수레 곁 걷기 - 디딜 자리를 표시합니다.`,f:[['lv','pb1',2],['xp',4,'배움 · 수레꾼 노인에게서 수레 곁 걷기를 배웠다']]},
+ {x:`수레가 움직이자 노인이 고삐를 쥔 채로 말했다.
+
+“손을 뻗으면 널빤지가 닿아야 하오. 안 닿으면 떨어진 거요.”
+
+소는 제멋대로 빨라졌다 느려졌다 했다. 수레를 쫓아다니다가 바퀴에 발등을 밟힐 뻔한 것이 네 번이었다.
+
+“아이고, 그건 소 잘못이오. 얘가 왼쪽 눈이 안 좋아.”
+
+스무 바퀴를 더 돌았다. 노인은 내 손이 널빤지에 닿는지만 끝까지 보고 나서 고삐를 놓았다.
+
+“길은 알았으니 됐소. 나머지는 수레 없이도 채울 수 있소.”
+
+@〔보조〕 수레 곁 걷기 - 디딜 자리를 표시합니다.`,f:[['lv','pb1',1],['xp',2,'배움 · 수레꾼 노인에게서 수레 곁 걷기를 배웠다']]}]},
+{t:'마당 한쪽에 물을 부어 진창을 만들고 그 위에서 도를 휘두른다',o:[
+ {x:`우물물 열 동이를 마당 한쪽에 부었다. 노인은 진창 가장자리에 걸상을 놓고 앉았다.
+
+“비 온 고갯길에서는 미끄러진 놈부터 죽소. 발바닥 전체로 딛지 말고 가장자리로 디디시오.”
+
+처음에는 도를 휘두를 때마다 엉덩방아를 찧었다. 옷이 흙빛이 되고 나서야 발이 진흙을 움켜쥐는 요령이 생겼고, 그 뒤로는 몸을 틀어도 넘어지지 않았다.
+
+“그 발이면 마른 땅에서는 남들보다 한 번은 더 비켜설 거요.”
+
+@〔보조〕 진창 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','pb2',2],['xp',4,'배움 · 수레꾼 노인에게서 진창 딛기를 배웠다']]},
+ {x:`우물물 열 동이를 마당 한쪽에 부었다. 노인은 진창 가장자리에 걸상을 놓고 앉았다.
+
+“비 온 고갯길에서는 미끄러진 놈부터 죽소. 발바닥 전체로 딛지 말고 가장자리로 디디시오.”
+
+말은 쉬웠다. 해가 기울 때까지 엉덩방아를 찧었고, 넘어지지 않고 도를 끝까지 휘두른 것은 마지막 한 번이었다. 표사 둘이 담에 기대서 그걸 세고 있었다.
+
+“한 번 됐으면 발은 아는 거요. 옷은 우물가에서 빨고 가시오.”
+
+@〔보조〕 진창 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','pb2',1],['xp',2,'배움 · 수레꾼 노인에게서 진창 딛기를 배웠다']]}]}
+]},[
+ {c:()=>{const d=dhLast();return !!d&&!d.w;},x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}한테 진 것이 계속 걸렸다. 표국 지부로 갔다.`;},l:LDL},
+ {c:()=>!!dhLast(),x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}${josaUl(d.n)} 이긴 얘기를 하러 표국 지부에 들렀다.`;},l:LDL}
+]);
+
+addTc('do3',3,1,{title:'빈 못 하나',place:'표국 지부 처마 밑',pl:'표국 지부',ill:'gate',
+text:`조 표두는 처마 밑에서 명패를 닦고 있었다. 열다섯 자리 가운데 빈 못이 넷이었다.
+
+“마침 잘 왔다. 손 좀 내 봐라.”
+
+그는 내 손목을 쥐고 한참 있다가 놓았다.
+
+“도는 늘었는데 담을 데가 없다. 사발에 술 한 독을 부으려는 꼴이다.”
+“그릇을 키우는 법이 따로 있습니까?”
+“있지. 우리 표국에 전하는 석우심결(石牛心訣, 돌소의 심법)이다. 표사한테만 준다.”
+“저는 표사가 아닌데요.”
+“그래서 고민 중이다.”
+
+그는 빈 못 하나에 나무패를 걸었다. 아무것도 적히지 않은 패였다.
+
+“이름 안 쓴 패는 표사도 아니고 남도 아니다. 행수한테는 내가 그렇게 우길 거다. 심결을 받든지, 아니면 도를 하나 더 받든지 해라. 둘 다는 못 준다. 우기는 데도 한도가 있다.”
+
+‘규정의 빈틈을 찾아 주는 윗사람이라. 원래 살던 데서는 한 번도 못 만나 본 부류인데.’`,
+ch:[
+{t:'빈 패 밑에 앉아서 석우심결의 길을 받는다',o:[
+ {x:`조 표두는 구결을 읊지 않았다. 내 등에 손바닥을 대고 기운이 도는 길을 한 번 짚어 주었을 뿐이다.
+
+“빨리 돌리지 마라. 소가 걷듯이 돌려라. 느린 대신 한 번 지나간 자리가 넓어진다.”
+
+처마 밑에 앉아서 해가 기울 때까지 돌렸다. 단전은 뜨거워지는 대신 묵직해졌고, 일어설 때는 아랫배에 돌 하나를 넣은 것 같았다.
+
+@〔기록〕 석우심결 - 운행 경로를 저장했습니다.`,f:[['lv','ps1',2],['xp',4,'배움 · 조 표두에게서 석우심결을 받았다'],['g','표국',1]]},
+ {x:`조 표두는 구결을 읊지 않았다. 내 등에 손바닥을 대고 기운이 도는 길을 한 번 짚어 주었을 뿐이다.
+
+“빨리 돌리지 마라. 소가 걷듯이 돌려라.”
+
+해가 기울 때까지 돌렸지만 기운은 자꾸 빨라지려고 했다. 늦추면 끊겼고, 이으면 달렸다.
+
+“성질 급한 놈은 한 달 걸린다. 길은 몸에 들어갔으니 밤마다 돌려라.”
+
+@〔기록〕 석우심결 - 운행 경로를 저장했습니다.`,f:[['lv','ps1',1],['xp',2,'배움 · 조 표두에게서 석우심결을 받았다']]}]},
+{t:'심결 대신 고갯마루에서 쓰는 큰 도를 청한다',o:[
+ {x:`“그릇이 작다니까 더 큰 걸 달라는 거냐.”
+
+그래도 조 표두는 도를 뽑았다. 머리 위로 크게 한 바퀴 돌린 도가 마당의 통나무를 세로로 갈랐다.
+
+“고개 넘기다. 돌리는 동안에는 빈틈투성이다. 대신 다 돌리고 나면 받아 낼 놈이 드물다.”
+
+통나무 스무 개를 갈랐다. 열 개째부터는 도를 돌리는 사이에 조 표두가 목도로 내 옆구리를 찔러 댔고, 스무 개째에는 찔리기 전에 도가 먼저 내려갔다.
+
+@〔보조〕 고개 넘기 - 경로를 표시합니다.`,f:[['lv','pd5',2],['xp',4,'배움 · 조 표두에게서 고개 넘기를 배웠다']]},
+ {x:`“그릇이 작다니까 더 큰 걸 달라는 거냐.”
+
+그래도 조 표두는 도를 뽑았다. 머리 위로 크게 한 바퀴 돌린 도가 마당의 통나무를 세로로 갈랐다.
+
+“고개 넘기다. 돌리는 동안에는 빈틈투성이다. 대신 다 돌리고 나면 받아 낼 놈이 드물다.”
+
+통나무 스무 개 가운데 제대로 갈린 것은 여섯이었다. 나머지는 도가 박히거나 옆으로 튀었다.
+
+“여섯이면 됐다. 열넷은 장작으로 쓴다. 팬 놈이 날라라.”
+
+@〔보조〕 고개 넘기 - 경로를 표시합니다.`,f:[['lv','pd5',1],['xp',2,'배움 · 조 표두에게서 고개 넘기를 배웠다']]}]}
+]},[
+ {c:()=>SN('do1'),x:()=>`${ago('do1')} 바퀴 값을 치른 뒤로 표국 지부의 문지기는 나를 막지 않았다.`,l:LS('do1')},
+ {c:()=>SN('do2'),x:()=>`${ago('do2')} 수레꾼 노인에게 발을 배운 뒤로 표국 지부의 문지기는 나를 막지 않았다.`,l:LS('do2')}
+]);
+
+addTc('do4',4,1,{title:'표두의 도',place:'표국 지부 마당',pl:'표국 지부',ill:'gate',when:()=>SN('do1')||SN('do3'),
+text:`“표사한테는 그게 다다.”
+“표두한테는요?”
+
+조 표두는 대답 대신 마당의 수레 넷을 한 줄로 세웠다.
+
+“표사는 제 수레 하나를 지킨다. 표두는 넷을 다 지킨다. 그래서 표두가 쓰는 도가 따로 있다. 뒤의 세 수다.”
+“그걸 배우고 싶습니다.”
+“표두가 되면 준다. 아니면 표두한테서 뺏어 가든지.”
+
+그는 목도 두 자루 가운데 하나를 내 발치에 던졌다. 표사 넷이 수레 사이사이에 들어가 섰다.
+
+“나한테 덤비든지, 쟤들이 막은 길을 뚫고 지나가든지. 둘 중에 하나를 해 봐라.”`,
+ch:[
+{t:'목도를 주워 들고 표두에게 덤빈다',du:'z_jo',bimu:1,o:[
+ {x:`조 표두의 목도가 내 목도에 밀려서 수레 널빤지에 박혔다. 그는 박힌 목도를 뽑지 않고 한참 내려다보았다.
+
+“뺏겼다.”
+
+그는 진짜 도를 뽑아서 수레 넷의 앞을 한 번에 가로질렀다. 도가 지나간 뒤에야 바람이 왔다.
+
+“호표횡단(護鏢橫斷, 표물을 지키며 가로로 끊는다)이다. 수레 넷 앞을 한 번에 막는 수지. 나머지 둘은 못 준다. 그건 진짜 표두가 돼서 받아라.”
+
+@〔보조〕 호표횡단 - 경로를 표시합니다.`,f:[['lv','pd6',1],['xp',6,'대결 · 조 표두에게서 한 판을 따냈다'],['g','표국',1],['g','패',1]]},
+ {x:`목도가 손에서 빠져나가 담을 넘어갔다. 조 표두는 제 목도를 어깨에 걸쳤다.
+
+“못 뺏었으니 못 준다. 왜 졌는지는 알려 주마. 너는 수레 하나를 지키는 도를 썼고 나는 넷을 지키는 도를 썼다. 그 차이다.”
+
+담 너머에서 목도를 주워 오는 동안 그 말을 세 번쯤 되씹었다.`,f:[['xp',3,'대결 · 조 표두의 목도에 밀렸다']]}]},
+{t:'표사 넷이 막아 선 수레 사이를 목도 한 자루로 뚫고 지나간다',o:[
+ {x:`조 표두는 우물가에 걸터앉았다.
+
+세 번은 첫 수레도 지나지 못했다. 네 번째에, 배운 어느 수도 아닌 것이 나갔다. 막아 선 목도 둘이 한꺼번에 옆으로 밀려났고, 정신을 차려 보니 넷째 수레 뒤에 서 있었다.
+
+“……방금 그건 누가 가르쳤냐.”
+“아무도 안 가르쳤습니다.”
+“그게 일도개로(一刀開路, 칼 한 자루로 길을 연다)다. 뒤의 세 수 가운데 둘째지.”
+
+조 표두는 우물가에서 일어났다.
+
+“가르친 적이 없는데 나왔으면 네 거다. 행수가 물으면 나는 안 가르쳤다고 할 거고, 그건 거짓말이 아니다.”
+
+@〔보조〕 일도개로 - 경로를 표시합니다.`,f:[['lv','pd7',1],['xp',5,'깨달음 · 막힌 수레 사이를 뚫다가 일도개로가 나왔다'],['g','패',1]]},
+ {x:`조 표두는 우물가에 걸터앉았다.
+
+여섯 번을 덤볐고 여섯 번 다 둘째 수레에서 막혔다. 일곱 번째에는 표사 하나가 하품을 했다.
+
+“됐다, 그만해라. 뚫는 건 힘으로 하는 게 아니다. 한 군데만 여는 거다.”
+
+조 표두는 그 한 군데가 어디인지는 말해 주지 않았다.`,f:[['xp',2,'수련 · 표사 넷이 막은 수레 사이에서 여섯 번 막혔다']]}]}
+]},[
+ {c:()=>dhWin().length>=3,x:()=>`대결에서 이긴 것이 ${WINN()}이 되자 욕심이 났다. 표국 지부로 가서 표행도가 지금까지 배운 것이 전부냐고 물었다.`,l:()=>`대결에서 ${WINN()}을 이겼다`}
+]);
+
+/* ══ 창 · 곽 관주와 서쪽 고개의 객잔 ══ (시험판 7, 글과 숫자는 Claude가 지은 임시) */
+addTc('ch1',1,2,{title:'하나 반',place:'서쪽 고개의 객잔 마당',pl:'서쪽 고개',ill:'yard',
+text:`서쪽 고개의 객잔 마당에는 빨랫줄이 하나 더 늘어 있었다. 곽 관주는 마루에 앉아서 술잔으로 그 줄을 가리켰다.
+
+“주인장이 술값 대신 빨래를 널라더구먼. 자네가 널어. 나는 눈이 하나라 줄이 둘로 보여.”
+“눈이 하나면 하나로 보여야 하는 것 아닙니까?”
+“술을 마시면 둘이야.”
+
+빨래를 다 널자 그가 창을 들고 마루에서 내려왔다.
+
+“지난번에 준 건 한 번 쓰면 끝나는 수야. 상대가 살아 있으면 두 번째에는 안 속거든.”
+“하나만 가져가라고 하신 건 관주님이신데요.”
+“하나를 반쪽 넘게 채웠으니까 하는 말이야. 반쪽에 반쪽을 얹으면 둘 다 반쪽이지만, 하나에 반쪽을 얹으면 하나 반이거든.”
+
+‘취한 사람의 셈인데 이상하게 틀린 데가 없다.’
+
+“찔러서 물어보는 창이 있고, 눌러서 잡아 두는 창이 있어. 골라.”`,
+ch:[
+{t:'널어 둔 홑이불을 뚫지 않고 창끝으로 건드리기만 한다',o:[
+ {x:`“탐마(探馬, 말을 더듬듯 찔러 본다)야. 죽이려고 찌르는 게 아니라 물어보려고 찌르는 거지. 어디가 비었냐고.”
+
+널어 둔 홑이불을 창끝으로 건드렸다. 처음 몇 번은 구멍이 났고, 객잔 주인이 안에서 소리를 질렀다. 서른 번째부터는 홑이불이 흔들리기만 했다.
+
+“이제 빨래가 대답을 하는구먼. 사람은 빨래보다 대답이 빨라.”
+
+홑이불 값은 관주의 술값에 얹혔다. 관주는 이번에도 못 들은 척했다.
+
+“고을에 더 있을 거면 내일도 올라와. 빨래는 날마다 나오니까.”
+
+@〔보조〕 탐마 - 경로를 표시합니다.`,f:[['lv','pc3',2],['xp',4,'배움 · 곽 관주에게서 탐마를 배웠다'],['g','패',1]]},
+ {x:`“탐마(探馬, 말을 더듬듯 찔러 본다)야. 죽이려고 찌르는 게 아니라 물어보려고 찌르는 거지. 어디가 비었냐고.”
+
+널어 둔 홑이불을 창끝으로 건드렸다. 홑이불 석 장에 구멍이 났고, 넉 장째에서 객잔 주인이 내 창을 뺏으러 나왔다.
+
+“주인장, 얘가 방금 한 번은 안 뚫었어. 내가 봤어.”
+“한 번이오, 한 번!”
+“한 번 했으면 두 번도 하는 거야. 고을에 더 있을 거면 내일도 올라와. 홑이불은 자네 걸로 가져오고.”
+
+@〔보조〕 탐마 - 경로를 표시합니다.`,f:[['lv','pc3',1],['xp',2,'배움 · 곽 관주에게서 탐마를 배웠다']]}]},
+{t:'관주가 휘두르는 빨랫대의 끝을 창대로 눌러 잡는다',o:[
+ {x:`“압창(壓槍, 창으로 눌러서 잡는다)은 힘으로 누르는 게 아니야. 상대 병기에서 제일 약한 데를 눌러. 손에서 제일 먼 쪽.”
+
+관주는 빨랫대를 휘둘렀고 나는 그 끝을 창대로 눌렀다. 스무 번은 내 창이 튕겨 나갔다. 그 뒤로는 빨랫대가 땅에 박힌 채 올라오지 않았다.
+
+“……이거 좀 놔 봐. 진짜로 안 올라오네.”
+
+그는 빨랫대를 놓고 손을 털었다.
+
+“고을에 더 있을 거면 내일도 올라와. 그때는 내가 창을 들 테니까.”
+
+@〔보조〕 압창 - 경로를 표시합니다.`,f:[['lv','pc4',2],['xp',4,'배움 · 곽 관주에게서 압창을 배웠다'],['g','패',1]]},
+ {x:`“압창(壓槍, 창으로 눌러서 잡는다)은 힘으로 누르는 게 아니야. 상대 병기에서 제일 약한 데를 눌러. 손에서 제일 먼 쪽.”
+
+관주는 빨랫대를 휘둘렀고 나는 그 끝을 창대로 눌렀다. 해가 기울 때까지 내 창이 튕겨 나갔다. 빨랫대가 땅에 닿은 것은 두 번이었다.
+
+“두 번이면 어디를 눌러야 되는지는 안 거야. 나머지는 팔이 굵어지면 돼.”
+
+@〔보조〕 압창 - 경로를 표시합니다.`,f:[['lv','pc4',1],['xp',2,'배움 · 곽 관주에게서 압창을 배웠다']]}]}
+]},[
+ {c:()=>!!dAfter(),x:()=>{const d=dAfter();return `${agoD(d.d)} ${d.n}${josaWa(d.n)} 붙은 뒤로 창 한 수로는 모자란다는 생각이 떠나지 않았다. 서쪽 고개로 올라갔다.`;},l:LDA},
+ {c:()=>true,x:()=>`${nightAgo()}에 받은 창을 손에 익히려고 아침부터 서쪽 고개로 올라갔다.`,l:()=>`${DN[s.learnDay]} 밤에 곽 관주에게서 나찰파진창을 사사했다`}
+]);
+
+addTc('ch2',2,2,{title:'창이 닿는 데',place:'서쪽 고개의 객잔 마당',pl:'서쪽 고개',ill:'yard',
+text:`곽 관주는 내 얘기를 끝까지 듣지 않고 창부터 겨눴다.
+
+“거기 서 봐. 내가 찌를 테니까 자네는 서 있기만 해.”
+
+창끝이 코앞에서 섰다. 관주는 내 발 앞에 창대로 금을 그었다.
+
+“여기가 내 창이 닿는 데야. 자네는 싸울 때 이 금보다 안쪽에 서 있었을 거야.”
+“보지도 않으셨잖습니까.”
+“안 봐도 알아. 창 든 놈은 처음에 다 그래. 찌르고 싶으니까 자꾸 다가가거든. 창은 긴 값을 하라고 긴 거야.”
+
+그는 금 밖에 발자국 셋을 찍었다.
+
+“물러서서 재는 발, 돌아서는 발, 밀고 드는 발. 파진삼보(破陣三步, 진을 깨는 세 걸음)야. 셋째는 아직 일러. 앞의 둘 중에 하나를 주지.”`,
+ch:[
+{t:'관주의 창끝이 닿지 않는 데까지만 물러서는 발을 익힌다',o:[
+ {x:`관주가 찌르면 나는 물러섰다. 너무 물러서면 창대로 엉덩이를 맞았고, 덜 물러서면 창끝이 옷을 뚫었다.
+
+“멀리 도망가라는 게 아니야. 딱 안 닿는 데까지만 가. 거기가 자네가 도로 찌를 수 있는 데니까.”
+
+저고리에 구멍이 일곱 개 났을 때부터 창끝이 옷 앞에서 섰다. 관주가 찌르는 깊이를 바꿔도 마찬가지였다.
+
+“됐어. 구멍 값은 못 물어 줘. 나도 외상이 밀려서.”
+
+@〔보조〕 물러 재기 - 디딜 자리를 표시합니다.`,f:[['lv','cb1',2],['xp',4,'배움 · 곽 관주에게서 물러 재기를 배웠다']]},
+ {x:`관주가 찌르면 나는 물러섰다. 너무 물러서면 창대로 엉덩이를 맞았고, 덜 물러서면 창끝이 옷을 뚫었다.
+
+“멀리 도망가라는 게 아니야. 딱 안 닿는 데까지만 가.”
+
+저고리의 구멍은 열둘까지 셌다. 창끝이 옷 앞에서 선 것은 해가 넘어갈 무렵의 한 번이었다.
+
+“한 번은 쟀구먼. 그 한 번이 어땠는지 몸이 잊기 전에 자. 저고리는 기워 입고.”
+
+@〔보조〕 물러 재기 - 디딜 자리를 표시합니다.`,f:[['lv','cb1',1],['xp',2,'배움 · 곽 관주에게서 물러 재기를 배웠다']]}]},
+{t:'관주의 창을 비켜서면서 그대로 돌아서는 발을 익힌다',o:[
+ {x:`“피하는 거랑 돌아서는 게 따로 놀면 두 번 움직이는 거야. 피하면서 이미 돌아 있어야 해.”
+
+관주가 찌르면 비켜서면서 몸을 돌렸다. 처음에는 돌고 나면 관주가 어디 있는지 몰랐다. 해가 기울 무렵에는 돌아선 자리에서 내 창끝이 관주의 가슴을 향해 있었다.
+
+“그 자리에서 찌르면 상대는 방금 헛친 팔을 아직 못 거뒀을 때야. 한 번 찌를 걸 두 번 찌른 값이 나오지.”
+
+@〔보조〕 돌아 서기 - 디딜 자리를 표시합니다.`,f:[['lv','cb2',2],['xp',4,'배움 · 곽 관주에게서 돌아 서기를 배웠다']]},
+ {x:`“피하는 거랑 돌아서는 게 따로 놀면 두 번 움직이는 거야. 피하면서 이미 돌아 있어야 해.”
+
+관주가 찌르면 비켜서면서 몸을 돌렸다. 열 번쯤 돌고 나서는 마당이 대신 돌았고, 나는 빨랫줄 기둥을 붙잡고 주저앉았다.
+
+“어지러운 건 눈을 발보다 먼저 돌려서 그래. 발부터 돌리고 눈은 맨 나중이야. 오늘은 그것만 알고 가.”
+
+@〔보조〕 돌아 서기 - 디딜 자리를 표시합니다.`,f:[['lv','cb2',1],['xp',2,'배움 · 곽 관주에게서 돌아 서기를 배웠다']]}]}
+]},[
+ {c:()=>{const d=dhLast();return !!d&&!d.w;},x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}한테 진 것이 계속 걸렸다. 서쪽 고개로 올라가서 그 얘기를 꺼냈다.`;},l:LDL},
+ {c:()=>!!dhLast(),x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}${josaUl(d.n)} 이긴 얘기를 하러 서쪽 고개로 올라갔다.`;},l:LDL}
+]);
+
+addTc('ch3',3,2,{title:'선 채로',place:'서쪽 고개의 객잔 마루',pl:'서쪽 고개',ill:'yard',
+text:`잔에는 술이 아니라 물이 들어 있었다.
+
+“마셔. 그리고 앉지 말고 서 있어.”
+“왜 서서 마십니까?”
+“전장에서는 앉을 틈이 없거든. 앉아서 운기하는 놈은 앉은 채로 죽어. 그래서 우리는 선 채로 돌려. 진중결(陣中訣, 진 한가운데에서 고르는 구결)이야.”
+
+그는 창을 짚고 선 채로 눈을 감았다가 떴다. 그 짧은 사이에 낯빛이 한 번 바뀌었다.
+
+“이걸 줄 수도 있고, 목을 겨누는 창을 줄 수도 있어. 호위에 데려갈 놈한테는 둘 다 있어야 하는데, 오늘은 하나만이야.”
+“왜 하나만입니까?”
+“둘을 하루에 주면 자네가 내일 안 올라오잖아. 그러면 빨래는 누가 널어.”`,
+ch:[
+{t:'창을 짚고 선 채로 진중결의 구결을 받는다',o:[
+ {x:`구결은 짧았다. 막을 때 들이고, 버틸 때 돌리고, 찌를 때 내보낸다. 그게 다였다.
+
+“그게 답니까?”
+“전장에서 긴 걸 외울 틈이 어디 있어.”
+
+관주가 창대로 내 창을 칠 때마다 구결대로 돌렸다. 막아 낸 팔이 저렸고, 저린 만큼 단전에 무언가가 고였다. 쉰 번을 막고 나자 처음보다 기운이 많았다.
+
+@〔기록〕 진중결 - 운행 경로를 저장했습니다.`,f:[['lv','cs1',2],['xp',4,'배움 · 곽 관주에게서 진중결을 받았다']]},
+ {x:`구결은 짧았다. 막을 때 들이고, 버틸 때 돌리고, 찌를 때 내보낸다. 그게 다였다.
+
+관주가 창대로 내 창을 칠 때마다 구결대로 돌리려고 했다. 그런데 막는 순간마다 구결이 머리에서 날아갔다. 쉰 번 가운데 제대로 돌린 것은 네댓 번이었다.
+
+“맞을 때 생각이 나야 진짜 자네 거야. 지금은 안 맞을 때만 생각나지. 길은 들어갔으니까 맞으면서 채워.”
+
+@〔기록〕 진중결 - 운행 경로를 저장했습니다.`,f:[['lv','cs1',1],['xp',2,'배움 · 곽 관주에게서 진중결을 받았다']]}]},
+{t:'마루 기둥에 그은 금에 창끝을 세우고 버틴다',o:[
+ {x:`관주는 마루 기둥에 숯으로 금을 하나 그었다. 사람 목 높이였다.
+
+“봉후(封喉, 목을 겨누어 막는다)야. 찌르는 게 아니라 세워 두는 거지. 창끝이 목 앞에 있으면 상대는 제 발로 못 들어와.”
+
+창끝을 금에 대고 버텼다. 관주가 창대를 쳐도, 밀어도, 발을 걸어도 창끝이 금에서 떨어지면 처음부터였다. 해가 넘어갈 때쯤에는 기둥이 아니라 내가 기둥이 된 것 같았다.
+
+“그 상태에서 한 발만 내디디면 그게 이 수의 전부야.”
+
+@〔보조〕 봉후 - 경로를 표시합니다.`,f:[['lv','pc5',2],['xp',4,'배움 · 곽 관주에게서 봉후를 배웠다']]},
+ {x:`관주는 마루 기둥에 숯으로 금을 하나 그었다. 사람 목 높이였다.
+
+“봉후(封喉, 목을 겨누어 막는다)야. 찌르는 게 아니라 세워 두는 거지. 창끝이 목 앞에 있으면 상대는 제 발로 못 들어와.”
+
+창끝을 금에 대고 버텼다. 관주가 창대를 칠 때마다 창끝이 금에서 미끄러졌다. 해가 넘어갈 때까지 열을 세도록 버틴 것은 한 번이었다.
+
+“열이면 한 놈은 세워. 둘째 놈이 오기 전에 팔 힘을 길러.”
+
+@〔보조〕 봉후 - 경로를 표시합니다.`,f:[['lv','pc5',1],['xp',2,'배움 · 곽 관주에게서 봉후를 배웠다']]}]}
+]},[
+ {c:()=>SN('ch1'),x:()=>`${ago('ch1')} 빨래를 널어 준 값이었는지, 서쪽 고개의 객잔 마루에는 내 몫의 잔이 하나 놓여 있었다.`,l:LS('ch1')},
+ {c:()=>SN('ch2'),x:()=>`${ago('ch2')} 마당에 금을 긋고 배운 뒤라 그런지, 서쪽 고개의 객잔 마루에는 내 몫의 잔이 하나 놓여 있었다.`,l:LS('ch2')}
+]);
+
+addTc('ch4',4,2,{title:'수레 한 대 값',place:'서쪽 고개의 객잔 마당',pl:'서쪽 고개',ill:'yard',when:()=>SN('ch1')||SN('ch3'),
+text:`곽 관주는 마당에서 창날에 기름을 먹이고 있었다. 술병은 보이지 않았다.
+
+“상단이 왔어. 며칠 안에 떠나.”
+“다음 호위에 손이 하나 빈다고 하셨지요.”
+“그 얘기는 나중이야. 그 전에 자네 창이 수레 한 대 값을 하는지부터 보자고. 지금은 반 대 값이야.”
+
+그는 기름 묻은 헝겊으로 창날을 도로 싸맸다.
+
+“나한테서 한 판을 따내든지, 저 대문을 창 한 자루로 막아 보든지. 어느 쪽이든 되면 한 대 값을 하는 수를 주지.”`,
+ch:[
+{t:'창날을 싸매고 관주와 마주 선다',du:'gwak',bimu:1,o:[
+ {x:`내 창대가 관주의 창을 바깥으로 밀어냈고, 창끝이 그의 가슴 앞에서 섰다. 관주는 헝겊이 풀린 제 창날을 내려다보았다.
+
+“한 대 값은 하는구먼.”
+
+그는 창을 길게 잡고 마당을 가로로 한 번 쓸었다. 빨랫줄 둘이 한꺼번에 끊어졌고, 객잔 주인이 안에서 뛰어나왔다.
+
+“횡소천군(橫掃千軍, 천 명의 군사를 가로로 쓴다)이야. 수레 앞에 여럿이 붙었을 때 쓰는 거지. 주인장, 줄은 내가 도로 매 줄게. 그건 잘해.”
+
+@〔보조〕 횡소천군 - 경로를 표시합니다.`,f:[['lv','pc6',1],['xp',6,'대결 · 곽 관주에게서 한 판을 따냈다'],['g','패',2]]},
+ {x:`창대가 손목과 어깨를 차례로 쳤고, 내 창은 마당에 떨어졌다.
+
+“반 대 값이야. 아직은.”
+
+관주는 떨어진 창을 발로 차올려서 내 손에 돌려주었다.
+
+“자네 창은 한 놈씩만 상대해. 수레에는 한 놈씩 안 붙거든.”`,f:[['xp',3,'대결 · 곽 관주의 창대에 밀렸다']]}]},
+{t:'객잔 대문에 창을 가로질러 놓고 짐꾼 넷이 미는 수레를 버틴다',pj:'완력',o:[
+ {x:`곽 관주가 상단의 짐꾼 넷에게 술 한 병을 걸었다. 빈 수레 한 대가 대문으로 밀려왔고, 나는 문설주 사이에 창을 가로질러 놓고 버텼다.
+
+발이 두 자쯤 밀렸다. 거기서 버티기를 그만두고 창대로 수레를 되밀었다. 수레가 섰고, 짐꾼 하나가 제 힘을 못 이겨 손잡이 너머로 고꾸라졌다.
+
+“그게 철쇄횡강(鐵鎖橫江, 쇠사슬이 강을 가로막는다)이야. 막는 데서 안 끝나고 막은 채로 밀어 버리는 거지. 내가 주려던 건 그게 아닌데, 제 발로 나왔으면 자네 거야.”
+
+술 한 병은 관주가 마셨다. 건 사람이 관주였으니 틀린 셈은 아니었다.
+
+@〔보조〕 철쇄횡강 - 경로를 표시합니다.`,f:[['lv','pc7',1],['jae','완력','짐꾼 넷이 미는 수레를 창 한 자루로 되밀었다'],['xp',5,'깨달음 · 대문을 막다가 철쇄횡강이 나왔다'],['g','패',1]]},
+ {x:`곽 관주가 상단의 짐꾼 넷에게 술 한 병을 걸었다. 빈 수레 한 대가 대문으로 밀려왔고, 나는 문설주 사이에 창을 가로질러 놓고 버텼다.
+
+발이 밀리기 시작하더니 서지 않았다. 수레는 나를 앞에 매단 채로 마당을 지나 마루 앞에서야 섰다.
+
+“막는 건 팔이 아니라 땅이 하는 거야. 자네는 팔로 막았고.”
+
+술 한 병은 짐꾼들이 가져갔다.`,f:[['xp',2,'수련 · 짐꾼 넷이 미는 수레에 마루 앞까지 밀렸다']]}]}
+]},[
+ {c:()=>dhWin().length>=3,x:()=>`대결에서 이긴 것이 ${WINN()}이 되던 날, 서쪽 고개의 객잔 앞에 상단의 수레가 와 있었다.`,l:()=>`대결에서 ${WINN()}을 이겼다`}
+]);
+
+/* ══ 권 · 진 문주와 뒷산 약수터 ══ (시험판 7, 글과 숫자는 Claude가 지은 임시) */
+addTc('gw1',1,3,{title:'뽑은 팻말',place:'뒷산 약수터',pl:'뒷산 약수터',ill:'forest',
+text:`진 문주는 팻말을 뽑고 있었다. 나무꾼들의 줄은 보이지 않았다.
+
+“팻말은 왜 뽑으십니까?”
+“찾던 맥을 찾았으니 더 세워 둘 까닭이 없소. 동전도 떨어졌고.”
+
+그는 팻말을 무릎에 대고 둘로 꺾어서 장작 더미에 얹었다.
+
+“손 내 보시오.”
+
+내 손목을 잡은 그의 눈썹이 올라갔다.
+
+“씨가 벌써 뿌리를 내렸구려. 주먹은 하나만 보여 준다고 했는데, 그건 씨가 주먹 둘을 못 먹일 때 얘기였소. 이만하면 하나를 더 먹이겠소.”
+
+‘밥을 잘 먹으면 반찬을 하나 더 주는 집 같은 건가.’
+
+“막은 걸 뚫는 주먹이 있고, 나오는 걸 흩는 주먹이 있소. 하나를 고르시오.”`,
+ch:[
+{t:'문주가 세운 두 팔뚝 사이로 주먹을 감아 넣는다',o:[
+ {x:`“운뢰(雲雷, 구름 속에서 우는 우레)요. 우레는 구름을 뚫고 나오지 않소. 구름 속을 굴러서 나오지.”
+
+문주가 통나무 같은 두 팔뚝을 얼굴 앞에 세웠다. 곧게 지른 주먹은 전부 팔뚝에 막혔다. 주먹을 감아 돌리자 팔뚝 사이가 열렸고, 열 번에 한 번이 세 번이 되고 다섯 번이 됐다.
+
+“됐소. 방금 건 내 턱에 닿았소. 닿은 김에 말인데, 꽤 아프오.”
+
+그는 턱을 문지르면서 덧붙였다.
+
+“고을에 더 있을 거면 내일도 올라오시오. 나도 며칠은 더 있소.”
+
+@〔보조〕 운뢰 - 경로를 표시합니다.`,f:[['lv','pk3',2],['xp',4,'배움 · 진 문주에게서 운뢰를 배웠다']]},
+ {x:`“운뢰(雲雷, 구름 속에서 우는 우레)요. 우레는 구름을 뚫고 나오지 않소. 구름 속을 굴러서 나오지.”
+
+문주가 통나무 같은 두 팔뚝을 얼굴 앞에 세웠다. 곧게 지른 주먹도, 감아 돌린 주먹도 팔뚝에 막혔다. 해가 기울 때까지 팔뚝 사이로 들어간 것은 두 번이었다.
+
+“두 번 다 감는 쪽이 맞았소. 길은 그쪽이오. 고을에 더 있을 거면 내일도 올라오시오.”
+
+@〔보조〕 운뢰 - 경로를 표시합니다.`,f:[['lv','pk3',1],['xp',2,'배움 · 진 문주에게서 운뢰를 배웠다']]}]},
+{t:'문주가 내지르는 주먹의 첫머리를 쳐서 흩는다',o:[
+ {x:`“경칩(驚蟄, 잠든 것을 깨우는 우레)이오. 상대 주먹이 다 나온 뒤에 막으면 늦소. 나오려고 꿈틀할 때 깨워 버리는 거요.”
+
+문주의 어깨가 움직이면 그 팔꿈치를 쳤다. 늦으면 주먹이 내 가슴에 닿았고, 이르면 문주가 고개를 저었다. 솔방울이 다 떨어질 무렵에는 그의 주먹이 절반도 나오지 못하고 흩어졌다.
+
+“그렇게 치면 상대는 제 힘에 제 팔이 저리오. 나도 지금 저리오.”
+
+그는 팔을 털면서 덧붙였다.
+
+“고을에 더 있을 거면 내일도 올라오시오. 나도 며칠은 더 있소.”
+
+@〔보조〕 경칩 - 경로를 표시합니다.`,f:[['lv','pk4',2],['xp',4,'배움 · 진 문주에게서 경칩을 배웠다']]},
+ {x:`“경칩(驚蟄, 잠든 것을 깨우는 우레)이오. 상대 주먹이 다 나온 뒤에 막으면 늦소. 나오려고 꿈틀할 때 깨워 버리는 거요.”
+
+문주의 어깨가 움직이면 그 팔꿈치를 쳤다. 늦으면 주먹이 내 가슴에 닿았고, 이르면 문주가 고개를 저었다. 맞게 친 것은 열에 하나였다.
+
+“열에 하나면 때는 아는 거요. 아홉은 손이 겁을 내서 그렇소. 고을에 더 있을 거면 내일도 올라오시오.”
+
+@〔보조〕 경칩 - 경로를 표시합니다.`,f:[['lv','pk4',1],['xp',2,'배움 · 진 문주에게서 경칩을 배웠다']]}]}
+]},[
+ {c:()=>!!dAfter(),x:()=>{const d=dAfter();return `${agoD(d.d)} ${d.n}${josaWa(d.n)} 붙은 뒤로 주먹 하나로는 모자란다는 생각이 떠나지 않았다. 뒷산 약수터로 올라갔다.`;},l:LDA},
+ {c:()=>true,x:'아침에 물을 뜨러 뒷산 약수터에 올라갔다.',l:()=>`${DN[s.learnDay]} 밤에 진 문주가 단전에 벼락의 씨를 심어 주었다`}
+]);
+
+addTc('gw2',2,3,{title:'닳은 뒤축',place:'뒷산 약수터 아래 개울',pl:'뒷산 약수터',ill:'forest',
+text:`진 문주는 주먹 얘기는 묻지 않고, 내 신 한 짝을 달라고 해서 바닥을 뒤집어 보았다.
+
+“뒤축만 닳았구려.”
+“그게 어떻습니까?”
+“뒤꿈치로 서서 주먹을 낸다는 얘기요. 주먹은 팔이 아니라 발이 보내는 거요. 발이 안 닿은 주먹은 닿아도 가렵기만 하오.”
+
+그는 약수터 아래 개울의 징검돌을 가리켰다. 돌 아홉 개가 물 위에 들쭉날쭉 놓여 있었다.
+
+“섬뢰보(閃雷步, 번개처럼 끊어 딛는 걸음)는 저 위에서 익히오. 번개는 곧게 떨어지지 않소. 꺾이면서 떨어지지. 끊어서 딛는 발과 흘려서 딛는 발, 둘 가운데 하나를 고르시오.”`,
+ch:[
+{t:'손뼉 소리에 맞춰 징검돌을 하나씩 끊어서 밟는다',o:[
+ {x:`돌에서 돌로 뛰는 것이 아니었다. 한 돌에 서 있다가, 문주가 손뼉을 치면 다음 돌에 이미 서 있어야 했다.
+
+처음 한나절은 손뼉 소리와 물소리가 번갈아 났다. 바지가 다 젖은 뒤부터는 손뼉 소리만 났다.
+
+“그 발이면 상대 주먹이 올 때 댁은 이미 옆 돌에 가 있소.”
+
+@〔보조〕 끊어 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','kb1',2],['xp',4,'배움 · 진 문주에게서 끊어 딛기를 배웠다']]},
+ {x:`돌에서 돌로 뛰는 것이 아니었다. 한 돌에 서 있다가, 문주가 손뼉을 치면 다음 돌에 이미 서 있어야 했다.
+
+손뼉 소리 다음에는 번번이 물소리가 났다. 열두 번을 빠졌고, 해가 넘어갈 무렵에야 물소리 없이 돌 셋을 이어 밟았다.
+
+“셋이면 됐소. 아홉을 다 밟는 건 댁 몫이오. 해 지기 전에 내려가시오.”
+
+@〔보조〕 끊어 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','kb1',1],['xp',2,'배움 · 진 문주에게서 끊어 딛기를 배웠다']]}]},
+{t:'징검돌 하나에 발을 붙이고 서서 문주가 미는 손을 흘린다',o:[
+ {x:`징검돌 하나에 서서 문주가 미는 손을 받았다. 버티면 물에 빠졌고, 물러서도 물에 빠졌다. 돌이 하나뿐이었기 때문이다.
+
+“버티지도 말고 물러서지도 마시오. 발은 두고 몸만 돌리시오.”
+
+어깨를 틀어서 그의 손을 흘리자 문주가 제 힘에 딸려서 내 옆으로 지나갔다. 그의 옆구리가 내 주먹 바로 앞에 있었다.
+
+“……치지는 마시오. 그게 이 발의 쓸모라는 것만 알면 되오.”
+
+@〔보조〕 흘려 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','kb2',2],['xp',4,'배움 · 진 문주에게서 흘려 딛기를 배웠다']]},
+ {x:`징검돌 하나에 서서 문주가 미는 손을 받았다. 버티면 물에 빠졌고, 물러서도 물에 빠졌다. 돌이 하나뿐이었기 때문이다.
+
+“버티지도 말고 물러서지도 마시오. 발은 두고 몸만 돌리시오.”
+
+몸을 돌린다는 것이 번번이 발까지 돌았다. 개울 바닥의 자갈을 다 외울 만큼 빠지고 나서야 한 번, 문주의 손이 내 어깨를 스치고 지나갔다.
+
+“방금 그거요. 한 번 됐으니 몸은 아오. 옷이나 말리시오.”
+
+@〔보조〕 흘려 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','kb2',1],['xp',2,'배움 · 진 문주에게서 흘려 딛기를 배웠다']]}]}
+]},[
+ {c:()=>{const d=dhLast();return !!d&&!d.w;},x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}한테 진 것이 계속 걸렸다. 뒷산 약수터로 올라가서 그 얘기를 꺼냈다.`;},l:LDL},
+ {c:()=>!!dhLast(),x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}${josaUl(d.n)} 이긴 얘기를 하러 뒷산 약수터로 올라갔다.`;},l:LDL}
+]);
+
+addTc('gw3',3,3,{title:'싹',place:'뒷산 약수터',pl:'뒷산 약수터',ill:'forest',
+text:`약수터에 올라가서 그 얘기를 하자 진 문주는 한참 웃었다.
+
+“아프오?”
+“아프지는 않고, 뭐가 자꾸 나가려고 합니다.”
+“씨가 싹을 틔운 거요. 길을 안 내 주면 아무 데로나 뻗소. 전에 그런 사람이 하나 있었는데, 재채기를 할 때마다 머리카락이 섰소.”
+“……그 사람은 어떻게 됐습니까?”
+“지금 우리 권문의 대사형이오. 머리는 밀었고.”
+
+그는 내 아랫배에 손바닥을 댔다.
+
+“뇌정심결(雷霆心訣, 단전에 벼락의 씨를 심는 심법)의 길을 지금 내 주든지, 넘치는 걸 주먹으로 한 번 빼 주든지 해야 하오. 길을 내면 오래가고, 빼면 당장 주먹 하나가 생기오.”`,
+ch:[
+{t:'바위에 앉아서 뇌정심결의 길을 받는다',o:[
+ {x:`문주의 손바닥에서 따끔한 것이 한 줄로 이어져 들어왔다. 싹은 그 줄을 타고 등줄기로 올라갔다가 어깨에서 갈라져 두 주먹으로 내려왔다.
+
+“그 길로만 다니게 하시오. 딴 길로 새면 머리를 밀어야 하오.”
+
+해가 질 때까지 그 길을 따라 돌렸다. 돌릴 때마다 주먹 끝이 저릿했고, 약수터의 물바가지를 집었을 때는 손가락에서 딱 소리가 났다.
+
+@〔기록〕 뇌정심결 - 운행 경로를 저장했습니다.`,f:[['lv','ks1',2],['xp',4,'배움 · 진 문주에게서 뇌정심결의 길을 받았다']]},
+ {x:`문주의 손바닥에서 따끔한 것이 한 줄로 이어져 들어왔다. 싹은 그 줄을 타고 등줄기로 올라갔다가 어깨에서 갈라져 두 주먹으로 내려왔다.
+
+“그 길로만 다니게 하시오. 딴 길로 새면 머리를 밀어야 하오.”
+
+해가 질 때까지 돌렸지만 기운은 어깨에서 자꾸 샜다. 샐 때마다 뒷머리가 한 움큼씩 일어났고, 문주가 손바닥으로 눌러 주었다.
+
+“새는 자리는 알았으니 반은 된 거요. 밤마다 돌리시오. 재채기는 당분간 조심하고.”
+
+@〔기록〕 뇌정심결 - 운행 경로를 저장했습니다.`,f:[['lv','ks1',1],['xp',2,'배움 · 진 문주에게서 뇌정심결의 길을 받았다']]}]},
+{t:'넘치는 기운을 소나무에 대고 주먹으로 쏟아 낸다',o:[
+ {x:`“원뢰(遠雷, 먼 데서 오는 우레)요. 주먹이 닿고 나서 한 호흡 뒤에 기운이 닿소. 그래서 맞은 사람은 괜찮은 줄 알고 있다가 주저앉지.”
+
+소나무를 쳤다. 주먹이 닿았을 때는 아무 일도 없었고, 손을 떼고 나서야 솔잎이 쏟아졌다. 열 번을 치자 아랫배의 것이 얌전해졌다.
+
+“싹은 가라앉았소. 나무는 내가 약수터 주인한테 잘 말해 보겠소.”
+
+@〔보조〕 원뢰 - 경로를 표시합니다.`,f:[['lv','pk5',2],['xp',4,'배움 · 진 문주에게서 원뢰를 배웠다']]},
+ {x:`“원뢰(遠雷, 먼 데서 오는 우레)요. 주먹이 닿고 나서 한 호흡 뒤에 기운이 닿소. 그래서 맞은 사람은 괜찮은 줄 알고 있다가 주저앉지.”
+
+소나무를 쳤다. 주먹과 기운이 번번이 한꺼번에 닿았고, 그러면 그냥 아픈 주먹이었다. 손등이 벗겨질 때쯤에야 한 번, 손을 떼고 나서 솔잎이 쏟아졌다.
+
+“방금 그거요. 늦게 보내는 게 아니라 먼저 닿고 기다리는 거요. 손등에는 약수를 바르시오. 낫지는 않지만 시원하오.”
+
+@〔보조〕 원뢰 - 경로를 표시합니다.`,f:[['lv','pk5',1],['xp',2,'배움 · 진 문주에게서 원뢰를 배웠다']]}]}
+]},[
+ {c:()=>SN('gw1'),x:()=>`${ago('gw1')} 약수터에서 내려온 뒤로 아랫배의 따끔한 것이 자꾸 커졌다.`,l:LS('gw1')},
+ {c:()=>SN('gw2'),x:()=>`${ago('gw2')} 개울에서 내려온 뒤로 아랫배의 따끔한 것이 자꾸 커졌다.`,l:LS('gw2')}
+]);
+
+addTc('gw4',4,3,{title:'흘린 것',place:'뒷산 약수터',pl:'뒷산 약수터',ill:'forest',when:()=>SN('gw1')||SN('gw3'),
+text:`“바깥일은 끝났소. 며칠 안에 섬서를 뜨오.”
+“저는 어떻게 됩니까?”
+“그게 문제요. 문도로 데려가자니 댁은 갈 데가 따로 있는 얼굴이고, 두고 가자니 뇌룡권 여덟 수 가운데 댁이 가진 게 몇 안 되오.”
+
+그는 싸던 보따리를 내려놓았다.
+
+“뒤의 세 수는 본산에서만 가르치오. 다만 문주가 손을 섞다가 흘린 것까지 문규가 막지는 않소. 덤비시오. 내가 흘리는지 안 흘리는지는 댁 하기에 달렸소.”
+
+‘규정을 안 어기고 규정을 넘어가는 법. 스승들은 다 이걸 어디서 배워 오는 걸까.’`,
+ch:[
+{t:'주먹을 쥐고 문주에게 덤빈다',du:'z_jin',bimu:1,o:[
+ {x:`주먹이 문주의 가슴팍에 닿았다. 그는 한 발 물러나서 옷깃을 털었다.
+
+“흘렸소.”
+
+그는 낮게 웅크렸다가 솟구치면서 주먹을 올려 쳤다. 머리 위의 솔가지가 꺾여서 떨어졌다.
+
+“뇌룡출해(雷龍出海, 우레 용이 바다에서 솟는다)요. 방금 댁한테 맞고 물러나다가 나도 모르게 나온 거요. 본산에는 그렇게 적어 보내겠소.”
+
+@〔보조〕 뇌룡출해 - 경로를 표시합니다.`,f:[['lv','pk6',1],['xp',6,'대결 · 진 문주에게 주먹을 한 번 닿게 했다']]},
+ {x:`문주의 손바닥이 내 주먹을 전부 받아 냈다. 등 뒤로 돌린 손은 끝까지 나오지 않았다.
+
+“안 흘렸소. 댁 주먹이 내 손 하나를 다 쓰게 만들지 못했소.”
+
+그는 보따리를 다시 싸기 시작했다.
+
+“그래도 처음 맥을 짚던 날보다는 낫소. 그날은 손가락 하나로 됐을 거요.”`,f:[['xp',3,'대결 · 진 문주의 한 손을 넘지 못했다']]}]},
+{t:'문주가 미는 손에 일부러 넘어가면서 뒤집는 힘으로 받아쳐 본다',o:[
+ {x:`문주가 밀었고, 나는 버티지 않았다. 넘어가던 몸이 반쯤에서 뒤집혔고, 뒤집히는 힘에 주먹이 먼저 나갔다. 문주가 고개를 젖혀서 피했다.
+
+“……방금 그건 가르친 적이 없소.”
+“넘어지다가 나왔습니다.”
+“뇌룡번신(雷龍翻身, 우레 용이 몸을 뒤집는다)이오. 뒤의 세 수 가운데 둘째지. 우리 조사도 넘어지다가 만들었다고 하오.”
+
+그는 젖혔던 고개를 바로 했다.
+
+“가르친 적이 없으니 문규에 걸릴 것도 없소. 댁 거요.”
+
+@〔보조〕 뇌룡번신 - 경로를 표시합니다.`,f:[['lv','pk7',1],['xp',5,'깨달음 · 넘어지다가 뇌룡번신이 나왔다']]},
+ {x:`문주가 밀었고, 나는 버티지 않았다. 그래서 그냥 넘어졌다. 열 번을 밀렸고 열 번을 넘어졌다.
+
+“넘어지는 데까지는 맞소. 거기서 반만 더 돌면 되는데, 그 반은 말로 못 가르치오.”
+
+등에 붙은 솔잎을 떼어 내는 동안 문주는 보따리를 마저 쌌다.`,f:[['xp',2,'수련 · 진 문주의 손에 열 번 넘어졌다']]}]}
+]},[
+ {c:()=>dhWin().length>=3,x:()=>`대결에서 이긴 것이 ${WINN()}이 되던 날, 뒷산 약수터에서는 진 문주가 짐을 싸고 있었다.`,l:()=>`대결에서 ${WINN()}을 이겼다`}
+]);
+
+/* ══ 검 · 연 문주와 낙하검문 ══ (시험판 7, 글과 숫자는 Claude가 지은 임시. 연 문주의 말은 「연 문주 · 사람과 말투」 문서를 따랐다) */
+addTc('gm1',1,0,{title:'한 줄짜리 집',place:'낙하검문 뒷마당',pl:'낙하검문 뒷마당',ill:'backyard',
+text:`“사부님이 오래요. 지금요.”
+“나갈 때는 다시 올 일 없다는 투셨는데.”
+“그건 그때고요.”
+
+뒷마당에서 연 문주는 빗자루를 세워 놓고 기다리고 있었다.
+
+“너, 밖에서 누가 어디서 배웠냐고 물으면 뭐라고 할 거냐.”
+“낙하검문이라고 해야지요.”
+“그러니까 문제지. 떠돌이 하나가 우리 집 이름을 대고 다니는데 든 게 그것뿐이면, 사람들이 우리 집 검이 그게 다인 줄 알 거 아니냐.”
+“……체면 때문에 부르신 겁니까?”
+“체면으로 쌀 외상을 긋는 집이다, 여기가. 에휴. 하나 더 가져가라. 수업료는 달아 둔다.”
+
+‘달아 둔다는 건 언젠가 받겠다는 뜻일 텐데. 이 집 치부책에 내 이름이 올라간 건가.’`,
+ch:[
+{t:'문주가 거꾸로 세운 빗자루의 옹이를 비스듬히 찌른다',o:[
+ {x:`“둘째 초식이다. 사양일점(斜陽一點, 비스듬히 드는 석양의 한 점)이라고 하지. 쉽게 말하면 똑바로 가지 말고 삐딱하게 가라는 거다.”
+
+문주는 빗자루를 거꾸로 세웠다. 자루 끝의 옹이 하나가 과녁이었다.
+
+똑바로 찌르면 문주가 빗자루를 한 번 틀어서 흘렸다. 비스듬히 들어가자 틀 틈이 없었다. 쉰 번째에 옹이가 떨어져 나갔고, 문주는 그걸 주워서 한참 만지작거렸다.
+
+“……이 빗자루, 십 년 쓴 건데.”
+
+그는 옹이를 소매에 넣었다.
+
+“고을에 더 있을 거면 내일도 대문은 열려 있다. 닫을 문짝이 한 짝뿐이라서.”
+
+@〔보조〕 사양일점 - 경로를 표시합니다.`,f:[['lv','nh2',2],['xp',4,'배움 · 연 문주에게서 사양일점을 배웠다']]},
+ {x:`“둘째 초식이다. 사양일점(斜陽一點, 비스듬히 드는 석양의 한 점)이라고 하지. 쉽게 말하면 똑바로 가지 말고 삐딱하게 가라는 거다.”
+
+문주는 빗자루를 거꾸로 세웠다. 자루 끝의 옹이 하나가 과녁이었다.
+
+똑바로 찌르면 문주가 빗자루를 한 번 틀어서 흘렸다. 비스듬히 들어가는 각은 찌를 때마다 달랐고, 해가 기울 때까지 옹이에 닿은 것은 네 번이었다.
+
+“넷이면 길은 안 거다. 나머지는 팔이 알아서 깎는다. 빗자루는 살았네.”
+
+그는 빗자루를 도로 바로 세웠다.
+
+“고을에 더 있을 거면 내일도 대문은 열려 있다. 닫을 문짝이 한 짝뿐이라서.”
+
+@〔보조〕 사양일점 - 경로를 표시합니다.`,f:[['lv','nh2',1],['xp',2,'배움 · 연 문주에게서 사양일점을 배웠다']]}]},
+{t:'애들이 번갈아 내미는 목검을 받아서 돌린다',o:[
+ {x:`“넷째 초식이다. 잔하회류(殘霞回流, 남은 노을이 물결을 따라 돈다). 쉽게 말하면 상대 검을 받아서 돌려 버리는 거지. 막고 있는 놈은 그걸로 연다.”
+
+애들이 줄을 섰다. 한 명씩 목검을 내밀면 그걸 받아서 돌려야 했다. 처음에는 내 목검이 돌았다. 가람의 차례가 세 번 돌아올 즈음부터는 애들의 목검이 하나씩 마당에 떨어졌다.
+
+“사부님, 제 것도 떨어졌어요!”
+“안다. 주워라.”
+
+문주는 떨어진 목검을 하나하나 들어서 금이 갔는지 살폈다. 한숨은 두 번 나왔다.
+
+“고을에 더 있을 거면 내일도 대문은 열려 있다. 닫을 문짝이 한 짝뿐이라서.”
+
+@〔보조〕 잔하회류 - 경로를 표시합니다.`,f:[['lv','nh4',2],['xp',4,'배움 · 연 문주에게서 잔하회류를 배웠다']]},
+ {x:`“넷째 초식이다. 잔하회류(殘霞回流, 남은 노을이 물결을 따라 돈다). 쉽게 말하면 상대 검을 받아서 돌려 버리는 거지. 막고 있는 놈은 그걸로 연다.”
+
+애들이 줄을 섰다. 한 명씩 목검을 내밀면 그걸 받아서 돌려야 했다. 해가 기울 때까지 도는 것은 내 목검이었다. 마당에 떨어진 애들의 목검은 둘이었고, 하나는 여섯 살짜리 것이었다.
+
+“둘이면 손목이 길은 안 거다. 여섯 살짜리 건 빼고 세도 하나는 되고.”
+
+@〔보조〕 잔하회류 - 경로를 표시합니다.`,f:[['lv','nh4',1],['xp',2,'배움 · 연 문주에게서 잔하회류를 배웠다']]}]}
+]},[
+ {c:()=>!!dAfter(),x:()=>{const d=dAfter();return `${agoD(d.d)} ${d.n}${josaWa(d.n)} 붙은 얘기가 장터에 돌았던 모양이다. 장터를 지나는데 이가 빠진 아이가 내 소매를 잡아당겼다. 낙하검문에서 줄 끝에 서던 아이였다.`;},l:LDA},
+ {c:()=>true,x:'장터를 지나는데 이가 빠진 아이가 내 소매를 잡아당겼다. 낙하검문에서 줄 끝에 서던 아이였다.',l:()=>'낙하검문에서 사사를 받고 대문을 나섰다'}
+]);
+
+addTc('gm2',2,0,{title:'발 얘기',place:'낙하검문 마당',pl:'낙하검문 마당',ill:'yard',
+text:`연 문주는 마당을 쓸다 말고 내 얘기를 끝까지 들었다.
+
+“그래서 그때 발은 어디 있었냐.”
+“발이요?”
+“손 얘기만 열 번을 하고 발 얘기는 한 번도 안 하잖냐. 그게 네 검이 반쪽인 까닭이다.”
+
+그는 빗자루로 마당에 줄 셋을 그었다.
+
+“우리 집 발은 셋이다. 옆, 뒤, 앞. 오늘은 뒤를 주마. 그게 싫으면 위에서 내리꽂는 검도 있긴 한데, 둘 다는 안 된다. 해가 짧다.”
+
+‘해가 짧다는 건 핑계고, 한꺼번에 다 주면 손해라는 계산일 거다. 이 집은 문주가 치부책도 겸한다.’`,
+ch:[
+{t:'문주의 빗자루를 목검으로 받으면서 뒤로 빠지는 발을 익힌다',o:[
+ {x:`“막고 나서 그 자리에 서 있으면 다음 걸 또 막아야 한다. 막으면서 빠져라. 빠지는 동안 기운이 돈다.”
+
+문주가 빗자루로 치면 목검으로 받으면서 뒤로 빠졌다. 처음에는 빠지느라 받는 걸 잊었고, 그다음에는 받느라 빠지는 걸 잊었다. 마당 끝의 우물에 등이 닿기를 스무 번쯤 하고 나자 둘이 한꺼번에 됐다. 받고 빠질 때마다 아랫배가 조금씩 찼다.
+
+“됐다. 우물에 안 빠진 것만 해도 어디냐.”
+
+@〔보조〕 물러 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','dp2',2],['xp',4,'배움 · 연 문주에게서 물러 딛기를 배웠다']]},
+ {x:`“막고 나서 그 자리에 서 있으면 다음 걸 또 막아야 한다. 막으면서 빠져라. 빠지는 동안 기운이 돈다.”
+
+문주가 빗자루로 치면 목검으로 받으면서 뒤로 빠졌다. 빠지느라 받는 걸 잊었고, 받느라 빠지는 걸 잊었다. 그러다 우물의 두레박을 걷어차서 줄이 다 풀렸다.
+
+“거참. 두레박은 네가 건져라. 한 번은 받으면서 빠졌으니까 길은 안 거다.”
+
+두레박을 건지는 데 발을 익힌 것만큼 걸렸다.
+
+@〔보조〕 물러 딛기 - 디딜 자리를 표시합니다.`,f:[['lv','dp2',1],['xp',2,'배움 · 연 문주에게서 물러 딛기를 배웠다']]}]},
+{t:'문주가 헛휘두른 틈을 골라서 위에서 내리긋는다',o:[
+ {x:`“셋째 초식, 운간낙조(雲間落照, 구름 사이로 지는 햇빛)다. 쉽게 말하면 상대가 헛짚었을 때 위에서 내려찍는 거다. 헛짚지도 않은 놈한테 쓰면 네가 헛짚는 거고.”
+
+문주는 빗자루를 일부러 크게 헛휘둘렀고, 나는 그 틈에 위에서 내리그었다. 틈이 아닌 데 내리그으면 빗자루가 정강이로 왔다. 정강이가 얼얼해질수록 틈과 틈 아닌 것이 갈라졌다.
+
+“맞으면서 배운 건 안 잊는다. 정강이가 기억하거든.”
+
+@〔보조〕 운간낙조 - 경로를 표시합니다.`,f:[['lv','nh3',2],['xp',4,'배움 · 연 문주에게서 운간낙조를 배웠다']]},
+ {x:`“셋째 초식, 운간낙조(雲間落照, 구름 사이로 지는 햇빛)다. 쉽게 말하면 상대가 헛짚었을 때 위에서 내려찍는 거다. 헛짚지도 않은 놈한테 쓰면 네가 헛짚는 거고.”
+
+문주는 헛휘두르는 것과 헛휘두르는 척하는 것을 섞었다. 나는 그 둘을 끝내 가르지 못했고, 제대로 내리그은 것은 문주가 재채기를 하느라 정말로 헛휘두른 한 번이었다.
+
+“……방금 건 진짜 틈이었으니까 쳐 준다. 수는 가져가라. 틈 고르는 건 맞아 가면서 배우고.”
+
+@〔보조〕 운간낙조 - 경로를 표시합니다.`,f:[['lv','nh3',1],['xp',2,'배움 · 연 문주에게서 운간낙조를 배웠다']]}]}
+]},[
+ {c:()=>{const d=dhLast();return !!d&&!d.w;},x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}한테 지고 나서 낙하검문의 대문을 다시 두드렸다. 두드릴 문짝은 여전히 한 짝이었다.`;},l:LDL},
+ {c:()=>!!dhLast(),x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}${josaUl(d.n)} 이기고 나서 낙하검문에 들렀다. 자랑하러 간 것은 아니었는데, 말하고 보니 자랑이었다.`;},l:LDL}
+]);
+
+addTc('gm3',3,0,{title:'달아 둔 수업료',place:'낙하검문 마루',pl:'낙하검문 마루',ill:'hall',
+text:`연 문주는 치부책을 펼쳐서 맨 뒷장을 내밀었다. 이름 자리에는 ‘떠돌이’라고만 적혀 있었고, 그 옆의 칸은 비어 있었다.
+
+“얼마를 달아 놓으신 겁니까?”
+“안 적었다. 적어 놓으면 받아야 되는데, 받을지 못 받을지 모르는 돈을 적어 놓으면 속만 쓰리거든.”
+“그럼 지금 내면 얼마입니까?”
+“은자 한 냥. 떠돌이 값이다. 애들은 동전으로 받고.”
+
+그는 치부책을 덮었다.
+
+“낼 거면 내고, 못 낼 거면 빗자루나 들어라. 어느 쪽이든 하나는 더 가르친다. 받은 게 있는데 준 게 없으면 잠이 안 오는 집이라서.”`,
+ch:[
+{t:'은자 한 냥을 수업료로 내놓는다',q:{si:1},o:[
+ {x:`문주는 은자를 받아서 한참 손바닥에 올려놓고 있었다.
+
+“……수업료를 제날짜에 받은 게 삼 년 만이다. 거참, 이게 이렇게 생긴 거였지.”
+
+그는 은자를 치부책 사이에 끼우고 목검을 들었다.
+
+“돈값은 해야지. 다섯째 초식이다. 만하귀조(晩霞歸照, 저녁노을이 제자리로 돌아간다). 세 줄을 끊지 않고 한 번에 긋는 거다. 앞의 다섯 수는 이걸로 끝난다.”
+
+세 줄을 이으면 둘째 줄에서 팔이 엉켰다. 문주는 엉킬 때마다 처음부터 다시 그어 주었다. 다른 날에는 한 번 보여 주고 마는 사람이었다. 달이 뜰 무렵에는 세 줄이 한 줄처럼 나갔다.
+
+@〔보조〕 만하귀조 - 경로를 표시합니다.`,f:[['silver',-1],['lv','nh5',2],['xp',4,'배움 · 수업료를 내고 연 문주에게서 만하귀조를 배웠다']]},
+ {x:`문주는 은자를 받아서 이로 한 번 깨물어 보았다.
+
+“진짜네.”
+“가짜를 낼 사람으로 보셨습니까?”
+“삼 년 동안 진짜를 낸 사람이 없어서 그런다.”
+
+그는 은자를 치부책 사이에 끼우고 목검을 들었다.
+
+“다섯째 초식이다. 만하귀조(晩霞歸照, 저녁노을이 제자리로 돌아간다). 세 줄을 끊지 않고 한 번에 긋는 거다.”
+
+세 줄을 이으면 둘째 줄에서 팔이 엉켰다. 달이 뜰 때까지 둘째 줄까지는 이어졌고, 셋째 줄은 따로 놀았다.
+
+“둘까지 이었으면 셋째는 시간이 잇는다. 은자 한 냥어치는 가르쳤다. 모자라면 말해라. 거슬러 줄 돈은 없지만.”
+
+@〔보조〕 만하귀조 - 경로를 표시합니다.`,f:[['silver',-1],['lv','nh5',1],['xp',2,'배움 · 수업료를 내고 연 문주에게서 만하귀조를 배웠다']]}]},
+{t:'빗자루를 받아서 마당과 서른 칸 방 앞을 쓴다',o:[
+ {x:`마당을 쓸고, 서른 칸 방 앞의 툇마루를 쓸었다. 문주는 뒤를 따라오면서 내가 지나간 자리를 손가락으로 훑었다.
+
+“비질은 됐다. 쓸면서 들어라. 만하심결(晩霞心訣, 저녁노을의 심법)은 앉아서만 돌리는 게 아니다. 비질 한 번에 한 바퀴씩 돌려라.”
+
+스물아홉 칸째에서 비질과 기운이 같이 돌기 시작했다. 서른 칸째는 문주의 방 앞이었는데, 거기는 쓸 먼지가 없었다.
+
+@〔기록〕 만하심결 - 비질에 맞춘 운행을 저장했습니다.`,f:[['lv','mh1',2],['xp',4,'배움 · 마당을 쓸면서 만하심결의 운행을 배웠다']]},
+ {x:`마당을 쓸고, 서른 칸 방 앞의 툇마루를 쓸었다. 문주는 뒤를 따라오면서 내가 지나간 자리를 손가락으로 훑었다.
+
+“여기 다시. 쓸면서 들어라. 만하심결(晩霞心訣, 저녁노을의 심법)은 앉아서만 돌리는 게 아니다. 비질 한 번에 한 바퀴씩 돌려라.”
+
+비질에 마음을 쓰면 기운이 끊겼고, 기운에 마음을 쓰면 먼지가 남았다. 서른 칸을 두 번 쓸고서야 툇마루 한 칸만큼은 둘이 같이 돌았다.
+
+“한 칸 됐으면 서른 칸도 된다. 내일부터는 네가 자는 데서 혼자 쓸어라.”
+
+@〔기록〕 만하심결 - 비질에 맞춘 운행을 저장했습니다.`,f:[['lv','mh1',1],['xp',2,'배움 · 마당을 쓸면서 만하심결의 운행을 배웠다']]}]}
+]},[
+ {c:()=>SN('gm1'),x:()=>`${ago('gm1')} 달아 둔다던 수업료가 마음에 걸렸다. 낙하검문으로 가서 치부책에 내 이름이 있느냐고 물었다.`,l:LS('gm1')},
+ {c:()=>SN('gm2'),x:()=>`${ago('gm2')} 마당에서 값도 안 치르고 배운 것이 마음에 걸렸다. 낙하검문으로 가서 수업료가 얼마냐고 물었다.`,l:LS('gm2')}
+]);
+
+addTc('gm4',4,0,{title:'엿 내기',place:'낙하검문 마당',pl:'낙하검문 마당',ill:'yard',when:()=>SN('gm1')||SN('gm3'),
+text:()=>`“밖에서 이기고 다닌다면서요.”
+“${WINN()}쯤.”
+“${T('한 판을 따냄')?'저한테 이긴 건 한 번이잖아요. 그날은 제가 배가 고팠어요.':'저한테는 한 번도 못 이겼잖아요. 그건 세는 데 안 넣어요?'}”
+
+가람은 목검 두 자루를 들고 있었다. 하나는 제 것이었고, 하나는 금이 안 간 새것이었다.
+
+“사부님이 이거 주래요. 그리고 저랑 한 판 하래요. 이기면 발을 하나 더 알려 준대요. 앞으로 가는 발이요.”
+“지면?”
+“지면 사부님이 저한테 엿 사 줘요. 내기했거든요.”
+
+가람을 따라 낙하검문에 들어서자 마당에는 벌써 애들이 둘러앉아 있었고, 연 문주는 담 위에 걸터앉아 있었다.
+
+‘스승이 제자한테 엿을 걸었다. 그것도 내가 지는 쪽에.’`,
+ch:[
+{t:'새 목검을 받아 들고 가람과 마주 선다',du:'z_garam',bimu:1,o:[
+ {x:`가람의 찌르기를 비켜 디디면서 품으로 들어갔고, 내 목검이 걔 어깨에 얹혔다. 가람의 목검이 마당에 떨어졌다.
+
+“엿은 물 건너갔네.”
+“사부님은 제 편 아니었어요?”
+“내기는 내기고.”
+
+연 문주는 담에서 내려와 내 앞에 섰다.
+
+“방금 네가 걔 품으로 들어간 거, 그게 셋째 발이다. 파고들기. 비켜선 다음에 물러나지 말고 들어가는 거지. 몸이 먼저 했으니까 이름만 가져가라.”
+
+@〔보조〕 파고들기 - 디딜 자리를 표시합니다.`,f:[['lv','dp3',1],['xp',6,'대결 · 가람에게서 다시 한 판을 따냈다']]},
+ {x:`목검이 손목을 때렸고, 새 목검이 마당에 굴렀다. 금은 가지 않았다.
+
+“엿이다!”
+
+가람은 목검을 든 채로 대문 쪽으로 뛰어갔다. 담 위에서 연 문주가 한숨을 쉬었다.
+
+“에휴. 엿값은 네 치부책에 단다.”
+“제가 졌는데 왜 제가 냅니까?”
+“네가 져서 내가 사는 거니까.”`,f:[['xp',3,'대결 · 가람에게 다시 한 판을 졌다']]}]},
+{t:'한 판은 미루고, 가람의 찌르기 안쪽으로 들어가는 것만 되풀이한다',o:[
+ {x:`“그건 한 판이 아니잖아요.”
+“한 판은 이따가 하고.”
+
+가람이 찌르면 받지 않고 비켜서서 안으로 들어갔다. 아홉 번은 목검 끝이 내 가슴에 먼저 닿았다. 열 번째에는 내 어깨가 가람의 가슴께에 먼저 닿았고, 걔 목검은 내 등 뒤의 허공을 찔렀다.
+
+“그게 셋째 발이다. 파고들기.”
+
+담 위에서 연 문주가 말했다.
+
+“한 판은 안 했으니까 엿은 없던 일로 한다. 발은 네가 찾았으니 네 거고.”
+“사부님, 그럼 제 엿은요!”
+“없던 일이라니까.”
+
+@〔보조〕 파고들기 - 디딜 자리를 표시합니다.`,f:[['lv','dp3',1],['xp',5,'깨달음 · 가람의 찌르기 안쪽으로 들어가는 발을 찾았다']]},
+ {x:`“그건 한 판이 아니잖아요.”
+“한 판은 이따가 하고.”
+
+가람이 찌르면 받지 않고 비켜서서 안으로 들어갔다. 열 번을 들어갔고, 열 번 다 목검 끝이 내 가슴에 먼저 닿았다.
+
+“열 번이면 열 판이에요. 엿 열 가락!”
+“한 판만 걸었다, 이놈아.”
+
+담 위에서 연 문주가 말했다. 그는 내 쪽으로는 고개를 저었다.
+
+“들어가는 게 아니라 비켜선 김에 딸려 들어가는 거다. 오늘은 거기까지다.”`,f:[['xp',2,'수련 · 가람의 찌르기에 열 번 찔렸다']]}]}
+]},[
+ {c:()=>dhWin().length>=3,x:()=>`대결에서 이긴 것이 ${WINN()}이 되던 날, 장터에서 가람이 내 앞을 막아섰다.`,l:()=>`대결에서 ${WINN()}을 이겼다`}
+]);
+
 /* 섬서 편 시험판 2: 스승에게 배우는 밤, 융회, 숨은 수치 */
 regMU();
 const MUV=()=>MU.filter(m=>!m.x7||muGot(m));
@@ -10780,23 +11796,48 @@ function yung(){const pop=$('#bookpop'),box=pop.firstElementChild;
   box.querySelector('[data-a=close]').addEventListener('click',()=>{pop.hidden=true;night(true);});box.scrollTop=0;};
  const detail=r=>{const both=yBoth(r),ok=yReady(r),f=both?bkInfo(r.out):null,kind=ycat(r.a);
   const mat=id=>`<li>${yHas(id)?`${shortN(MV[id].n)} · ${LVN[s.sk[id]]}${yMas(id)?'':'<b>마스터해야 한다</b>'}`:`??? · 아직 익히지 못한 ${kind}`}</li>`;
-  box.innerHTML=(both?`<div class="bkd"><div class="bkcv">${bookSvg(f)}</div><div><span class="bkkind">${f.kind} · 융회</span><h3>${f.n}</h3><p class="han">${f.han}(${f.rd}, ${f.mean})</p></div></div><p class="bkdesc">${f.d}</p><div class="eff"><b>효과</b>${f.eff}</div>`:`<h3>???</h3><p class="bkdesc" style="text-align:center;margin-top:10px">재료를 둘 다 익혀야 무엇이 되는지 보입니다.</p>`)
-   +`<div class="eff"><b>재료</b><ul class="ymat">${mat(r.a)}${mat(r.b)}</ul></div><p class="bkwhy">융회하면 재료가 된 두 기술은 사라지고, 얻은 기술은 다시 융회할 수 없습니다.</p><div class="bkbtn"><button type="button" class="bkb go" data-a="fuse"${ok?'':' disabled'}>융회한다</button><button type="button" class="bkb" data-a="back">이전으로 돌아간다</button></div>`;
+  box.innerHTML=(both?`<div class="bkd"><div class="bkcv">${bookSvg(f)}</div><div><span class="bkkind">${f.kind}${grL(r.out)} · 융회</span><h3>${f.n}</h3><p class="han">${f.han}(${f.rd}, ${f.mean})</p></div></div><p class="bkdesc">${f.d}</p><div class="eff"><b>효과</b>${f.eff}</div>`:`<h3>???</h3><p class="bkdesc" style="text-align:center;margin-top:10px">재료를 둘 다 익혀야 무엇이 되는지 보입니다.</p>`)
+   +`<div class="eff"><b>재료</b><ul class="ymat">${mat(r.a)}${mat(r.b)}</ul></div><p class="bkwhy">융회하면 재료가 된 두 기술은 사라지고, 얻은 기술은 다시 융회할 수 없습니다. 융회가 늘 같은 것으로 끝나지는 않습니다. 더 높은 것이 열릴 때도 있고, 어긋나서 낮은 것이 남을 때도 있습니다.</p><div class="bkbtn"><button type="button" class="bkb go" data-a="fuse"${ok?'':' disabled'}>융회한다</button><button type="button" class="bkb" data-a="back">이전으로 돌아간다</button></div>`;
   box.querySelector('[data-a=back]').addEventListener('click',list);const g=box.querySelector('[data-a=fuse]');g.addEventListener('click',()=>{if(g.disabled)return;g.disabled=true;pop.hidden=true;yungDo(r);});box.scrollTop=0;};
  list();pop.hidden=false;}
-function yungDo(r){const notes=[],chips=[],na=shortN(MV[r.a].n),nb=shortN(MV[r.b].n),kind=ycat(r.a);
- delete s.sk[r.a];delete s.sk[r.b];s.fused=s.fused||{};s.fused[r.a]=1;s.fused[r.b]=1;s.sk[r.out]=3;const f=bkInfo(r.out);
- notes.push(['g','융회 · '+f.n,f.eff]);notes.push(['n',`${na}${josaWa(na)} ${nb}${josaUn(nb)} 사라졌다`]);addXp(4,`깨달음 · ${na}${josaWa(na)} ${nb}${josaUl(nb)} 하나로 꿰었다`,notes);
- const how=kind==='심법'?'누운 채로 두 가지 호흡을 번갈아 돌렸다. 한참 그러다 보니 하나가 끝나는 자리에서 다른 하나가 저절로 시작됐고, 새벽에는 둘을 따로 돌리는 법이 기억나지 않았다.'
+/* 융회의 결과는 셋이다(사용자 12-24): 대성(더 높은 무공) · 성공(조합마다 정해진 무공) · 어긋남(낮은 무공). 확률은 Claude가 정한 임시 */
+const YUP=.15,YDN=.25;
+function yungRoll(r){const x=rnd();let k=x<YUP?'up':x<1-YDN?'ok':'dn',out=k==='up'?r.up:k==='dn'?r.dn:r.out;if(!out||s.sk[out]){k='ok';out=r.out;}return{k,out};}
+function yungDo(r){regMU();const notes=[],chips=[],na=shortN(MV[r.a].n),nb=shortN(MV[r.b].n),kind=ycat(r.a),R=yungRoll(r),k=R.k;
+ delete s.sk[r.a];delete s.sk[r.b];s.fused=s.fused||{};s.fused[r.a]=1;s.fused[r.b]=1;s.sk[R.out]=3;const f=bkInfo(R.out);
+ notes.push(['g',(k==='up'?'융회 · 대성 · ':k==='dn'?'융회 · 어긋남 · ':'융회 · ')+f.n+grL(R.out),f.eff]);notes.push(['n',`${na}${josaWa(na)} ${nb}${josaUn(nb)} 사라졌다`]);
+ if(k==='up')addXp(6,`깨달음 · ${na}${josaWa(na)} ${nb}${josaUl(nb)} 꿰다가 더 높은 길을 얻었다`,notes);
+ else if(k==='dn')addXp(2,`깨달음 · ${na}${josaWa(na)} ${nb}${josaUn(nb)} 서로 어긋난다는 것을 알았다`,notes);
+ else addXp(4,`깨달음 · ${na}${josaWa(na)} ${nb}${josaUl(nb)} 하나로 꿰었다`,notes);
+ const ok=kind==='심법'?'누운 채로 두 가지 호흡을 번갈아 돌렸다. 한참 그러다 보니 하나가 끝나는 자리에서 다른 하나가 저절로 시작됐고, 새벽에는 둘을 따로 돌리는 법이 기억나지 않았다.'
   :kind==='경신법'?'일어나서 두 가지 발을 번갈아 디뎠다. 백 번쯤 되풀이하자 앞의 발이 끝나는 자리와 뒤의 발이 시작하는 자리가 포개졌고, 그다음부터는 어디가 이음매인지 나도 찾을 수 없었다.'
   :wx('일어나 앉아서 두 수를 번갈아 [[그었다|그었다|찔렀다|질렀다]]. 백 번쯤 되풀이하자 앞의 것이 끝나는 자리와 뒤의 것이 시작하는 자리가 포개졌고, 그다음부터는 어디가 이음매인지 나도 찾을 수 없었다.');
- resShow('융회(融會)',`${DN[s.day]} · 밤 · 결과`,`${na}${josaWa(na)} ${nb}${josaUl(nb)} 하나로 꿴다`,`${how}
+ const bad=kind==='심법'?'누운 채로 두 가지 호흡을 번갈아 돌렸다. 한참 그러다 보니 하나가 다른 하나의 길로 새어 들었다. 갈라 보려고 할수록 더 섞였고, 새벽에는 어느 쪽도 예전처럼 돌지 않았다.'
+  :kind==='경신법'?'일어나서 두 가지 발을 번갈아 디뎠다. 백 번쯤 되풀이했을 때 앞의 발이 뒤의 발을 밟았다. 고쳐 디딜수록 더 꼬였고, 새벽에는 어느 쪽도 예전처럼 나오지 않았다.'
+  :wx('일어나 앉아서 두 수를 번갈아 [[그었다|그었다|찔렀다|질렀다]]. 백 번쯤 되풀이했을 때 앞의 것이 뒤의 것에 걸렸다. 풀어 보려고 할수록 더 엉켰고, 새벽에는 어느 쪽도 예전처럼 나오지 않았다.');
+ const up='\n\n그런데 이음매가 있던 자리에 길이 하나 더 나 있었다. 앞의 것도 뒤의 것도 아니었고, 둘을 더한 것보다 컸다.';
+ const text=k==='up'?`${ok}${up}
+
+@〔기록〕 ${f.n} - 길을 새로 저장했습니다.
+@〔알림〕 융회 결과 - 대성
+@〔알림〕 ${na}, ${nb} - 길을 지웠습니다.
+
+‘둘을 넣었는데 셋째가 나왔다. 이런 날도 있어야지.’`
+ :k==='dn'?`${bad}
+
+@〔기록〕 ${f.n} - 남은 길을 저장했습니다.
+@〔알림〕 융회 결과 - 어긋남
+@〔알림〕 ${na}, ${nb} - 길을 지웠습니다.
+
+‘둘을 주고 하나를 받았는데, 이번에는 받은 게 준 것만 못하다.’`
+ :`${ok}
 
 @〔기록〕 ${f.n} - 길을 새로 저장했습니다.
 @〔알림〕 ${na}, ${nb} - 길을 지웠습니다.
 @〔알림〕 융회로 얻은 기술은 다시 융회할 수 없습니다.
 
-‘둘을 주고 하나를 받았는데, 손해 본 기분은 아니네.’`,notes,chips,()=>night(true));save('~night');}
+‘둘을 주고 하나를 받았는데, 손해 본 기분은 아니네.’`;
+ resShow('융회(融會)',`${DN[s.day]} · 밤 · 결과`,`${na}${josaWa(na)} ${nb}${josaUl(nb)} 하나로 꿴다`,text,notes,chips,()=>night(true));save('~night');}
 /* 융회로 사라진 기술은 사건에서 다시 배워지지 않는다 */
 const _learn0=learn;learn=function(ids,notes,quiet){ids=ids.filter(i=>!(s.fused&&s.fused[i]));if(ids.length)_learn0(ids,notes,quiet);};
 const wasFused=(...ids)=>!!(s.fused&&ids.some(i=>s.fused[i]));
@@ -10924,7 +11965,7 @@ function pickBook(o){const pop=$('#bookpop'),box=pop.firstElementChild;
    b.innerHTML=bookSvg(f)+`<span>${f.n}</span><small>${why?'내주지 않았다':f.kind}</small>`;b.addEventListener('click',()=>detail(id));row.append(b);});
   box.querySelector('[data-a=close]').addEventListener('click',()=>{pop.hidden=true;if(o.close)o.close();});box.scrollTop=0;};
  const detail=id=>{const f=bkInfo(id),why=o.dis&&o.dis[id];
-  box.innerHTML=`<div class="bkd"><div class="bkcv">${bookSvg(f)}</div><div><span class="bkkind">${f.kind}</span><h3>${f.n}</h3><p class="han">${f.han}(${f.rd}, ${f.mean})</p></div></div><p class="bkdesc">${f.d}</p><p class="eff"><b>효과</b>${f.eff}</p>${why?`<p class="bkwhy">${why}</p>`:''}<div class="bkbtn"><button type="button" class="bkb go" data-a="get"${why?' disabled':''}>획득한다</button><button type="button" class="bkb" data-a="back">이전으로 돌아간다</button></div>`;
+  box.innerHTML=`<div class="bkd"><div class="bkcv">${bookSvg(f)}</div><div><span class="bkkind">${f.kind}${grL(id)}</span><h3>${f.n}</h3><p class="han">${f.han}(${f.rd}, ${f.mean})</p></div></div><p class="bkdesc">${f.d}</p><p class="eff"><b>효과</b>${f.eff}</p>${why?`<p class="bkwhy">${why}</p>`:''}<div class="bkbtn"><button type="button" class="bkb go" data-a="get"${why?' disabled':''}>획득한다</button><button type="button" class="bkb" data-a="back">이전으로 돌아간다</button></div>`;
   box.querySelector('[data-a=back]').addEventListener('click',list);const g=box.querySelector('[data-a=get]');g.addEventListener('click',()=>{if(g.disabled)return;g.disabled=true;pop.hidden=true;o.on(id);});box.scrollTop=0;};
  list();pop.hidden=false;}
 function bookOpts(o){const n=o.ids.length;return[{t:o.t||'내놓은 것들을 살핀다',sub:`${['','한','두','세','네','다섯'][n]||n} 권 가운데 하나를 고른다`,on:()=>pickBook(o)}];}
@@ -11091,6 +12132,42 @@ const _os6=openSkills;openSkills=function(){if(!s)return;eqFix();_os6();const bo
  if(id&&card&&MV[id]&&MV[id].c&&s.sk[id]){const on=s.eq.includes(id),full=s.eq.length>=3;
   if(on||!full){const b=document.createElement('button');b.type='button';b.className='eqbtn'+(on?' off':'');b.textContent=on?'장착을 푼다':'대결에 쓸 기술로 장착한다';b.onclick=()=>{eqToggle(id);openSkills();};card.append(b);}
   else{const d=document.createElement('div');d.className='eqbtn no';d.textContent='장착 칸 셋이 다 찼다 · 다른 기술을 먼저 푼다';card.append(d);}}};
+
+/* 섬서 편 시험판 7 (2026-12-24): 새 무공을 얻는 사건을 끼워 넣는 자리, 익힘 수치, GM 단추.
+   사용자가 정한 것(12-24 15:51): 새 무공을 얻는 사건을 만들어서 자연스럽게 녹아들게.
+   하루에 한 번이라는 빈도, 순서, 수치는 Claude가 정한 임시다. */
+
+/* ['lv', 무공, 레벨]: 처음 익히면 그 레벨로, 이미 익힌 것이면 한 레벨 올린다(마스터까지) */
+const _ap7=apply3;apply3=function(fx,notes,chips,ctx){const mine=(fx||[]).filter(f=>f[0]==='lv'),rest=(fx||[]).filter(f=>f[0]!=='lv');
+ mine.forEach(f=>{regMU();const id=f[1],nm=shortN(MV[id].n);if(wasFused(id)){notes.push(['n',`${nm}${josaUn(nm)} 이미 다른 것에 녹아 있어서 새로 익혀지지 않았다`]);return;}
+  if(!s.sk[id]){s.sk[id]=Math.min(3,f[2]||1);notes.push(['g','익힘 · '+nm+grL(id),s.sk[id]>1?LVN[s.sk[id]]+'로 익혔다':'']);}
+  else if(s.sk[id]<3){s.sk[id]++;notes.push(['g',`숙련이 올랐다 · ${nm} ${LVN[s.sk[id]]}`]);}});
+ return _ap7.call(this,rest,notes,chips,ctx);};
+
+/* 스승에게 다시 배우는 사건(tc)은 고을에서 하루에 한 번, 사사를 받은 다음 날부터 찾아온다. 앞 단계부터 차례로 */
+const TC_AM=.6;
+const _nk7=nextKey;nextKey=function(){
+ /* 낙하검문의 대문을 막 나선 자리에서는 부르지 않는다: 고을에서 한 가지 일은 겪은 뒤에 */
+ if(s.phase==='town'&&s.sasaDone&&s.slot<=2&&s.tcDay!==s.day&&s.day>(s.learnDay||0)&&s.cur!=='~stay'){
+  _tcOn=1;let L=[];try{L=Object.keys(EV).filter(k=>EV[k].tc&&avail(k)&&(EV[k].pl||EV[k].place)!==s.lastPl);}catch(e){}_tcOn=0;
+  if(L.length&&(s.slot>=1||rnd()<TC_AM)){s.tcDay=s.day;return L.sort((a,b)=>EV[a].tc-EV[b].tc)[0];}}
+ return _nk7();};
+
+/* GM 테스트: 지금 병기로 익힐 수 있는 무공을 전부 1레벨로 익힌다(융회 시험용) */
+const GM_SETS=[['sj1','sj2','sj3','nh1','nh2','nh3','nh4','nh5','nh6','nh7','nh8','ne1','ne2','ne3','ne4','dp1','dp2','dp3','mh1','mh2'],
+ ['sj1','sj2','sj3','pd1','pd2','pd3','pd4','pd5','pd6','pd7','pd8','pe1','pe2','pe3','pe4','pb1','pb2','pb3','ps1','ps2'],
+ ['sj1','sj2','sj3','pc1','pc2','pc3','pc4','pc5','pc6','pc7','pc8','ce1','ce2','ce3','ce4','cb1','cb2','cb3','cs1','cs2'],
+ ['sj1','sj2','sj3','pk1','pk2','pk3','pk4','pk5','pk6','pk7','pk8','ke1','ke2','ke3','ke4','kb1','kb2','kb3','ks1','ks2']];
+const GM_COMMON=['jh1','jh2','gi1','mj','gs','tn','gi2','gi3'];
+function gmLearnAll(){regMU();GM_SETS[s.w||0].concat(GM_COMMON).forEach(id=>{if(MV[id]&&!s.sk[id]&&!wasFused(id))s.sk[id]=1;});}
+if(GM_ON){const _gc7=gmChips;gmChips=function(){_gc7();const g=document.querySelector('#hChips .gmchips');if(g&&!g.querySelector('[data-g=mu]')){g.style.flexWrap='wrap';const b=document.createElement('button');b.type='button';b.className='gmb';b.dataset.g='mu';b.textContent='GM 무공 전부';g.append(b);}};
+ $('#hChips').addEventListener('click',e=>{const b=e.target.closest('[data-g=mu]');if(!b||!s)return;e.stopImmediatePropagation();gmLearnAll();const sv=loadSave();if(sv&&sv.key)save(sv.key);renderStatus();},true);}
+
+/* 무공이 늘어서 기술 창의 마디가 빽빽해지면, 초식 이름은 고른 무공의 것만 보여 준다(마디를 누르면 풀이는 그대로 나온다) */
+(()=>{const st=document.createElement('style');st.textContent='.skweb.dense .wn.ch .wname{display:none}.skweb.dense .wn.ch.lab .wname,.skweb.dense .wn.ch.sel .wname{display:block}';document.head.append(st);})();
+const _os7=openSkills;openSkills=function(){_os7.apply(this,arguments);try{const sv=document.querySelector('#sheet .skweb');if(!sv)return;
+ const tot=MUV().reduce((a,m)=>a+Math.max(2,m.mv?m.mv.length:1),0);if(tot<22)return;sv.classList.add('dense');
+ const mu=_skSel&&MV[_skSel]?(MV[_skSel].mu||_skSel):null;if(mu&&MV[mu]&&MV[mu].mv)MV[mu].mv.forEach(v=>{const g=sv.querySelector('[data-n="'+v.id+'"]');if(g)g.classList.add('lab');});}catch(e){}};
 
 try{readApply();twSync();setTheme(themeNow());}catch(e){}
 title();
