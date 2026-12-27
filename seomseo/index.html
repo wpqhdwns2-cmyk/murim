@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>무림 천하 대전 · 섬서 편 시험판 9</title>
+<title>무림 천하 대전 · 섬서 편 시험판 10</title>
 <meta name="claude:search" content="1인칭 소설형 무협 텍스트 로그라이크 게임의 체험판. 현대인이 무림 세계에 떨어져 낙하검문에 들어가 일류에 오르기까지를 직접 플레이한다. 선택지마다 결과가 둘, 체력과 심력, 레벨과 능력, 초식 찍기, 수를 읽는 대결.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -568,7 +568,7 @@ dl.rows small.eff{color:var(--goldtext)}
 .sk .mvl{font-size:12.5px;margin:0;display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--hair);padding-top:5px}.sk .mvl span{color:var(--sealtext);font-family:var(--display)}
 .sk .pips.p3 i{max-width:60px}
 .ero{height:5px;margin:6px 0 2px;border-radius:3px;background:rgba(179,38,30,.14);overflow:hidden}.ero i{display:block;height:100%;width:0;background:#c0261e;border-radius:3px;transition:width .9s}
-.duelfit .vs{display:grid}.opt small.tsub{display:inline;margin:0 0 0 8px;font-size:11.5px}.duelfit #choices .opt:not(.mini){min-height:50px;padding-block:8px;font-size:15.5px;line-height:1.45}.duelfit .dhint{font-size:14.5px;line-height:1.6;padding:8px 12px}.dsk.tri{grid-template-columns:1fr 1fr 1fr}@media(max-width:560px){.duelfit #choices .opt:not(.mini){min-height:46px;padding-block:5px;font-size:15px;line-height:1.4}.duelfit .dhint{font-size:14px;line-height:1.5;padding:6px 10px}.duelfit .dhint p+p{margin-top:2px}.duelfit .dsk.tri .opt.mini{padding:5px 6px 5px 8px;font-size:13px}.duelfit .dsk.tri .opt.mini small{font-size:11px;letter-spacing:-.02em}.duelfit .vs{margin-top:6px}.duelfit .side{padding:5px 10px}.duelfit .side .hp5{margin-top:5px}}.skipbtn{display:block;margin:0 auto 14px}.lvst{display:none}.sum h4{margin:14px 0 4px;font-size:13px;letter-spacing:.06em}.sum ul.lk3{margin:0;padding-left:18px;font-size:13px;line-height:1.65}.opt .tag.ret{color:var(--blood)}</style>
+.duelfit .vs{display:grid}.opt small.tsub{display:inline;margin:0 0 0 8px;font-size:11.5px}.duelfit #choices .opt:not(.mini){min-height:50px;padding-block:8px;font-size:15.5px;line-height:1.45}.duelfit .dhint{font-size:14.5px;line-height:1.6;padding:8px 12px}.dsk.tri{grid-template-columns:1fr 1fr 1fr}@media(max-width:560px){.duelfit #choices .opt:not(.mini){min-height:46px;padding-block:5px;font-size:15px;line-height:1.4}.duelfit .dhint{font-size:14px;line-height:1.5;padding:6px 10px}.duelfit .dhint p+p{margin-top:2px}.duelfit .dsk.tri .opt.mini{padding:5px 6px 5px 8px;font-size:13px}.duelfit .dsk.tri .opt.mini small{font-size:11px;letter-spacing:-.02em}.duelfit .vs{margin-top:6px}.duelfit .side{padding:5px 10px}.duelfit .side .hp5{margin-top:5px}}.skipbtn{display:block;margin:0 auto 14px}.lvst{display:none}.sum h4{margin:14px 0 4px;font-size:13px;letter-spacing:.06em}.sum ul.lk3{margin:0;padding-left:18px;font-size:13px;line-height:1.65}.opt .tag.ret{color:var(--blood)}.ill,.ill.duel{background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:12px 0 4px;--i-near:var(--ink);--i-mid:color-mix(in srgb,var(--ink) 62%,var(--bg));--i-far:color-mix(in srgb,var(--ink) 36%,var(--bg));--i-wash:color-mix(in srgb,var(--ink) 20%,var(--bg));--i-light:var(--bg);--i-mist:color-mix(in srgb,var(--ink) 28%,var(--bg));--i-foe:var(--blood);--i-gold:var(--gold);--i-me:var(--accent);--i-steel:color-mix(in srgb,var(--ink) 55%,var(--bg));--i-sun:var(--blood)}:root[data-time="night"] .ill,:root[data-theme="dark"] .ill{--ink:#191d1b;--bg:#e4dfd0;--blood:#a3322b;--gold:#86681f;--accent:#2f5c4f;background:radial-gradient(ellipse 50% 52% at 50% 52%,#e4dfd0 0,#e4dfd0 58%,rgba(228,223,208,.5) 80%,rgba(228,223,208,0) 100%)!important}.ill .sealt{fill:var(--bg)}.ill.bare img{aspect-ratio:9/5;object-fit:contain;filter:none}.armcard{margin:10px auto 2px;max-width:270px;text-align:center}.armcard svg{display:block;width:100%;height:auto}.armcard b{display:block;font:600 12.5px var(--ui);color:var(--muted);margin-top:-2px}</style>
 </head><body>
 <div id="hdr" hidden>
   <div class="wrap">
@@ -1181,7 +1181,7 @@ function nextIntent(){bs.turn++;let it;if(GATE[bs.key]&&bs.turn%3===0)it=0;else{
  if(bs.sure||rnd()<bs.acc)bs.shown=it;else{let o;do{o=Math.floor(rnd()*4);}while(o===it);bs.shown=o;}}
 function duelIll(){const c=bs.c,sc=ikScene(c.ill,'duel'+bs.key,true),id=sc.id;const pm={hit:'lunge',skill:'lunge',guard:'guard',dodge:'dodge'},fm=['lunge','lunge','guard','stand'];
  const myP=bs.over?(bs.win?'guard':'fall'):bs.lastMe?pm[bs.lastMe]:'guard',foP=bs.over?(bs.win?'fall':'guard'):bs.lastFoe!=null?fm[bs.lastFoe]:'stand';
- let g=sc.s+`<rect y="150" width="${IKW}" height="50" ${ikF('near',.35)}/><path d="M-5 190Q180 182 365 190" ${ikS('near',3,.5)}/>`;
+ let g=sc.s+`<path d="M-5 190Q180 182 365 190" ${ikS('near',3,.5)}/>`;
  const mx=myP==='dodge'?100:myP==='lunge'?126:112,fx=foP==='lunge'?236:250;
  g+=ikFig(id,mx,194,1.65,myP,{me:1,w:'검'});g+=ikFig(id,fx,194,GATE[bs.key]?1.3:1.65,foP,{foe:1,w:'검',flip:1});
  if(!bs.over&&myP==='lunge'&&(foP==='lunge'||foP==='guard')){g+=`<circle cx="182" cy="122" r="22" style="fill:url(#${id}glow)"/>`;for(let i=0;i<10;i++){const a=i/10*Math.PI*2,l=10+((i*7)%9);g+=`<path d="M${ikf(182+Math.cos(a)*5)} ${ikf(122+Math.sin(a)*5)}L${ikf(182+Math.cos(a)*l*1.6)} ${ikf(122+Math.sin(a)*l*1.6)}" ${ikS('gold',1.2,.95)}/>`;}}
@@ -1290,7 +1290,7 @@ function prologue(){s=fresh();s.cur='0';setTime('night');HIST=[];snap('0');save(
  scene('무너진 사당','서장(序章)',D.prologue,[{t:'녹슨 검을 집는다',sub:'검 · 섬서 낙하검문',on:()=>{s.fl['검']=1;play('1');}},{t:'도를 집는다',sub:'잠금 · 나중에 연다',dis:true},{t:'창을 집는다',sub:'잠금 · 나중에 연다',dis:true},{t:'병기를 집지 않는다',sub:'권 · 잠금 · 나중에 연다',dis:true}],{k:'stone',seed:'pro',must:1});sysAsk();}
 function title(){setTime('day');s=null;bs=null;_inDuel=false;twStop();$('#hdr').hidden=true;story.innerHTML='';chEl.innerHTML='';document.body.classList.remove('duelfit');
  const sc=ikScene('mount','cover',false);
- const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${ikWrap(sc.s+ikGrain(sc.id),'표지 그림',sealP('武林天下'))}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">섬서 편 시험판 9 · 12월 27일</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
+ const c=document.createElement('div');c.className='cover';c.innerHTML=`<div class="ill">${ikWrap(sc.s+ikGrain(sc.id),'표지 그림',sealP('武林天下'))}</div><h1>무림 천하 대전</h1><p>피는 사라지지 않는다.</p><span class="ver">섬서 편 시험판 10 · 12월 28일</span><div><button type="button" class="themebtn">화면 <b class="themeT">${themeNow()==='dark'?'밝게':'어둡게'}</b></button> <button type="button" class="themebtn" onclick="twToggle()">글자 한 자씩 찍기 <b class="twT">${readCfg().tw?'켬':'끔'}</b></button></div>`;story.append(c);c.querySelector('.themebtn').addEventListener('click',toggleTheme);
  const sv=loadSave();const opts=[{t:'새로 시작한다',on:()=>{wipe();prologue();}}];
  if(sv&&sv.s&&sv.key)opts.push({t:'이어서 한다',sub:`${sv.s.sect?'낙하검문':'떠돌이'} · ${REALM[sv.s.realm]}${sv.s.realm?' Lv '+sv.s.lv:''} · 사건 ${sv.s.n}`,on:()=>{s=sv.s;if(sv.key==='0')return prologue();HIST=Array.isArray(sv.hist)?sv.hist:[];let h=HIST[HIST.length-1];if(!h||h.key!==sv.key){snap(sv.key);h=HIST[HIST.length-1];}play(sv.key,true,h.pre);}});
  setChoices(opts);window.scrollTo({top:0});}
@@ -10840,7 +10840,7 @@ Object.keys(YPOOL).forEach(id=>{const o=YPOOL[id],kind=o.cat,nm=o.han?`${o.n}(${
  if(o.pas){if(kind==='심법')SIMX.push(id);NEWMU.push({id,n:nm,sn:o.n,ch:kind==='심법'?'心':'步',x7:1,yh:1,d:o.d+tail,e:o.e,pas:1});}
  else NEWMU.push({id:'Y'+id,n:o.n,sn:o.up?'대성':'어긋남',ch:o.up?'成':'亂',x7:1,yh:1,d:(o.up?'두 무공을 녹이다가 둘 어느 쪽에도 없던 길이 열린 수.':'두 무공을 녹이다가 서로 걸려서 굳어 버린 수.')+' 다시 융회할 수는 없다.',mv:[{id,n:nm,c:o.c,dm:o.dm,ty:o.ty,yh:1,d:o.d+tySent(o.ty)}]});});
 /* 경신법·심법의 효과를 한데 모아서 센다: lv가 붙은 것은 레벨마다 */
-const PX=k=>{let x=0;for(const id in PXT){const L=s.sk[id];if(L&&PXT[id][k])x+=PXT[id][k]*(PXT[id].lv?L:1);}return x;};
+const PX=k=>{let x=0;for(const id in PXT){const L=s.sk[id];if(L&&PXT[id][k])x+=PXT[id][k]*(PXT[id].lv?L:1);}return x+armPX(k);};
 const grL=id=>GRD[id]!==undefined?' · '+GN[GRD[id]]:'';
 /* 섬서 편 시험판 7 (2026-12-24): 새 무공을 얻는 사건 열여섯(병기마다 넷).
    사용자가 정한 것(12-24 15:51): 새 무공을 얻는 사건을 만들어서 자연스럽게 녹아들게.
@@ -13060,6 +13060,156 @@ ch:[
 방에 돌아와서 문고리를 걸었다. 밤새 마구간 쪽에서는 아무 소리도 나지 않았다.`,f:[['g','교',1],['g','수',-1]]}]}
 ].map(c=>(c.o.forEach(o=>o.go='kg4'),c))};
 
+/* ══ 시험판 10 (12-27 밤): 대장간에서 은자로 사는 병기 ══
+   사용자(12-27 23:08): "랜덤으로 은자를 통한 무기 구매가 가능하게 대장간 이벤트를 모든판마다 한번씩 생성시켜줘."
+   - 판마다 한 번 「벽에 걸린 쇠」가 반드시 찾아온다(engine9.js가 끼워 넣는다).
+   - 내 병기 갈래의 다섯 자루 가운데 둘이 판마다 다르게 걸린다. 값은 은자 2~4냥.
+   - 은자가 모자라면 숯을 날라 품삯을 받고, 은자가 모이면 「걸어 둔 것」으로 다시 불린다.
+   병기 이름, 값, 대결에서의 효과, 대장장이의 말은 전부 Claude가 지은 임시다. */
+const ARM={
+ g1:{w:0,n:'철검',h:'철검(鐵劍, 무쇠로 벼린 검)',p:2,pw:.12,say:'두 번 접어서 벼렸소. 멋은 없어도 흠도 없소.',eff:'공격이 한 칸을 더 깎을 때가 있습니다.',get:'새 검은 뽑을 때 걸리는 데가 없었다.'},
+ g2:{w:0,n:'중검',h:'중검(重劍, 날이 두껍고 무거운 검)',p:3,pw:.22,px:{ev:-.06},say:'쇠를 남들 두 자루 치만큼 넣었소. 들어 보면 아오.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 비켜 디디기는 조금 어려워집니다.',get:'한 손으로 들자 손목이 먼저 내려갔다.'},
+ g3:{w:0,n:'유엽검',h:'유엽검(柳葉劍, 버들잎처럼 얇고 가벼운 검)',p:3,px:{ev:.1,qk:.15},say:'종잇장처럼 얇게 뽑았소. 맞춘 사람이 손 빠른 걸 자랑삼던 사람이라.',eff:'비켜 디디기가 쉬워집니다. 선공 초식이 먼저 닿을 때가 늘어납니다.',get:'흔들자 날 끝이 낭창거렸다.'},
+ g4:{w:0,n:'호수검',h:'호수검(護手劍, 손을 가리는 코등이가 넓은 검)',p:3,px:{grd:.35},df:.15,say:'코등이를 손바닥만 하게 달아 달라더구먼. 손가락을 한 번 잃어 본 사람이었소.',eff:'받아 내면 내공이 한 칸 더 모일 때가 있습니다. 맞아도 한 칸을 덜 잃을 때가 있습니다.',get:'쥐고 나니 주먹이 코등이 뒤로 다 숨었다.'},
+ g5:{w:0,n:'흑철검',h:'흑철검(黑鐵劍, 검은 쇠로 벼린 검)',p:4,pw:.2,px:{opn:.25},say:'산 너머 광산의 검은 쇠요. 열 번을 접어 달라더니 찾으러는 안 옵디다. 죽었는지 돈이 떨어졌는지.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 상대가 빈틈을 보이면 한 칸을 더 깎을 때가 있습니다.',get:'날이 빛을 먹어서, 화덕 앞에 대도 번쩍이지 않았다.'},
+ d1:{w:1,n:'박도',h:'박도(朴刀, 날이 넓고 투박한 도)',p:2,pw:.12,say:'장작도 패고 사람도 막으라고 넓적하게 뽑았소. 멋은 없소.',eff:'공격이 한 칸을 더 깎을 때가 있습니다.',get:'넓적한 날에 화덕 불빛이 통째로 비쳤다.'},
+ d2:{w:1,n:'귀두도',h:'귀두도(鬼頭刀, 등이 두껍고 끝이 무거운 도)',p:3,pw:.22,px:{ev:-.06},say:'끝에다 쇠를 몰아 달라더구먼. 맞춘 사람 팔뚝이 내 허벅지만 했소.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 비켜 디디기는 조금 어려워집니다.',get:'끝이 무거워서 들고만 있어도 팔이 앞으로 끌려갔다.'},
+ d3:{w:1,n:'유엽도',h:'유엽도(柳葉刀, 버들잎처럼 휜 가벼운 도)',p:3,px:{ev:.1,qk:.15},say:'휘게 뽑고 등을 얇게 쳤소. 맞춘 사람이 몸이 가벼운 사람이었소.',eff:'비켜 디디기가 쉬워집니다. 선공 초식이 먼저 닿을 때가 늘어납니다.',get:'허리에 차자 찬 줄도 모를 만큼 가벼웠다.'},
+ d4:{w:1,n:'철배도',h:'철배도(鐵背刀, 등에 쇠를 덧댄 도)',p:3,px:{grd:.35},df:.15,say:'등에 쇠를 한 겹 더 댔소. 날은 아끼고 등으로 받겠다던 사람 거요.',eff:'받아 내면 내공이 한 칸 더 모일 때가 있습니다. 맞아도 한 칸을 덜 잃을 때가 있습니다.',get:'등에 덧댄 쇠가 손가락 한 마디만큼 두꺼웠다.'},
+ d5:{w:1,n:'흑철도',h:'흑철도(黑鐵刀, 검은 쇠로 벼린 도)',p:4,pw:.2,px:{opn:.25},say:'산 너머 광산의 검은 쇠요. 열 번을 접어 달라더니 찾으러는 안 옵디다. 죽었는지 돈이 떨어졌는지.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 상대가 빈틈을 보이면 한 칸을 더 깎을 때가 있습니다.',get:'날이 빛을 먹어서, 화덕 앞에 대도 번쩍이지 않았다.'},
+ c1:{w:2,n:'철창',h:'철창(鐵槍, 무쇠 날을 끼운 창)',p:2,pw:.12,say:'날만 새로 벼려서 물푸레 자루에 끼웠소. 흠잡을 데는 없소.',eff:'공격이 한 칸을 더 깎을 때가 있습니다.',get:'새 날은 자루 끝에서 조금도 흔들리지 않았다.'},
+ c2:{w:2,n:'대창',h:'대창(大槍, 날이 길고 무거운 창)',p:3,pw:.22,px:{ev:-.06},say:'날이 한 자 반이오. 말 위에서 쓰겠다고 맞추더니, 말부터 팔아먹었다더구먼.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 비켜 디디기는 조금 어려워집니다.',get:'세워 드니 날이 내 머리 위로 한참 올라갔다.'},
+ c3:{w:2,n:'단창',h:'단창(短槍, 자루가 짧은 창)',p:3,px:{ev:.1,qk:.15},say:'자루를 두 자 잘라 달랍디다. 골목에서 돌리다가 담에 걸려서 혼이 났다나.',eff:'비켜 디디기가 쉬워집니다. 선공 초식이 먼저 닿을 때가 늘어납니다.',get:'한 손으로 쥐고 돌려도 대장간 기둥에 닿지 않았다.'},
+ c4:{w:2,n:'철간창',h:'철간창(鐵桿槍, 자루에 쇠테를 감은 창)',p:3,px:{grd:.35},df:.15,say:'자루에 쇠테를 일곱 군데 감았소. 도에 자루를 잘려 본 사람이 맞춘 거요.',eff:'받아 내면 내공이 한 칸 더 모일 때가 있습니다. 맞아도 한 칸을 덜 잃을 때가 있습니다.',get:'자루를 두드리자 나무 소리와 쇳소리가 번갈아 났다.'},
+ c5:{w:2,n:'흑철창',h:'흑철창(黑鐵槍, 검은 쇠 날을 끼운 창)',p:4,pw:.2,px:{opn:.25},say:'산 너머 광산의 검은 쇠요. 열 번을 접어 달라더니 찾으러는 안 옵디다. 죽었는지 돈이 떨어졌는지.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 상대가 빈틈을 보이면 한 칸을 더 깎을 때가 있습니다.',get:'날이 빛을 먹어서, 화덕 앞에 대도 번쩍이지 않았다.'},
+ k1:{w:3,n:'가죽 권대',h:'가죽 권대(拳帶, 주먹에 감는 띠)',p:2,pw:.12,say:'소가죽을 세 겹 겹쳐서 꿰맸소. 맞춘 사람 손이 댁만 했소.',eff:'공격이 한 칸을 더 깎을 때가 있습니다.',get:'감고 주먹을 쥐자 손마디가 가죽에 묻혔다.'},
+ k2:{w:3,n:'철권갑',h:'철권갑(鐵拳甲, 주먹 마디에 쇠를 댄 장갑)',p:3,pw:.22,px:{ev:-.06},say:'마디마다 쇠를 대 달랍디다. 망치를 끼고 다니겠다는 얘기지.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 비켜 디디기는 조금 어려워집니다.',get:'끼고 나니 주먹이 두 배로 무거웠다.'},
+ k3:{w:3,n:'반장갑',h:'반장갑(半掌甲, 손가락이 나오는 얇은 가죽 장갑)',p:3,px:{ev:.1,qk:.15},say:'손가락이 다 나오게 얇게 떴소. 끼고도 침을 놓아야 한다던 의원이 맞춘 거요.',eff:'비켜 디디기가 쉬워집니다. 선공 초식이 먼저 닿을 때가 늘어납니다.',get:'끼고도 젓가락을 쥘 수 있을 만큼 얇았다.'},
+ k4:{w:3,n:'호완',h:'호완(護腕, 팔뚝에 차는 쇠 가리개)',p:3,px:{grd:.35},df:.15,say:'팔뚝에 차는 쇠 가리개요. 날을 팔로 받는 사람이 맞췄소. 댁도 그러잖소.',eff:'받아 내면 내공이 한 칸 더 모일 때가 있습니다. 맞아도 한 칸을 덜 잃을 때가 있습니다.',get:'차고 나니 팔뚝 바깥이 쇠로 덮였다.'},
+ k5:{w:3,n:'흑철 권갑',h:'흑철 권갑(黑鐵拳甲, 검은 쇠로 짠 권갑)',p:4,pw:.2,px:{opn:.25},say:'산 너머 광산의 검은 쇠요. 열 번을 접어 달라더니 찾으러는 안 옵디다. 죽었는지 돈이 떨어졌는지.',eff:'공격이 한 칸을 더 깎을 때가 잦습니다. 상대가 빈틈을 보이면 한 칸을 더 깎을 때가 있습니다.',get:'쇠가 빛을 먹어서, 화덕 앞에 대도 번쩍이지 않았다.'}
+};
+const NUMK=['영','한','두','세','네','다섯'];
+const ARM_HOLD='대장장이가 걸어 둔 것';
+/* 옛 병기에 붙어 있던 것들: 새 병기를 사면 옛 병기와 함께 두고 온다 */
+const ARM_OLD=['녹을 벗긴 병기','한 마디 짧아진 병기','날에 간 금','숫돌 영감이 갈아 준 날'];
+/* 이번 판에 걸려 있는 둘: 값이 싼 쪽이 앞. 적어도 하나는 석 냥을 넘지 않는다 */
+function armShop(){if(!s)return{a:'g1',b:'g2'};if(s.armShop&&ARM[s.armShop.a]&&ARM[s.armShop.a].w===(s.w||0))return s.armShop;
+ const L=Object.keys(ARM).filter(k=>ARM[k].w===(s.w||0)),a=pickOne(L.filter(k=>ARM[k].p<=3)),b=pickOne(L.filter(k=>k!==a));
+ const P=[a,b].sort((x,y)=>ARM[x].p-ARM[y].p);s.armShop={a:P[0],b:P[1]};return s.armShop;}
+const armMin=()=>{const o=armShop();return Math.min(ARM[o.a].p,ARM[o.b].p);};
+/* 지금 대결에서 병기의 효과가 듣는가: 목검·목도로 겨루는 판에서는 듣지 않는다 */
+function armNow(){try{if(!s||!s.arm||!ARM[s.arm])return null;if(bs&&bs.c&&(bs.c.rule||'').includes('목'))return null;return ARM[s.arm];}catch(e){return null;}}
+function armPX(k){const a=armNow();return (a&&a.px&&a.px[k])||0;}
+const armEff=a=>a.eff.replace(/습니다\./g,'다.').replace(/집니다\./g,'진다.').replace(/납니다\./g,'난다.');
+
+const ARM_OLDX='[[쓰던 검은 대장장이가 받아서 고철 더미에 얹었다.|쓰던 도는 대장장이가 받아서 고철 더미에 얹었다.|쓰던 창은 대장장이가 받아서 고철 더미에 얹었다.|들어올 때는 빈손이었는데 나갈 때는 손이 묵직했다.]]';
+function armBuyX(a,v){
+ if(v===0)return `은자 ${NUMK[a.p]} 냥을 모루 위에 놓았다. 대장장이는 세지도 않고 앞치마 주머니에 쓸어 넣었다.
+
+“[[쥐어 보시오.|쥐어 보시오.|쥐어 보시오.|끼고 주먹을 쥐어 보시오.]]”
+
+[[쥐자마자|쥐자마자|쥐자마자|주먹을 쥐자마자]] 그가 집게 자루로 내 [[손등을|손등을|앞 손을|손목을]] 툭 쳤다.
+
+“[[그렇게 꽉 쥐면 팔뚝이 먼저 지치오. 새 한 마리 쥐었다고 치시오. 안 날아갈 만큼만 쥐는 거요.|그렇게 꽉 쥐면 팔뚝이 먼저 지치오. 새 한 마리 쥐었다고 치시오. 안 날아갈 만큼만 쥐는 거요.|앞 손은 받치기만 하고 뒤 손으로 미시오. 둘 다 꽉 쥐면 창이 안 나가오.|손목이 꺾였잖소. 주먹하고 팔뚝이 한 줄로 서야 치고 나서도 손목이 성하오.]]”
+
+시키는 대로 고쳐 쥐었다. ${a.get}
+
+${ARM_OLDX}`;
+ return `은자 ${NUMK[a.p]} 냥을 모루 위에 놓았다. 대장장이는 한 냥씩 이로 깨물어 보고 나서야 앞치마 주머니에 넣었다.
+
+“요새 납 섞인 은자가 돌아서 그러오. 댁 건 멀쩡하구먼.”
+
+${a.get}
+
+“[[기름은 사흘에 한 번 먹이시오.|기름은 사흘에 한 번 먹이시오.|날에만 기름을 먹이고 자루에는 먹이지 마시오. 손이 미끄러지오.|땀에 절면 그늘에서 말리시오. 불에 쬐면 오그라드오.]] 망가뜨려서 들고 오면 그때는 값을 받소.”
+
+${ARM_OLDX}`;}
+const armBuy=id=>{const a=ARM[id];return {t:`${a.n}${josaUl(a.n)} 산다`,q:{si:a.p},o:[
+ {x:armBuyX(a,0),f:[['silver',-a.p],['arm',id],['xp',2,'배움 · 대장장이가 쥐는 법을 고쳐 주었다']]},
+ {x:armBuyX(a,1),f:[['silver',-a.p],['arm',id]]}]};};
+/* 원인 줄을 앞에 붙이되, 본문은 판마다 걸린 병기에 따라 달라진다 */
+function addEvF(key,def,causes,body){CZ[key]=causes;const w0=def.when;
+ Object.defineProperty(def,'text',{get(){const c=czOf(key);const lead=c?(typeof c.x==='function'?c.x():c.x):'';return (lead?lead+'\n\n':'')+body();},enumerable:true,configurable:true});
+ def.when=()=>(town()||s.phase==='sect')&&(!w0||w0())&&czPick(key)>=0;
+ def.why=()=>{const i=czPick(key);(s.cz=s.cz||{})[key]=i;const c=CZ[key][i];const t=c&&c.l?c.l():'';return t?{t}:null;};
+ def.kind='ret';def.zone='town';def.cz=1;EV[key]=def;}
+
+const armGreet=()=>s.w===3?'쇠붙이 하나 없이 여태 안 죽고 다닌 게 용하구먼.':(T('녹을 벗긴 병기')&&SN('daejang'))?'녹은 내가 벗겨 줬어도 묵은 쇠는 어쩔 수 없소. 받다가 부러지기 전에 바꾸시오.':'그걸로 여태 안 죽고 다닌 게 용하구먼.';
+
+/* 「벽에 걸린 쇠」가 찾아올 때: 고을에 들어온 다음 날부터, 낮의 둘째·셋째 칸에. 싼 쪽을 살 은자가 모였으면 바로,
+   아니어도 나흘째(ARM_DAY)에는 온다. 떠나는 길이 열리는 저녁까지 못 왔으면 그 저녁에 먼저 온다 */
+const ARM_DAY=4;
+function armDue(){if(!s||s.twD===undefined||s.day<=s.twD)return false;const late=s.day>=ARM_DAY||!!s.sasaDone;
+ /* 낙하검문에 묵는 동안에도 고을의 대장간에는 갈 수 있다. 다만 약속한 날 앞뒤의 정해진 장면은 건드리지 않는다 */
+ if(s.phase==='sect')return s.slot===1&&s.day!==s.gate-1&&(late||s.silver>=armMin());
+ if(s.phase!=='town')return false;
+ if(s.slot>=1&&s.slot<=2)return late||s.silver>=armMin();return s.slot===3&&late&&!s.seen.tteona;}
+/* ── 벽에 걸린 쇠 · 대장간 (판마다 한 번) ── */
+addEvF('sireong',{title:'벽에 걸린 쇠',place:'대장간',pl:'대장간',ill:'yard',must:1,when:()=>armDue(),
+ get ch(){const o=armShop();return [armBuy(o.a),armBuy(o.b),
+ {t:'뒷마당의 숯을 날라 주고 품삯을 받는다',o:[
+  {x:`“쇠는 다음에 사겠습니다. 뒷마당에 숯 섬이 쌓였던데, 그거라도 날라 드릴까요?”
+“마침 비가 올 것 같아서 들여야 하는 참이었소. 서른 섬이오. 처마 밑까지만 옮기시오.”
+
+숯 섬은 쌀섬보다 가벼웠다. 그래도 서른 섬을 다 옮기고 나니 콧속까지 까매졌다. 대장장이는 처마 밑에 쌓인 섬을 세어 보고 은자 한 냥을 내밀었다.
+
+“비 오기 전에 들여서 다행이오. 저 둘은 이틀은 더 걸어 두리다. 주머니가 차면 오시오.”`,f:[['jae','완력','대장간 뒷마당의 숯 서른 섬을 처마 밑으로 날랐다'],['silver',1],['slot'],['tag',ARM_HOLD]]},
+  {x:`“쇠는 다음에 사겠습니다. 뒷마당에 숯 섬이 쌓였던데, 그거라도 날라 드릴까요?”
+“마침 비가 올 것 같아서 들여야 하는 참이었소. 서른 섬이오. 처마 밑까지만 옮기시오.”
+
+열째 섬에서 밑이 터졌다. 숯이 마당에 쏟아졌고, 그걸 주워 담다가 해가 기울었다.
+
+“밑을 받치고 들어야지, 끈만 잡고 들면 터지오.”
+
+대장장이는 품삯 대신 제 점심으로 싸 온 주먹밥 한 덩이를 내밀었다.
+
+“터진 섬 값하고 맞비기면 이게 남소. 저 둘은 이틀은 더 걸어 두리다. 주머니가 차면 오시오.”`,f:[['rice',1],['slot'],['tag',ARM_HOLD]]}]}];}},
+[
+ {c:()=>SN('bulga2'),x:()=>`${ago('bulga2')} 콩알만 한 쇠를 들고 왔을 때는 안벽을 볼 겨를이 없었다. 다시 들른 대장간에서는 안벽의 시렁부터 보였다.`,l:LS('bulga2')},
+ {c:()=>SN('daejang'),x:()=>`${ago('daejang')} 녹을 벗기러 왔을 때는 안벽을 볼 겨를이 없었다. 다시 들른 대장간에서는 안벽의 시렁부터 보였다.`,l:LS('daejang')},
+ {c:()=>!!dhLast(),x:()=>{const d=dhLast();return `${agoD(d.d)} ${d.n}${josaWa(d.n)} 붙고 나서부터 [[허리의 검이|허리의 도가|어깨의 창이|맨주먹이]] 영 못 미더웠다. 망치 소리가 나는 골목으로 들어간 것은 그래서였다.`;},l:LDL},
+ {c:()=>SN('gocheol'),x:()=>`${ago('gocheol')} 고철 패한테 고철 소리를 듣고 나서부터 허리에서 나는 덜그럭 소리가 귀에 걸렸다. 망치 소리가 나는 골목으로 들어간 것은 그래서였다.`,l:LS('gocheol')},
+ {c:()=>true,x:'성문을 들어서던 날부터 망치 소리는 들렸다. 그 소리가 나는 골목으로는 오늘에야 들어가 보았다.',l:()=>'큰 고을의 성문으로 들어왔다'}
+],()=>{const o=armShop(),A=ARM[o.a],B=ARM[o.b];return `낫과 호미가 두 줄로 걸린 시렁의 맨 윗줄에만 농사와 상관없는 것들이 걸려 있었다.
+
+수염이 가슴까지 내려온 대장장이는 메질을 하다 말고 [[내 허리의 검을|내 허리의 도를|내 어깨의 창을|내 빈 허리를]] 턱으로 가리켰다.
+
+“${armGreet()} 윗줄 건 맞춰 놓고 안 찾아간 물건들이오. 선금은 받았으니 남은 값만 내면 넘기리다.”
+
+그는 윗줄에서 둘을 내려 모루 위에 나란히 놓았다.
+
+“[[검 차는 사람한테 창을 팔 수는 없으니|도 차는 사람한테 검을 팔 수는 없으니|창 메는 사람한테 도를 팔 수는 없으니|맨주먹으로 다니는 사람한테 검을 팔 수는 없으니]] 댁이 볼 건 이 둘이오.”
+
+“이쪽이 ${A.h}. ${A.say} ${NUMK[A.p]} 냥이오.”
+
+“이쪽은 ${B.h}. ${B.say} ${NUMK[B.p]} 냥.”
+
+@〔분석〕 ${A.n} - ${A.eff}
+@〔분석〕 ${B.n} - ${B.eff}
+
+${s.phase==='sect'?'‘쌀독도 바닥인데. 쌀을 살지 쇠를 살지 정해야 되네.’':'‘객잔이 하룻밤에 두 냥인데. 잠을 살지 쇠를 살지 정해야 되네.’'}`;});
+
+/* ── 걸어 둔 것 · 대장간 (숯을 나르고 나온 판에서, 은자가 모이면) ── */
+addEvF('sireong2',{title:'걸어 둔 것',place:'대장간',pl:'대장간 앞',ill:'yard',
+ when:()=>!s.arm&&T(ARM_HOLD)&&s.day>s.tags[ARM_HOLD].d&&s.silver>=armMin()&&s.slot<=2,
+ get ch(){const o=armShop();return [armBuy(o.a),armBuy(o.b),
+ {t:'돈 쓸 데가 따로 있다고 하고 지나간다',o:[
+  {x:`“돈 쓸 데가 따로 있어서요. 오늘은 그냥 갑니다.”
+“그러시오. 쇠는 어디 안 가오. 임자가 가서 탈이지.”
+
+대장장이는 도로 망치를 들었고, 나는 골목을 나왔다. 등 뒤에서 메질 소리가 다시 났다.`,f:[['untag',ARM_HOLD]]},
+  {x:`“돈 쓸 데가 따로 있어서요. 오늘은 그냥 갑니다.”
+“먹고 자는 게 먼저긴 하지. 굶고 휘두르면 좋은 쇠도 소용없소.”
+
+대장장이는 둘을 시렁에서 내려 좌판 쪽으로 옮겼다. 내일 장에 내놓을 모양이었다.`,f:[['untag',ARM_HOLD]]}]}];}},
+[
+ {c:()=>T(ARM_HOLD),x:()=>`${agoT(ARM_HOLD)} 숯을 날랐던 대장간 앞을 지나는데, 안에서 집게로 모루를 두드리는 소리가 났다.`,l:LT(ARM_HOLD,'대장간 뒷마당의 숯을 날랐고, 대장장이가 윗줄의 둘을 걸어 두겠다고 했다')}
+],()=>{const o=armShop(),A=ARM[o.a],B=ARM[o.b];return `“거기, 숯 나른 사람. 주머니는 좀 찼소?”
+
+대장장이가 집게로 시렁 윗줄을 가리켰다. 그 둘은 그대로 걸려 있었다.
+
+“${A.n}${josaUn(A.n)} 그대로 ${NUMK[A.p]} 냥, ${B.n}${josaUn(B.n)} ${NUMK[B.p]} 냥이오. 내일은 장날이라 좌판에 내려놓고 팔 거요.”`;});
+
 /* 섬서 편 시험판 2: 스승에게 배우는 밤, 융회, 숨은 수치 */
 regMU();
 const MUV=()=>MU.filter(m=>!m.x7||muGot(m));
@@ -13518,6 +13668,755 @@ const ALT={kg2:['kg2','kg2b'],kg3:['kg3','kg3b']};
 /* GM 테스트: 기억을 지운다 */
 if(GM_ON){const _gc8=gmChips;gmChips=function(){_gc8();const g=document.querySelector('#hChips .gmchips');if(g&&!g.querySelector('[data-g=mem]')){const b=document.createElement('button');b.type='button';b.className='gmb';b.dataset.g='mem';b.textContent='GM 겪은 사건 기억 지움';g.append(b);}};
  $('#hChips').addEventListener('click',e=>{const b=e.target.closest('[data-g=mem]');if(!b)return;e.stopImmediatePropagation();MEM=null;try{localStorage.removeItem(MEMK);}catch(x){}memLoad();if(s)s.run=0;b.textContent='기억을 지웠다';},true);}
+
+/* ══ 시험판 10 (12-27 밤): 은자 수급, 대장간의 병기 ══
+   사용자(12-27 23:08): "은자 수급가능성을 조금더 상승시켜줘. 그리고 랜덤으로 은자를 통한 무기 구매가 가능하게
+                         대장간 이벤트를 모든판마다 한번씩 생성시켜줘."
+   숫자는 전부 Claude가 정한 임시다. */
+
+/* ── 은자 수급 ── */
+/* (1) 품삯을 받거나 물건을 파는 사건은 조금 더 자주 찾아온다 */
+const SILVER_W=1.6;
+['pumsak','pilsa','jeoul','jangbu','igin','somun','yak','sanyang','bang','jim','namjim'].forEach(k=>{BASEW[k]=(BASEW[k]||1)*SILVER_W;});
+/* 짐꾼 패의 줄에 끼는 사건(품삯 일의 들머리)은 판마다 들어올 때가 더 많다 */
+LOT.jim=.6;
+/* (2) 첫째 결과에만 은자가 걸린 선택지는 첫째 결과 쪽으로 조금 기운다(반반에서 65 대 35). 대결 선택지는 그대로 */
+const SILVER_TILT=.15;
+{const _p9=prob3;prob3=function(c){let p=_p9(c);try{const pay=o=>(o&&o.f||[]).some(f=>f[0]==='silver'&&f[1]>0);
+  if(!c.du&&c.o&&pay(c.o[0])&&!pay(c.o[1]))p=Math.min(.9,p+SILVER_TILT);}catch(e){}return p;};}
+
+/* ── 병기의 효과 ── */
+{const _sd9=startDuel0;startDuel0=function(key,ap){_sd9.apply(this,arguments);try{const a=armNow();if(a&&a.pw)bs.pw=(bs.pw||0)+a.pw;}catch(e){}};}
+{const _tk9=take;take=function(n){try{const a=armNow();if(n>0&&a&&a.df&&rnd()<a.df)n--;}catch(e){}return _tk9(n);};}
+/* ['arm', 병기]: 새 병기를 찬다. 옛 병기와 거기 붙어 있던 것은 대장간에 두고 온다 */
+{const _ap9=apply3;apply3=function(fx,notes,chips,ctx){const mine=(fx||[]).filter(f=>f[0]==='arm'),rest=(fx||[]).filter(f=>f[0]!=='arm');
+ const r=_ap9.call(this,rest,notes,chips,ctx);
+ mine.forEach(f=>{const a=ARM[f[1]];if(!a)return;const old=ARM_OLD.concat(s.w===3?[]:['정철을 입힌 병기']).filter(t=>s.tags[t]);
+  old.forEach(t=>{delete s.tags[t];delete s.fl[t];});if(s.tags[ARM_HOLD]){delete s.tags[ARM_HOLD];delete s.fl[ARM_HOLD];}
+  s.arm=f[1];s.armD=s.day;s.tags[a.n]={d:s.day,sl:s.slot,ev:(ctx&&ctx.title)||'',pick:(ctx&&ctx.pick)||''};s.fl[a.n]=1;
+  notes.push(['g','병기 · '+a.n,armEff(a)]);if(old.includes('정철을 입힌 병기'))notes.push(['n','정철을 입힌 옛 병기는 대장간에 두고 왔다']);});return r;};}
+/* 옛 병기에 얽힌 사건은 새 병기를 사고 나면 찾아오지 않는다(녹, 꼬리표, 손잡이의 글자, 고철 소리) */
+['ggori','teul','gocheol','daejang','bulga'].forEach(k=>{if(!EV[k])return;const w=EV[k].when;EV[k].when=()=>!(s&&s.arm)&&(!w||w());});
+
+/* ── 「벽에 걸린 쇠」는 판마다 한 번 반드시 찾아온다(때는 data16.js의 armDue) ── */
+{const _nk9=nextKey;nextKey=function(){try{if(s.phase==='town'||s.phase==='sect'){if(s.twD===undefined)s.twD=s.day;
+   if(!s.seen.sireong&&EV.sireong.when()&&s.lastPl!==EV.sireong.pl)return'sireong';}}catch(e){}
+  return _nk9();};}
+
+/* ── 행장에 지금 찬 병기를 보인다 ── */
+function armRow(){try{if(!s||!s.arm||!ARM[s.arm])return;const box=document.querySelector('#sheetBox');if(!box||box.querySelector('.armrow'))return;
+  const h=[...box.querySelectorAll('h4')].find(x=>x.textContent==='소지품과 몸');if(!h)return;const a=ARM[s.arm];
+  const w=document.createElement('div');w.className='armrow';w.innerHTML=`<h4>병기</h4><dl class="rows"><dt>${WN[s.w||0]}</dt><dd>${a.h}<br><small>${armEff(a)} 목검으로 겨루는 판에서는 듣지 않는다.</small></dd></dl>`;h.before(w);}catch(e){}}
+{const _os9=openSheet;openSheet=function(){const r=_os9.apply(this,arguments);armRow();return r;};}
+document.querySelector('#hPack').addEventListener('click',()=>armRow());
+
+/* GM 테스트: 은자를 다섯 냥 넣는다(대장간 시험용) */
+if(GM_ON){const _gc9=gmChips;gmChips=function(){_gc9();const g=document.querySelector('#hChips .gmchips');if(g&&!g.querySelector('[data-g=si]')){const b=document.createElement('button');b.type='button';b.className='gmb';b.dataset.g='si';b.textContent='GM 은자+5';g.append(b);}};
+ $('#hChips').addEventListener('click',e=>{const b=e.target.closest('[data-g=si]');if(!b||!s)return;e.stopImmediatePropagation();s.silver+=5;const sv=loadSave();if(sv&&sv.key)save(sv.key);renderStatus();},true);}
+
+/* ══ 시험판 10 (12-27 밤): 배경 없는 먹그림 ══
+   사용자(12-27 23:08): "지금 삽화를 너가 넣을수있는 최대한의 고퀄리티로 넣어봐. 이전에 삽화 생성할때 규칙과 같이 배경은 없이해줘."
+   앞서 정한 삽화 규칙(12-07)을 그대로 따른다: 배경은 그리지 않는다. 사건에 나오는 인물과 중요한 물건만, 종이 위에.
+   주인공은 그리지 않는다. 인물은 무릎 위로 자른다. 그림은 본문과 어긋나지 않게 사건마다 따로 짠다.
+   Codex에 닿지 않아서 전부 코드로 그린 그림이다. 나중에 Codex 그림(img/s_키.webp)이 생기면 S_IMG에 키를 적어서 갈아 끼운다. */
+const M2W=360,M2H=200;let _m2n=0;
+const m2=n=>(+n).toFixed(1);
+const m2I=o=>`style="fill:var(--ink)${o!=null?';fill-opacity:'+o:''}"`;
+const m2P=o=>`style="fill:var(--bg)${o!=null?';fill-opacity:'+o:''}"`;
+const m2C=(c,o)=>`style="fill:var(--${c})${o!=null?';fill-opacity:'+o:''}"`;
+const m2L=(w,o,c,x)=>`style="fill:none;stroke:var(--${c||'ink'});stroke-width:${w};stroke-linecap:round;stroke-linejoin:round${o!=null?';stroke-opacity:'+o:''}${x?';'+x:''}"`;
+/* 먹빛 채움 + 가는 먹선 */
+const m2IO=(o,w)=>`style="fill:var(--ink);fill-opacity:${o};stroke:var(--ink);stroke-width:${w||.9};stroke-linejoin:round;stroke-linecap:round"`;
+/* 종이빛 채움 + 먹선: 흰 옷, 얼굴, 흰 털 */
+const m2PO=(w,o)=>`style="fill:var(--bg);stroke:var(--ink);stroke-width:${w||.9};stroke-linejoin:round;stroke-linecap:round${o!=null?';stroke-opacity:'+o:''}"`;
+function m2Defs(id,seed){return `<defs>
+<filter id="${id}e" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="${seed%89}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="${id}E" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${(seed+11)%89}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="${id}w" x="-15%" y="-25%" width="130%" height="150%"><feGaussianBlur stdDeviation="2.4" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="${(seed+5)%89}" result="t"/><feDisplacementMap in="b" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="${id}d" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".012 .55" numOctaves="2" seed="${(seed+23)%89}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 -1.05" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="${(seed+2)%89}" result="t"/><feDisplacementMap in="c" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="${id}s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+<linearGradient id="${id}fg" gradientUnits="userSpaceOnUse" x1="0" y1="${M2H-58}" x2="0" y2="${M2H-2}"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="${id}fade" maskUnits="userSpaceOnUse" x="-10" y="-10" width="${M2W+20}" height="${M2H+20}"><rect x="-10" y="-10" width="${M2W+20}" height="${M2H+20}" fill="url(#${id}fg)"/></mask>
+<radialGradient id="${id}glow"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient>
+<radialGradient id="${id}rglow"><stop offset="0" style="stop-color:var(--blood);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--blood);stop-opacity:0"/></radialGradient>
+</defs>`;}
+/* 발밑의 마른 붓 자국 한 줄: 땅을 다 그리지 않고 자리만 잡는다 */
+function m2Ground(id,x,y,w,o){return `<path d="M${m2(x-w/2)} ${m2(y)}q${m2(w*.25)} -5 ${m2(w*.5)} -2.5t${m2(w*.5)} 1.5q-${m2(w*.2)} 6 -${m2(w*.5)} 5t-${m2(w*.5)} -4Z" ${m2I(o==null?.2:o)} filter="url(#${id}d)"/>`;}
+/* 엷은 먹 번짐: 그림 뒤에 깔아서 종이에 스민 느낌만 준다 */
+function m2Wash(id,x,y,rx,ry,o){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${m2I(o==null?.07:o)} filter="url(#${id}w)"/>`;}
+
+/* ── 사람 ──  목 밑이 (0,0), 아래가 +. 머리 높이 24쯤. 무릎 위로 잘려서 아래는 종이에 스며든다 */
+const M2POSE={
+ hang:{L:[[-20,8],[-25,36],[-26,62]],R:[[20,8],[25,36],[26,62]]},
+ fold:{L:[[-20,8],[-26,40],[-4,46]],R:[[20,8],[26,40],[4,46]],hide:3},
+ back:{L:[[-20,8],[-23,34],[-13,52]],R:[[20,8],[23,34],[13,52]],hide:3,under:1},
+ hipL:{L:[[-20,8],[-28,30],[-17,49]],R:[[20,8],[25,36],[26,62]]},
+ holdR:{L:[[-20,8],[-25,36],[-26,62]],R:[[20,8],[27,33],[32,20]]},
+ holdL:{L:[[-20,8],[-27,33],[-32,20]],R:[[20,8],[25,36],[26,62]]},
+ pointR:{L:[[-20,8],[-25,36],[-26,62]],R:[[20,8],[36,14],[56,7]]},
+ raiseR:{L:[[-20,8],[-25,36],[-26,62]],R:[[20,8],[32,10],[36,-16]]},
+ cup:{L:[[-20,8],[-23,35],[-7,31]],R:[[20,8],[23,35],[7,31]]},
+ cross:{L:[[-20,8],[-24,33],[9,31]],R:[[20,8],[24,33],[-9,35]],hide:3},
+ work:{L:[[-20,8],[-26,34],[-12,56]],R:[[20,8],[30,22],[40,2]]}
+};
+function m2Sleeve(P,tone,hide,w){const [S,E,H]=P;const seg=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l];};
+  const n1=seg(S,E),n2=seg(E,H),side=S[0]<0?-1:1,ws=7.4*(w||1),we=9.6*(w||1),wh=11*(w||1);
+  const a=[S[0]+n1[0]*ws*side,S[1]+n1[1]*ws*side],b=[E[0]+(n1[0]+n2[0])*.5*we*side,E[1]+(n1[1]+n2[1])*.5*we*side],c=[H[0]+n2[0]*wh*side,H[1]+n2[1]*wh*side];
+  const a2=[S[0]-n1[0]*ws*side,S[1]-n1[1]*ws*side],b2=[E[0]-(n1[0]+n2[0])*.5*we*side,E[1]-(n1[1]+n2[1])*.5*we*side],c2=[H[0]-n2[0]*wh*side,H[1]-n2[1]*wh*side];
+  /* 넓은 소매: 손목 아래로 자락이 처진다 */
+  const dr=[(c[0]+c2[0])/2+(H[0]-E[0])*.1,Math.max(c[1],c2[1])+(hide?7:12)];
+  const d=`M${m2(a[0])} ${m2(a[1])}Q${m2(b[0])} ${m2(b[1])} ${m2(c[0])} ${m2(c[1])}Q${m2(dr[0]+side*3)} ${m2(dr[1])} ${m2(dr[0])} ${m2(dr[1])}Q${m2(c2[0])} ${m2(c2[1]+5)} ${m2(c2[0])} ${m2(c2[1])}Q${m2(b2[0])} ${m2(b2[1])} ${m2(a2[0])} ${m2(a2[1])}Z`;
+  const fold=`M${m2((b[0]+b2[0])/2)} ${m2((b[1]+b2[1])/2)}Q${m2((b[0]+b2[0])/2+side*2)} ${m2((b[1]+dr[1])/2)} ${m2(dr[0])} ${m2(dr[1]-3)}`;
+  /* 채움(먹빛 덩어리)과 선(주름·테)을 따로 돌려준다: 덩어리는 한 묶음으로 엷게 칠해야 겹친 데가 진해지지 않는다 */
+  return {d,fold,hand:hide?'':`<ellipse cx="${m2(H[0]+(H[0]-E[0])*.14)}" cy="${m2(H[1]+(H[1]-E[1])*.14)}" rx="3.5" ry="4.1" ${m2PO(.9)}/>`};}
+function m2Head(o){const d=o.dir||0,white=o.white,old=o.old;let g='';const hx=o.tilt||0;
+  const hairF=white?m2PO(.9):m2I(.95);
+  /* 뒤로 넘긴 긴 머리 */
+  if(o.hair==='long')g+=`<path d="M-9.5 -18Q-14 -2 -11 14Q-4 18 0 12Q4 18 11 14Q14 -2 9.5 -18Z" ${hairF}/>`;
+  if(o.hair==='bunf')g+=`<ellipse cx="${-d*6}" cy="-6" rx="5.2" ry="4.4" ${hairF}/><path d="M${-d*6-7} -7l14 2" ${m2L(.9,1,'gold')}/>`;
+  /* 얼굴 */
+  g+=`<path d="M-4 -6L-4.6 1.5L4.6 1.5L4 -6Z" ${m2PO(.8)}/><ellipse cx="0" cy="-15" rx="${o.fat?10.2:9}" ry="11" ${m2PO(1)}/>`;
+  /* 머리털 */
+  if(o.hair!=='bald'&&o.hat!=='cone'&&o.hat!=='cap'){g+=`<path d="M-9.2 -15.5Q-10.6 -27.4 0 -27.6Q10.6 -27.4 9.2 -15.5Q8.4 -19.5 ${m2(5+d)} -21.2Q${m2(d)} -22.6 ${m2(-5+d)} -21.2Q-8.4 -19.5 -9.2 -15.5Z" ${hairF}/>`;}
+  if(!o.hair||o.hair==='top'||o.hair==='long')g+=`<ellipse cx="0" cy="-29.6" rx="3.6" ry="3.2" ${hairF}/><path d="M-6.2 -29.4L6.2 -29.8" ${m2L(1,1,o.pin||'ink')}/>`;
+  if(o.hair==='child')g+=`<circle cx="-6.6" cy="-26.4" r="3.1" ${hairF}/><circle cx="6.6" cy="-26.4" r="3.1" ${hairF}/>`;
+  if(o.hair==='tail')g+=`<path d="M0 -27Q${-d*10-9} -31 ${-d*12-12} -20Q${-d*10-9} -24 0 -24Z" ${hairF}/>`;
+  if(o.hat==='band')g+=`<path d="M-9.1 -20.2Q0 -22.6 9.1 -20.2" ${m2L(2.2,1,o.bandc||'blood')}/><path d="M${-d*9||9} -20.2q${d<0?-7:7} 1 ${d<0?-10:10} 8M${-d*9||9} -20.2q${d<0?-5:5} 4 ${d<0?-6:6} 11" ${m2L(1.1,.9,o.bandc||'blood')}/>`;
+  if(o.hat==='cone')g+=`<path d="M-24 -17Q-6 -27 0 -37Q6 -27 24 -17Q0 -11.5 -24 -17Z" ${m2I(.9)}/><path d="M-24 -17Q0 -11.5 24 -17" ${m2L(.8,.5,'bg')}/><path d="M-15 -19Q0 -15 15 -19" ${m2L(.6,.3,'bg')}/><path d="M-7 -14.5q-1 6 -1.5 10M7 -14.5q1 6 1.5 10" ${m2L(.6,.7)}/>`;
+  if(o.hat==='cap')g+=`<path d="M-9.6 -15.5Q-11.5 -29 0 -30Q11.5 -29 9.6 -15.5Q5 -20.5 0 -20.8Q-5 -20.5 -9.6 -15.5Z" ${m2I(o.capm?.55:.92)}/><path d="M-9.6 -16q-4 8 -2.5 18M9.6 -16q4 8 2.5 18" ${m2L(2.4,o.capm?.55:.92)}/>`;
+  if(o.hat==='wing')g+=`<path d="M-8.6 -20Q-9.5 -31.5 0 -32Q9.5 -31.5 8.6 -20Q0 -22.5 -8.6 -20Z" ${m2I(.95)}/><path d="M-8 -24h-11M8 -24h11" ${m2L(2.2,.95)}/>`;
+  if(o.backv){g+=`<ellipse cx="0" cy="-15" rx="9.2" ry="11.2" ${hairF}/><path d="M-4 -6L-4.6 1.5L4.6 1.5L4 -6Z" ${m2PO(.8)}/><ellipse cx="0" cy="-29.6" rx="3.6" ry="3.2" ${hairF}/><path d="M-6.2 -29.4L6.2 -29.8" ${m2L(1,1,o.pin||'ink')}/>`;return hx?`<g transform="rotate(${hx} 0 -4)">${g}</g>`:g;}
+  if(o.blank)return hx?`<g transform="rotate(${hx} 0 -4)">${g}</g>`:g;
+  /* 눈썹 · 눈 · 코 · 입 */
+  const ex=3.6,ey=-15.2,bx=d*1.8,br=o.brow||(old?'s':'n');
+  const bl=br==='a'?[[-6.4,-19.6],[-1.8,-17.6]]:br==='s'?[[-6.6,-17.8],[-2,-19]]:[[-6.4,-18.8],[-2,-18.6]];
+  g+=`<path d="M${m2(bl[0][0]+bx)} ${bl[0][1]}L${m2(bl[1][0]+bx)} ${bl[1][1]}M${m2(-bl[0][0]+bx)} ${bl[0][1]}L${m2(-bl[1][0]+bx)} ${bl[1][1]}" ${m2L(old?1:1.3,white?.55:1)}/>`;
+  const eye=(sx,kind)=>kind==='c'?`<path d="M${m2(sx-2)} ${ey}q2 -2 4 0" ${m2L(.9)}/>`:kind==='w'?`<circle cx="${m2(sx)}" cy="${ey}" r="2" ${m2PO(.8)}/><circle cx="${m2(sx)}" cy="${ey}" r=".9" ${m2I()}/>`:kind==='x'?'':`<path d="M${m2(sx-1.9)} ${ey}q1.9 -1.5 3.8 0" ${m2L(.8)}/><circle cx="${m2(sx+d*.5)}" cy="${m2(ey+.1)}" r=".95" ${m2I()}/>`;
+  const ek=o.eye||'n';g+=eye(-ex+bx,ek==='patchL'?'x':ek)+eye(ex+bx,ek==='patchR'?'x':ek);
+  if(ek==='patchL'||ek==='patchR'){const px=(ek==='patchL'?-ex:ex)+bx;g+=`<path d="M-9 -22.5L${m2(px)} ${ey}L9 -9.5" ${m2L(.9,.95)}/><ellipse cx="${m2(px)}" cy="${ey}" rx="3" ry="2.5" ${m2I(.95)}/>`;}
+  g+=`<path d="M${m2(bx+d*.8)} -14.4l${d<0?.9:-.9} 3.4l${d<0?-1.5:1.5} .3" ${m2L(.75,.85)}/>`;
+  const my=-8.4,mo=o.mouth||'n';
+  g+=mo==='s'?`<path d="M${m2(bx-2.6)} ${my-.4}q2.6 2.2 5.2 0" ${m2L(.8)}/>`:mo==='o'?`<ellipse cx="${m2(bx)}" cy="${my}" rx="1.7" ry="1.3" ${m2I(.9)}/>`:mo==='d'?`<path d="M${m2(bx-2.4)} ${my+.5}q2.4 -1.6 4.8 0" ${m2L(.8)}/>`:`<path d="M${m2(bx-2)} ${my}h4" ${m2L(.8)}/>`;
+  if(old)g+=`<path d="M-4.6 -21.8h3.4M1.4 -22h3.2M-7 -11.6q1.2 1.4 1 3M7 -11.6q-1.2 1.4 -1 3" ${m2L(.5,.55)}/>`;
+  if(o.pock)g+=[[-5,-12],[-3.4,-10],[4.6,-12.6],[5.4,-10.2],[-6,-9.4],[3,-9.6]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".45" ${m2I(.6)}/>`).join('');
+  if(o.scar)g+=`<path d="M3.2 -19.5L6.6 -10.5" ${m2L(.7,.8,'blood')}/>`;
+  /* 수염 */
+  const bf=white?m2PO(.8):m2I(.92),b=o.beard;
+  if(b==='stub')g+=`<path d="M-6.5 -8.5Q0 -2.4 6.5 -8.5Q0 -5.4 -6.5 -8.5Z" ${m2I(.3)}/>`;
+  if(b==='goat')g+=`<path d="M${m2(bx-2.2)} -6.8Q${m2(bx)} 3.6 ${m2(bx+2.2)} -6.8Q${m2(bx)} -5.4 ${m2(bx-2.2)} -6.8Z" ${bf}/><path d="M${m2(bx-4.6)} -9.6q2 -1.2 4 -.4M${m2(bx+4.6)} -9.6q-2 -1.2 -4 -.4" ${m2L(.9,white?.6:1)}/>`;
+  if(b==='full')g+=`<path d="M-8.4 -11Q-8.6 0 0 4.5Q8.6 0 8.4 -11Q5 -5.4 0 -5.6Q-5 -5.4 -8.4 -11Z" ${bf}/><path d="M${m2(bx-4.8)} -9.8q2.3 -1.4 4.4 -.3M${m2(bx+4.8)} -9.8q-2.3 -1.4 -4.4 -.3" ${m2L(1,white?.6:1)}/>`;
+  if(b==='long')g+=`<path d="M-6.8 -9Q-7.4 6 -3.4 17Q-1 22.5 0 26Q1 22.5 3.4 17Q7.4 6 6.8 -9Q3.6 -5.2 0 -5.4Q-3.6 -5.2 -6.8 -9Z" ${bf}/><path d="M-2.4 0Q-2.6 10 -1 18M2.2 -1Q2.6 9 1.2 17" ${m2L(.5,.5,white?'ink':'bg')}/><path d="M${m2(bx-5)} -9.8q2.4 -1.5 4.6 -.3M${m2(bx+5)} -9.8q-2.4 -1.5 -4.6 -.3" ${m2L(1,white?.6:1)}/>`;
+  if(b==='red')g+=`<path d="M-8.4 -11Q-8.6 0 0 5.5Q8.6 0 8.4 -11Q5 -5.4 0 -5.6Q-5 -5.4 -8.4 -11Z" ${m2C('blood',.85)}/>`;
+  return hx?`<g transform="rotate(${hx} 0 -4)">${g}</g>`:g;}
+function m2Man(id,o){o=o||{};const tone=o.tone||'d',sc=o.sc||1,P=M2POSE[o.pose||'hang'],fat=o.fat?1.22:o.thin?.9:1,ch=o.child;
+  const bw=21*fat,wst=15*fat,hemY=o.sit?86:160;
+  /* 덩어리의 빛: d 짙은 먹, m 엷은 먹, l 흰 옷(종이빛에 먹선), g 금빛 */
+  const massO=tone==='m'?.6:tone==='l'?1:tone==='g'?.66:.94,massF=tone==='l'?'bg':tone==='g'?'gold':'ink';
+  const lineC=tone==='l'?'ink':'bg',lineO=tone==='l'?.5:tone==='g'?.6:.42;
+  let body;
+  if(o.sit)body=`M-7.5 -1Q-${m2(bw*.8)} 1 -${m2(bw+1)} 7L-${m2(bw-3)} 26Q-${m2(wst+2)} 40 -${m2(wst+3)} 50Q-${m2(wst+26)} 56 -${m2(wst+31)} 74Q-${m2(wst+24)} ${hemY} 0 ${hemY}Q${m2(wst+24)} ${hemY} ${m2(wst+31)} 74Q${m2(wst+26)} 56 ${m2(wst+3)} 50Q${m2(wst+2)} 40 ${m2(bw-3)} 26L${m2(bw+1)} 7Q${m2(bw*.8)} 1 7.5 -1Z`;
+  else body=`M-7.5 -1Q-${m2(bw*.8)} 1 -${m2(bw+1)} 7L-${m2(bw-3)} 26Q-${m2(wst+.5)} 40 -${m2(wst)} 52Q-${m2(wst+6)} 100 -${m2(wst+14)} ${hemY}L${m2(wst+14)} ${hemY}Q${m2(wst+6)} 100 ${m2(wst)} 52Q${m2(wst+.5)} 40 ${m2(bw-3)} 26L${m2(bw+1)} 7Q${m2(bw*.8)} 1 7.5 -1Z`;
+  const fx=p=>[[p[0][0]*fat,p[0][1]],[p[1][0]*(fat>1?1.12:1),p[1][1]],p[2]];
+  const hideL=(P.hide&1)||o.hideL,hideR=(P.hide&2)||o.hideR;
+  let SL=m2Sleeve(fx(P.L),tone,hideL);const SR=m2Sleeve(fx(P.R),tone,hideR);if(o.noL)SL={d:'M-21 7L-15 9L-13 30L-17 52L-21 50Q-25 30 -21 7Z',fold:'M-18 12L-18 48',hand:''};
+  const stroke=tone==='l'||tone==='g'?`;stroke:var(--ink);stroke-width:1.15;stroke-linejoin:round`:'';
+  const mass=(d)=>`<path d="${d}" style="fill:var(--${massF})${stroke}"/>`;
+  let g='';
+  if(o.behind)g+=o.behind;
+  if(o.bare){/* 웃통을 벗었다: 몸은 종이빛, 바지만 먹 */
+    g+=`<path d="M-14.5 50Q-20 100 -28 ${hemY}L28 ${hemY}Q20 100 14.5 50Z" ${m2I(.92)}/><path d="M-7.5 -1Q-18 1 -22 8Q-26 30 -24 44Q-19 47 -16 40L-14.5 52L14.5 52L16 40Q19 47 24 44Q26 30 22 8Q18 1 7.5 -1Z" ${m2PO(1.1)}/><path d="M-12 21q6 4 12 0q6 4 12 0M0 23v25M-9 35q4 2 8 0M1 35q4 2 8 0M-16 12q-2 12 0 26M16 12q2 12 0 26" ${m2L(.6,.5)}/><path d="M-15 50Q0 55 15 50L15 56Q0 61 -15 56Z" ${m2C(o.sash||'blood',.9)}/>`;
+  }else{
+    /* 덩어리: 몸과 두 소매 */
+    const parts=P.under?[SL.d,SR.d,body]:[body,SL.d,SR.d];
+    g+=`<g opacity="${massO}">${parts.map(mass).join('')}</g>`;
+    if(tone==='d'||tone==='m')g+=`<path d="${P.under?'':SL.d+SR.d}" ${m2L(.7,.34,'bg')}/>`;
+    g+=`<path d="${SL.fold}${SR.fold}" ${m2L(.8,lineO,lineC)}/>`;
+    /* 깃과 속옷 */
+    if(o.backv)g+=`<path d="M-7 -1Q0 3 7 -1" ${m2L(1.4,.8,lineC)}/><path d="M0 4Q-1 30 0 50" ${m2L(.8,lineO,lineC)}/>`;else g+=tone==='l'?`<path d="M-6.5 -1L0 14L6.5 -1" ${m2L(1,.7)}/><path d="M0 14Q-5 34 -${m2(wst-5)} 51" ${m2L(.8,.6)}/>`
+      :`<path d="M-6.2 -1L0 13L6.2 -1Z" ${m2P(.94)}/><path d="M-7 -1.4L0 14.5L7 -1.4" ${m2L(1.5,.95,'bg')}/><path d="M0 14.5Q-5 34 -${m2(wst-5)} 51" ${m2L(1,.7,'bg')}/>`;
+    /* 옷 주름 */
+    if(!o.sit)g+=`<path d="M-5 60Q-8 104 -14 156M6 60Q9 106 13 156M${m2(wst-2)} 62Q${m2(wst+3)} 104 ${m2(wst+8)} 152" ${m2L(.9,lineO,lineC)}/>`;
+    else g+=`<path d="M-${m2(wst+2)} 54Q-10 66 -${m2(wst+20)} 76M${m2(wst+2)} 54Q10 66 ${m2(wst+20)} 76M-4 58Q0 70 6 82" ${m2L(.9,lineO,lineC)}/>`;
+    /* 허리띠 */
+    const sc_=o.sash||(tone==='l'?'ink':'bg');
+    g+=`<path d="M-${m2(wst+.6)} 50Q0 54.5 ${m2(wst+.6)} 50L${m2(wst+.3)} 55.6Q0 60 -${m2(wst+.3)} 55.6Z" ${sc_==='ink'?m2I(.88):m2C(sc_,sc_==='bg'?.92:.95)}/>`;
+    if(!o.noknot)g+=`<path d="M-4 56q-3 9 -6 17M-2.4 56.5q0 9 -1 19" ${m2L(1.7,.9,sc_)}/>`;
+    if(o.apron)g+=`<path d="M-9 14L9 14L${m2(wst+4)} ${o.sit?80:150}L-${m2(wst+4)} ${o.sit?80:150}Z" ${m2I(.96)}/><path d="M-9 14L-5 0M9 14L5 0" ${m2L(1.4,.95)}/><path d="M-9 14L9 14" ${m2L(.7,.5,'bg')}/><path d="M-${m2(wst+.6)} 52Q0 56.5 ${m2(wst+.6)} 52" ${m2L(1.3,.6,'bg')}/>`;
+    if(o.vest)g+=`<path d="M-${m2(bw-1)} 6L-6 0L-3 50L-${m2(wst)} 51Q-${m2(wst+1)} 38 -${m2(bw-4)} 25ZM${m2(bw-1)} 6L6 0L3 50L${m2(wst)} 51Q${m2(wst+1)} 38 ${m2(bw-4)} 25Z" ${m2I(.97)}/><path d="M-3 4L-3 50M3 4L3 50" ${m2L(.7,.45,'bg')}/>`;
+    if(o.patch)g+=`<path d="M-11 26h7v7h-7ZM5 66h8v7h-8ZM-13 92h7v8h-7ZM8 110h7v7h-7Z" ${m2I(.34)}/><path d="M-11 26h7v7h-7ZM5 66h8v7h-8ZM-13 92h7v8h-7ZM8 110h7v7h-7Z" ${m2L(.5,.7,lineC,'stroke-dasharray:1.4 1.2')}/>`;
+    if(o.plum)g+=[[-11,24],[9,70],[-6,104],[12,112]].map(([a,b])=>[0,72,144,216,288].map(t=>`<circle cx="${m2(a+Math.cos(t/57.3)*2.1)}" cy="${m2(b+Math.sin(t/57.3)*2.1)}" r="1.25" ${m2C('blood',.95)}/>`).join('')).join('');
+    if(o.eyes)g+=[[-9,26,0],[8,34,1],[-4,72,1],[10,84,0],[-12,104,0],[4,118,1],[13,58,0],[-7,134,1]].map(([a,b,c])=>`<path d="M${a-4} ${b}Q${a} ${b-3.4} ${a+4} ${b}Q${a} ${b+3.4} ${a-4} ${b}Z" ${c?m2PO(.7):m2L(.8,.9)}/>${c?`<circle cx="${a}" cy="${b}" r="1.3" ${m2I()}/>`:''}`).join('');
+  }
+  if(o.mid)g+=o.mid;
+  /* 머리는 목 밑을 축으로 조금 키운다 */
+  g+=`<g transform="scale(${ch?1.34:1.16})">${m2Head(o)}</g>`;
+  if(o.front)g+=o.front;
+  g+=SL.hand+SR.hand;
+  const k=ch?.72:1;
+  return `<g transform="translate(${m2(o.x)} ${m2(o.y==null?(o.sit?90:66):o.y)}) scale(${o.flip?-sc*k:sc*k} ${sc*k})" filter="url(#${id}e)">${g}</g>`;}
+
+/* ── 손에 든 것 · 몸에 지닌 것 (사람 좌표) ── */
+const M2PROP={
+ /* 허리에 찬 검: 손잡이가 앞, 집은 뒤로 비스듬히 */
+ sword:(x,y)=>`<g transform="translate(${x||-15} ${y||50}) rotate(${x>0?-28:28})"><path d="M0 0L0 58" ${m2L(4.6,.95)}/><path d="M-1 4L-1 56" ${m2L(.7,.4,'bg')}/><path d="M-5 0h10" ${m2L(2.4,1,'gold')}/><path d="M0 -1.5L0 -15" ${m2L(3,.95)}/><path d="M-1.5 -4l3 -2M-1.5 -8l3 -2M-1.5 -12l3 -2" ${m2L(.6,.6,'bg')}/><path d="M0 -15q-5 -3 -6 4q-1 6 2 10" ${m2L(1.1,.95,'blood')}/></g>`,
+ /* 허리에 찬 도: 휘고 넓다 */
+ saber:(x,y)=>`<g transform="translate(${x||-15} ${y||50}) rotate(${x>0?-30:30})"><path d="M-2.6 0Q-5 30 4 60Q8 30 3 0Z" ${m2I(.95)}/><path d="M0 4Q-1 30 4 54" ${m2L(.7,.4,'bg')}/><path d="M-5.5 0h11" ${m2L(2.6,1,'gold')}/><path d="M0 -1.5L-1 -15" ${m2L(3.2,.95)}/><circle cx="-1.2" cy="-17" r="2.4" ${m2L(1.1,.95)}/></g>`,
+ /* 세워 든 창 */
+ spear:(x,y)=>`<path d="M${x} ${y-96}L${x} ${y+90}" ${m2L(2.1,.95)}/><path d="M${x} ${y-120}L${x-3.6} ${y-102}L${x} ${y-96}L${x+3.6} ${y-102}Z" ${m2IO(.25,1)}/><path d="M${x} ${y-118}L${x} ${y-98}" ${m2L(.6,.8)}/><path d="M${x} ${y-95}q-7 3 -8 13M${x} ${y-95}q-3 6 -2 15M${x} ${y-95}q4 5 6 12" ${m2L(1.3,.9,'blood')}/>`,
+ staff:(x,y)=>`<path d="M${x} ${y-58}Q${x+1.5} ${y+10} ${x-1} ${y+96}" ${m2L(2.6,.9)}/><path d="M${x-2} ${y-58}q2 -3 5 -1" ${m2L(1.6,.9)}/>`,
+ cane:(x,y)=>`<path d="M${x} ${y-8}Q${x+1.5} ${y+30} ${x-1} ${y+96}" ${m2L(2.4,.9)}/><path d="M${x} ${y-8}q-6 -3 -9 2" ${m2L(2.4,.9)}/>`,
+ broom:(x,y)=>`<path d="M${x} ${y-40}L${x+8} ${y+62}" ${m2L(2.2,.9)}/><path d="M${x+8} ${y+62}l-10 24M${x+8} ${y+62}l-5 27M${x+8} ${y+62}l1 28M${x+8} ${y+62}l7 26M${x+8} ${y+62}l12 22" ${m2L(1.5,.8)}/><path d="M${x+4} ${y+64}l9 -1" ${m2L(2.2,.9,'gold')}/>`,
+ woodsword:(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a||-20})"><path d="M0 4L0 -46" ${m2L(2.6,.85)}/><path d="M-3.4 -2h6.8" ${m2L(1.6,.85)}/></g>`,
+ fan:(x,y)=>`<path d="M${x} ${y}l-9 -17l5 -3.4l5 -1l5 1Z" ${m2PO(.8)}/><path d="M${x} ${y}l-5 -19.6M${x} ${y}l0 -21M${x} ${y}l5 -20" ${m2L(.5,.7)}/>`,
+ book:(x,y)=>`<path d="M${x-8} ${y-6}h16v12h-16Z" ${m2PO(.9)}/><path d="M${x-8} ${y-6}v12" ${m2L(2,.95)}/><path d="M${x-3} ${y-3}v6" ${m2L(.7,.6)}/>`,
+ ledger:(x,y)=>`<path d="M${x-12} ${y-5}Q${x-6} ${y-8} ${x} ${y-5}Q${x+6} ${y-8} ${x+12} ${y-5}v10Q${x+6} ${y+2} ${x} ${y+5}Q${x-6} ${y+2} ${x-12} ${y+5}Z" ${m2PO(.9)}/><path d="M${x} ${y-5}v10M${x-9} ${y-3}q3 -1.4 6 0M${x-9} ${y}q3 -1.4 6 0M${x+3} ${y-3}q3 -1.4 6 0M${x+3} ${y}q3 -1.4 6 0" ${m2L(.5,.7)}/>`,
+ abacus:(x,y)=>`<path d="M${x-12} ${y-6}h24v12h-24Z" ${m2PO(1.1)}/><path d="M${x-12} ${y-2}h24" ${m2L(.8,.9)}/>${[-8,-4,0,4,8].map(i=>`<path d="M${x+i} ${y-6}v12" ${m2L(.4,.6)}/><circle cx="${x+i}" cy="${y-4}" r="1.1" ${m2I()}/><circle cx="${x+i}" cy="${y+1.2}" r="1.1" ${m2I()}/><circle cx="${x+i}" cy="${y+3.8}" r="1.1" ${m2I()}/>`).join('')}`,
+ brush:(x,y)=>`<path d="M${x} ${y}l4 -20" ${m2L(1.3,.9)}/><path d="M${x} ${y}l-1.6 5l2.6 -4Z" ${m2IO(.95,.6)}/>`,
+ bell:(x,y)=>`<path d="M${x} ${y}v-7" ${m2L(1.4,.9)}/><path d="M${x-5} ${y+8}Q${x-5} ${y} ${x} ${y}Q${x+5} ${y} ${x+5} ${y+8}Z" ${m2C('gold',.9)}/><path d="M${x-5} ${y+8}Q${x-5} ${y} ${x} ${y}Q${x+5} ${y} ${x+5} ${y+8}Z" ${m2L(.8,.9)}/><circle cx="${x}" cy="${y+9.6}" r="1.2" ${m2I()}/><path d="M${x-10} ${y+2}q-3 3 -2 7M${x+10} ${y+2}q3 3 2 7" ${m2L(.6,.5)}/>`,
+ gong:(x,y)=>`<circle cx="${x}" cy="${y}" r="10" ${m2C('gold',.85)}/><circle cx="${x}" cy="${y}" r="10" ${m2L(1.1,.9)}/><circle cx="${x}" cy="${y}" r="5" ${m2L(.6,.6)}/><path d="M${x} ${y-10}v-6" ${m2L(1,.9)}/>`,
+ bowl:(x,y)=>`<path d="M${x-8} ${y-3}Q${x-7} ${y+5} ${x} ${y+5}Q${x+7} ${y+5} ${x+8} ${y-3}Z" ${m2PO(.9)}/><ellipse cx="${x}" cy="${y-3}" rx="8" ry="2" ${m2PO(.8)}/>`,
+ cup:(x,y)=>`<path d="M${x-3.4} ${y-3}Q${x-3} ${y+3} ${x} ${y+3}Q${x+3} ${y+3} ${x+3.4} ${y-3}Z" ${m2PO(.8)}/>`,
+ shell:(x,y)=>`<path d="M${x-6} ${y}Q${x} ${y-8} ${x+6} ${y}Q${x} ${y+4} ${x-6} ${y}Z" ${m2PO(.8)}/><ellipse cx="${x}" cy="${y-.6}" rx="3.4" ry="1.7" ${m2C('blood',.95)}/>`,
+ pipe:(x,y)=>`<path d="M${x} ${y}L${x+24} ${y-9}" ${m2L(1.3,.9)}/><path d="M${x+24} ${y-9}l2 -3.6" ${m2L(2.6,.9)}/><path d="M${x+27} ${y-14}q-2 -5 2 -9q4 -4 0 -9" ${m2L(.9,.3)}/>`,
+ axe:(x,y)=>`<path d="M${x} ${y+30}L${x+6} ${y-36}" ${m2L(2.6,.9)}/><path d="M${x+5} ${y-34}q14 -6 16 6q-2 12 -17 8Z" ${m2IO(.3,1.1)}/>`,
+ club:(x,y)=>`<path d="M${x} ${y+6}L${x+5} ${y-40}" ${m2L(4.4,.9)}/><path d="M${x+4} ${y-30}L${x+5} ${y-40}" ${m2L(6,.9)}/>`,
+ hammer:(x,y)=>`<path d="M${x} ${y+8}L${x+3} ${y-24}" ${m2L(2.4,.9)}/><path d="M${x-6} ${y-32}h18v9h-18Z" ${m2IO(.92,1)}/>`,
+ tongs:(x,y)=>`<path d="M${x} ${y}L${x-4} ${y+34}M${x+3} ${y}L${x+1} ${y+34}" ${m2L(1.5,.9)}/><circle cx="${x-1}" cy="${y+12}" r="1.4" ${m2I()}/>`,
+ sickle:(x,y)=>`<path d="M${x} ${y+6}L${x+2} ${y-14}" ${m2L(2,.9)}/><path d="M${x+2} ${y-14}q12 -8 18 4q-8 -6 -17 0" ${m2IO(.3,1)}/>`,
+ lid:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="16" ${m2IO(.88,1)}/><ellipse cx="${x}" cy="${y}" rx="9" ry="10" ${m2L(.6,.35,'bg')}/><circle cx="${x}" cy="${y}" r="2.6" ${m2PO(.8)}/>`,
+ basket:(x,y)=>`<path d="M${x-16} ${y-6}Q${x-14} ${y+12} ${x} ${y+12}Q${x+14} ${y+12} ${x+16} ${y-6}Z" ${m2PO(1)}/><path d="M${x-14} ${y}Q${x} ${y+5} ${x+14} ${y}M${x-11} ${y+6}Q${x} ${y+10} ${x+11} ${y+6}M${x-8} ${y-5}l3 16M${x} ${y-4}v16M${x+8} ${y-5}l-3 16" ${m2L(.5,.6)}/><path d="M${x-12} ${y-6}q2 -7 5 -2q1 -9 5 -1q2 -8 5 0q3 -6 5 2q3 -4 5 1" ${m2L(1.2,.8)}/><ellipse cx="${x}" cy="${y-6}" rx="16" ry="2.6" ${m2L(1,.9)}/>`,
+ jar:(x,y)=>`<path d="M${x-5} ${y-12}h10l-1 4q9 5 7 15q-2 7 -11 7q-9 0 -11 -7q-2 -10 7 -15Z" ${m2IO(.9,1)}/><path d="M${x-5} ${y-12}h10" ${m2L(2,.95)}/><path d="M${x-5} ${y+2}h10v7h-10Z" ${m2C('blood',.9)}/>`,
+ /* 등에 진 지게와 쌀가마 */
+ jige:()=>`<path d="M-26 -8L-30 110M26 -8L30 110M-28 30h56M-29 70h58" ${m2L(2.6,.85)}/><path d="M-36 -34Q-38 -8 -30 -4L30 -4Q38 -8 36 -34Q0 -42 -36 -34Z" ${m2PO(1.2)}/><path d="M-37 -62Q-39 -38 -31 -34L31 -34Q39 -38 37 -62Q0 -70 -37 -62Z" ${m2PO(1.2)}/><path d="M-24 -37v30M0 -38v32M24 -37v30M-24 -66v30M0 -67v32M24 -66v30" ${m2L(.6,.55)}/>`,
+ /* 등에 진 봇짐 */
+ pack:()=>`<path d="M-22 4Q-30 20 -22 40Q0 48 22 40Q30 20 22 4Q0 -6 -22 4Z" ${m2I(.5)}/><path d="M-16 0L14 44M16 0L-14 44" ${m2L(1.2,.7)}/>`,
+ mangtae:()=>`<path d="M-24 6Q-30 30 -20 52Q0 58 20 52Q30 30 24 6Z" ${m2PO(1.1)}/><path d="M-22 16Q0 22 22 16M-23 30Q0 36 23 30M-20 44Q0 50 20 44M-12 6l-2 46M0 7v46M12 6l2 46" ${m2L(.5,.6)}/><path d="M-8 4l-4 -12M2 4l1 -14M10 4l6 -10" ${m2L(1.8,.9)}/>`,
+ bow:()=>`<path d="M-30 -30Q-8 20 -34 86" ${m2L(2,.9)}/><path d="M-30 -30L-34 86" ${m2L(.5,.8)}/>`
+};
+
+/* ── 짐승 · 영물 ──  발밑 가운데가 (0,0), 왼쪽을 본다 */
+const m2G=(id,x,y,sc,flip,inner,f)=>`<g transform="translate(${m2(x)} ${m2(y)}) scale(${flip?-sc:sc} ${sc})" filter="url(#${id}${f||'e'})">${inner}</g>`;
+function m2Tails(n,fill){let t='';const B=[24,-10];for(let i=0;i<n;i++){const a=(-104+i*14.5)/57.3,L=58+((i*37)%17),tx=B[0]+Math.cos(a)*L,ty=B[1]+Math.sin(a)*L,nx=-Math.sin(a),ny=Math.cos(a),mx=B[0]+Math.cos(a)*L*.55,my=B[1]+Math.sin(a)*L*.55;
+  const d=`M${B[0]} ${B[1]}Q${m2(mx+nx*13)} ${m2(my+ny*13)} ${m2(tx)} ${m2(ty)}Q${m2(mx-nx*9)} ${m2(my-ny*9)} ${B[0]} ${B[1]}Z`;
+  t+=fill?`<path d="${d}" ${fill}/>`:`<path d="${d}" ${m2PO(1)}/><path d="M${m2(tx)} ${m2(ty)}Q${m2(mx+nx*3)} ${m2(my+ny*3)} ${m2(B[0]+Math.cos(a)*L*.3)} ${m2(B[1]+Math.sin(a)*L*.3)}" ${m2L(.5,.4)}/>`;}return t;}
+function m2Fox(id,x,y,sc,flip){const g=m2Tails(9)+
+ `<path d="M-24 0C-27 -26 -25 -50 -15 -62C2 -66 30 -40 30 0Z" ${m2PO(1.2)}/><path d="M-10 0Q-12 -22 -9 -38M4 0Q2 -24 20 -30" ${m2L(.8,.6)}/><path d="M-24 0h10M-2 0h14" ${m2L(1.4,.9)}/>`+
+ `<path d="M-42 -70Q-34 -82 -24 -86L-23 -101L-15 -89L-8 -102L-4 -86Q4 -77 -2 -66Q-12 -58 -26 -64Q-34 -66 -42 -70Z" ${m2PO(1.2)}/><circle cx="-41.5" cy="-70.2" r="1.7" ${m2I()}/><path d="M-28 -78q4 -3.4 8 -.6" ${m2L(1.2)}/><path d="M-22 -97l2 7M-8 -98l1 8" ${m2L(.6,.5)}/><path d="M-40 -68q6 3 12 1" ${m2L(.6,.6)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Weasel(id,x,y,sc,flip){const g=
+ `<path d="M8 -6Q30 -2 40 -28Q36 -8 18 4Q10 4 8 -6Z" ${m2I(.6)}/>`+
+ `<path d="M-7 0Q-12 -22 -9 -42Q-9 -56 -5 -63L6 -63Q11 -44 9 -22Q9 -8 11 0Z" ${m2I(.62)}/>`+
+ `<path d="M-6 -4Q-9 -24 -7 -42Q-6 -54 -3 -60Q1 -44 0 -22Q0 -10 1 -2Z" ${m2P(.9)}/>`+
+ `<path d="M-8 -44q-7 2 -9 8M6 -44q5 3 5 9" ${m2L(2.2,.62)}/><path d="M-7 0h-5M11 0h5" ${m2L(2,.7)}/>`+
+ `<path d="M-15 -70Q-8 -78 2 -77Q9 -74 8 -66Q4 -60 -5 -62Q-11 -64 -15 -70Z" ${m2I(.62)}/><circle cx="4" cy="-76" r="2.6" ${m2I(.62)}/><circle cx="-14.6" cy="-69.8" r="1.2" ${m2I()}/><circle cx="-6" cy="-71" r="1.1" ${m2I()}/><path d="M-13 -68l-7 -1M-13 -67l-6 3" ${m2L(.4,.6)}/>`+
+ `<ellipse cx="-2" cy="-78" rx="19" ry="4.2" ${m2I(.95)}/><path d="M-10 -79L-8 -93L5 -93L7 -79Z" ${m2I(.95)}/><path d="M-10 -80Q-2 -77 7 -80" ${m2L(.6,.4,'bg')}/><path d="M-9 -75q-2 7 0 12M5 -75q3 6 2 11" ${m2L(.5,.7)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Carp(id,x,y,sc,flip){const d='M-28 0Q-10 -15 14 -6Q22 -3 32 -13Q29 0 32 13Q22 3 14 6Q-10 15 -28 0Z';const g=`<path d="${d}" ${m2C('blood',.88)}/><path d="${d}" ${m2L(.9,.9)}/><path d="M-8 -11q6 -8 14 -3M-6 11q4 6 10 2" ${m2L(.9,.8)}/><circle cx="-20" cy="-2" r="1.6" ${m2P()}/><circle cx="-20" cy="-2" r=".75" ${m2I()}/><path d="M-27 1q-5 3 -6 8M-26 -1q-6 0 -8 -4" ${m2L(.5,.7)}/>${[-12,-5,2,9].map(a=>`<path d="M${a} -7q4 7 0 14" ${m2L(.5,.5,'bg')}/>`).join('')}`;return m2G(id,x,y,sc,flip,g);}
+function m2Rooster(id,x,y,sc,flip){const g=
+ [[40,-64],[48,-52],[50,-40],[46,-28]].map((p,i)=>`<path d="M16 -30Q${p[0]-10} ${p[1]-14} ${p[0]} ${p[1]}Q${p[0]-14} ${p[1]+2} 18 -22Z" ${m2I(i%2?.6:.92)}/>`).join('')+
+ `<path d="M-12 -30Q-22 -42 -17 -58Q-14 -66 -8 -62Q-4 -48 6 -40Q24 -38 24 -24Q20 -12 4 -12Q-8 -14 -12 -30Z" ${m2I(.92)}/>`+
+ `<path d="M-6 -36Q6 -30 18 -34M-4 -26Q6 -20 16 -24" ${m2L(.7,.4,'bg')}/>`+
+ `<path d="M-17 -63q-1 -7 3 -6q0 -6 4 -3q3 -4 4 2q2 5 -3 8Z" ${m2C('blood',.95)}/><path d="M-18 -55q-3 6 0 9q3 -3 2 -8Z" ${m2C('blood',.95)}/>`+
+ `<path d="M-18 -59l-8 2l8 2Z" ${m2C('gold',.95)}/><circle cx="-13.4" cy="-59.4" r="1" ${m2P()}/>`+
+ `<path d="M0 -13L-2 0M10 -13L12 0M-2 0l-6 1M-2 0l4 2M12 0l-5 2M12 0l5 1" ${m2L(1.3,.9,'gold')}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Tiger(id,x,y,sc,flip){const g=
+ `<path d="M36 -8Q54 -4 44 7Q20 13 -2 7" ${m2L(9,.9)}/><path d="M36 -8Q54 -4 44 7Q20 13 -2 7" ${m2L(7,1,'bg')}/>`+[[45,1],[34,9],[22,10],[10,9]].map(p=>`<path d="M${p[0]} ${p[1]-4}l2 8" ${m2L(2.2,.9)}/>`).join('')+
+ `<path d="M-32 0C-36 -34 -32 -70 -12 -80C18 -78 44 -44 42 0Z" ${m2PO(1.4)}/>`+
+ `<path d="M-14 0Q-16 -26 -12 -44M6 0Q4 -26 26 -34" ${m2L(.9,.6)}/>`+
+ [[10,-70,8],[20,-60,10],[28,-48,11],[34,-34,10],[38,-20,8],[18,-22,7],[24,-10,6]].map(([a,b,l])=>`<path d="M${a} ${b}q${-l*.5} ${l*.3} ${-l} ${l*1.1}" ${m2L(2.6,.92)}/>`).join('')+
+ [[-28,-30],[-29,-44],[-27,-58]].map(([a,b])=>`<path d="M${a} ${b}q5 1 8 5" ${m2L(2.2,.92)}/>`).join('')+
+ `<path d="M-32 0h12M-8 0h14" ${m2L(1.6,.9)}/>`+
+ `<circle cx="-34" cy="-107" r="5.4" ${m2PO(1.2)}/><circle cx="-8" cy="-109" r="5.4" ${m2PO(1.2)}/>`+
+ `<path d="M-41 -94Q-43 -110 -22 -112Q-1 -112 -1 -94Q-1 -80 -12 -76Q-22 -72 -32 -76Q-41 -82 -41 -94Z" ${m2PO(1.4)}/>`+
+ `<path d="M-27 -108.5h10M-28.5 -105h13M-27 -101.6h10M-22 -110v9M-40 -92h6M-40 -87l6 -1M-2 -92h-6M-2 -87l-6 -1M-36 -104l4 3M-8 -105l-4 3" ${m2L(2,.92)}/>`+
+ `<path d="M-34 -96q3.6 -3 7.2 0q-3.6 2.6 -7.2 0ZM-17 -96q3.6 -3 7.2 0q-3.6 2.6 -7.2 0Z" ${m2PO(.8)}/><circle cx="-30.4" cy="-96" r="1.4" ${m2I()}/><circle cx="-13.4" cy="-96" r="1.4" ${m2I()}/><path d="M-35 -100q4 -3 8 -1M-18 -101q4 -2 8 1" ${m2L(.9,.8)}/>`+
+ `<path d="M-24.4 -90l4.8 0l-2.4 3Z" ${m2I()}/><path d="M-22 -87v3.4M-28 -83h12" ${m2L(.9,.85)}/><path d="M-34 -86l-10 -2M-34 -84l-10 2M-10 -86l10 -2M-10 -84l10 2" ${m2L(.4,.6)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+/* 금빛 지네: 마디마다 눈. 점들을 따라 마디를 늘어놓는다 */
+function m2Centi(id,fn,n){let g='';const P=[];for(let i=0;i<=n;i++)P.push(fn(i/n));
+ for(let i=0;i<n;i++){const p=P[i],q=P[i+1],a=Math.atan2(q[1]-p[1],q[0]-p[0])*57.3,r=5+3.4*Math.sin(Math.PI*Math.min(1,(i+2)/n*1.2));
+  g+=`<g transform="translate(${m2(p[0])} ${m2(p[1])}) rotate(${m2(a)})"><path d="M0 ${m2(-r)}l-3 ${m2(-r*.9)}l-3 -1M0 ${m2(r)}l-3 ${m2(r*.9)}l-3 1" ${m2L(.9,.85)}/><ellipse cx="0" cy="0" rx="${m2(r*1.1)}" ry="${m2(r)}" ${m2C('gold',.9)}/><ellipse cx="0" cy="0" rx="${m2(r*1.1)}" ry="${m2(r)}" ${m2L(.9,.9)}/><path d="M${m2(-r*.6)} 0Q0 ${m2(-r*.55)} ${m2(r*.6)} 0Q0 ${m2(r*.55)} ${m2(-r*.6)} 0Z" ${m2PO(.6)}/><circle cx="0" cy="0" r="${m2(r*.26)}" ${m2I()}/></g>`;}
+ const h=P[n],h0=P[n-1],a=Math.atan2(h[1]-h0[1],h[0]-h0[0])*57.3;
+ g+=`<g transform="translate(${m2(h[0])} ${m2(h[1])}) rotate(${m2(a)})"><path d="M5 -3q10 -8 18 -4M5 3q10 8 18 4" ${m2L(.9,.9)}/><path d="M6 -2l6 0l-3 3M6 2l6 0l-3 -3" ${m2L(1.4,.9,'blood')}/><ellipse cx="0" cy="0" rx="8" ry="6.6" ${m2C('gold',.95)}/><ellipse cx="0" cy="0" rx="8" ry="6.6" ${m2L(1,.9)}/><circle cx="2.4" cy="-2.6" r="1.5" ${m2I()}/><circle cx="2.4" cy="2.6" r="1.5" ${m2I()}/></g>`;
+ return `<g filter="url(#${id}e)">${g}</g>`;}
+function m2Haetae(id,x,y,sc,flip){const g=
+ `<path d="M-42 0L-38 -16L38 -16L42 0Z" ${m2I(.42)}/><path d="M-38 -16L38 -16" ${m2L(.8,.5,'bg')}/>`+
+ `<path d="M28 -22q12 -4 10 -18q-2 -8 -8 -6q6 4 2 12q-4 6 -8 4" ${m2I(.6)}/>`+
+ `<path d="M-26 -16C-30 -44 -26 -66 -12 -74C14 -74 32 -50 30 -16Z" ${m2I(.6)}/>`+
+ `<path d="M-12 -16Q-14 -36 -10 -52M6 -16Q4 -36 20 -42" ${m2L(.9,.4,'bg')}/>`+
+ [[2,-58],[12,-52],[20,-42],[8,-44],[16,-32],[24,-28],[-18,-40],[-20,-28]].map(([a,b])=>`<path d="M${a-4} ${b}q4 -5 8 0" ${m2L(.7,.4,'bg')}/>`).join('')+
+ `<path d="M-14 -72Q-20 -92 -4 -100Q10 -104 22 -96Q30 -90 32 -80Q30 -72 20 -70Q8 -64 -6 -66Q-12 -68 -14 -72Z" ${m2I(.7)}/>`+
+ [[-12,-84],[-8,-94],[2,-100],[-4,-76],[-14,-76]].map(([a,b])=>`<path d="M${a} ${b}q-4 -3 -1 -6q4 -2 5 2q0 3 -3 2" ${m2L(.9,.5,'bg')}/>`).join('')+
+ `<path d="M14 -99Q20 -114 30 -119Q26 -106 22 -96Z" ${m2I(.82)}/>`+
+ `<circle cx="18" cy="-88" r="3" ${m2P(.95)}/><circle cx="18.7" cy="-88" r="1.4" ${m2I()}/><path d="M12 -93q6 -4 12 0" ${m2L(1.4,.9)}/>`+
+ `<path d="M14 -76Q24 -72 32 -79" ${m2L(1.2,.9,'bg')}/><path d="M18 -75.6l1 3l2 -2.6l1.4 3l2 -3.4l1.6 2.6" ${m2L(.7,.8,'bg')}/><circle cx="30" cy="-84" r="1.2" ${m2I(.9)}/>`+
+ `<path d="M-26 -16h14v-4q-7 -4 -14 0Z" ${m2I(.74)}/><path d="M-4 -16h14v-4q-7 -4 -14 0Z" ${m2I(.74)}/>`+
+ `<circle cx="-2" cy="-60" r="3.6" ${m2C('gold',.85)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Bulga(id,x,y,sc,flip){let dots='';const r=srand('bulga');for(let i=0;i<46;i++){const a=r()*6.28,d=Math.sqrt(r());dots+=`<circle cx="${m2(Math.cos(a)*d*17)}" cy="${m2(-20+Math.sin(a)*d*13)}" r="${m2(.5+r()*.6)}" ${m2P(.8)}/>`;}
+ const g=`<path d="M17 -14q12 -6 12 -18q-2 6 -8 8" ${m2L(3,.9)}/>`+
+ `<path d="M-18 -4Q-22 -24 -10 -32Q6 -38 18 -28Q24 -16 18 -4Z" ${m2I(.9)}/>`+dots+
+ `<path d="M-16 -32Q-22 -46 -10 -52Q2 -54 6 -44Q8 -36 0 -32Q-8 -28 -16 -32Z" ${m2I(.92)}/>`+
+ `<path d="M-18 -42Q-30 -44 -34 -36Q-36 -30 -30 -30Q-28 -36 -18 -36Z" ${m2I(.92)}/>`+
+ `<circle cx="-33" cy="-33" r="1" ${m2P()}/><path d="M-6 -52l-2 -7l6 4ZM2 -51l3 -6l3 6Z" ${m2I(.92)}/><circle cx="-10" cy="-44" r="1.8" ${m2P()}/><circle cx="-10.3" cy="-44" r=".8" ${m2I()}/>`+
+ `<path d="M-30 -30L-44 -22" ${m2L(1.6,.9)}/><path d="M-44 -22l-3 -1.6" ${m2L(2.6,.9)}/>`+
+ `<path d="M-14 -4v6M-6 -4v6M8 -4v6M15 -4v6" ${m2L(3.2,.9)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Scrap(id,x,y,sc){const g=`<path d="M-60 0Q-50 -22 -24 -26Q0 -34 26 -26Q52 -20 62 0Z" ${m2I(.4)}/><path d="M-44 -6L-20 -30M-10 -4L12 -34M30 -2L44 -22M-30 -2l30 -10M8 -6l34 -6" ${m2L(2,.7)}/><circle cx="-30" cy="-12" r="7" ${m2L(1.6,.7)}/><circle cx="24" cy="-14" r="5" ${m2L(1.4,.7)}/><path d="M-52 -2l14 -14l4 4" ${m2L(1.6,.7)}/><path d="M40 -4q10 -14 18 -4" ${m2L(1.8,.7)}/>`;return m2G(id,x,y,sc,0,g);}
+function m2Toad(id,x,y,sc,flip){const g=
+ `<path d="M-34 -2Q-40 -22 -22 -32Q-6 -42 14 -36Q34 -30 36 -12Q36 -2 28 0L-28 0Z" ${m2I(.6)}/>`+
+ `<path d="M-35 -6Q-20 2 -4 -4" ${m2L(1,.55,'bg')}/>`+
+ `<circle cx="-22" cy="-30" r="6.4" ${m2I(.72)}/><circle cx="-23" cy="-30.6" r="3.4" ${m2C('gold',.9)}/><path d="M-26 -30.6h6" ${m2L(1.3,1)}/>`+
+ [[-6,-30],[4,-26],[14,-28],[22,-20],[10,-16],[-2,-18],[26,-10],[-12,-22]].map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${1.6+(i%3)*.7}" ${m2I(.45)}/>`).join('')+
+ `<path d="M-20 -8Q-26 0 -34 2M-20 -8Q-22 2 -26 4M-20 -8Q-16 2 -18 4" ${m2L(2.2,.8)}/>`+
+ `<path d="M18 -16Q34 -22 38 -6Q36 2 22 2" ${m2L(4.4,.72)}/><path d="M22 2h14M26 2l8 3" ${m2L(2,.8)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Jara(id,x,y,sc,flip){const g=
+ `<ellipse cx="0" cy="0" rx="66" ry="23" ${m2I(.3)}/><ellipse cx="0" cy="-2" rx="57" ry="17" ${m2P(.55)}/><ellipse cx="0" cy="0" rx="66" ry="23" ${m2L(1.4,.8)}/><ellipse cx="0" cy="-2" rx="57" ry="17" ${m2L(.8,.6)}/>`+
+ `<path d="M-30 -10q-10 -4 -14 2M30 -10q10 -4 14 2M-26 6q-8 6 -12 4M26 6q8 6 12 4" ${m2L(4,.7)}/>`+
+ `<path d="M-32 -6Q-46 -12 -54 -8Q-58 -5 -53 -3Q-44 -1 -32 -2Z" ${m2I(.75)}/><circle cx="-51" cy="-7" r=".9" ${m2P()}/>`+
+ `<ellipse cx="0" cy="-3" rx="33" ry="13" ${m2I(.9)}/><ellipse cx="0" cy="-4" rx="27" ry="9.6" ${m2L(.7,.35,'bg')}/>`+
+ `<path d="M-14 -8l4 6M-12 -3h6M-4 -9v8M-4 -6h5M4 -8l-2 7M4 -8h6M8 -8v7M14 -7l4 5M18 -8l-4 7" ${m2L(.9,.9,'bg')}/>`+
+ `<path d="M34 -2q6 2 8 -2" ${m2L(1.6,.8)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Monkey(id,x,y,sc,flip){const limb=(d,w)=>`<path d="${d}" ${m2L(w+2,.9)}/><path d="${d}" ${m2L(w,1,'bg')}/>`;
+ const g=limb('M10 -20Q34 -14 36 -40Q34 -56 24 -50',2.4)+
+ limb('M-6 -26Q-18 -14 -12 -2',6.4)+limb('M6 -26Q18 -14 12 -2',6.4)+
+ `<path d="M-18 0h10l-2 -4h-6ZM8 0h10l-2 -4h-6Z" ${m2PO(1)}/>`+
+ `<path d="M-13 -24C-17 -42 -13 -54 0 -56C13 -54 17 -42 13 -24C7 -17 -7 -17 -13 -24Z" ${m2PO(1.2)}/>`+
+ `<path d="M-9 -30l2 3l2 -3l2 3l2 -3l2 3l2 -3l2 3l2 -3M-12 -40l2 2M12 -40l-2 2" ${m2L(.6,.5)}/>`+
+ limb('M11 -50Q26 -38 21 -14',5.6)+`<ellipse cx="21" cy="-12" rx="3.4" ry="4" ${m2PO(.9)}/>`+
+ limb('M-11 -50Q-26 -58 -28 -78',5.6)+
+ `<g transform="translate(-28 -80) rotate(-34)"><path d="M0 8L0 -50" ${m2L(2.8,.85)}/><path d="M-3.6 0h7.2" ${m2L(1.7,.85)}/></g><ellipse cx="-28" cy="-80" rx="3.6" ry="4" ${m2PO(.9)}/>`+
+ `<circle cx="-12.5" cy="-66" r="3.6" ${m2PO(1)}/><circle cx="12.5" cy="-66" r="3.6" ${m2PO(1)}/>`+
+ `<path d="M-12 -62Q-15 -66 -11.5 -70Q-12 -78 0 -78.5Q12 -78 11.5 -70Q15 -66 12 -62Q12 -55 8 -53Q4 -50 0 -50Q-4 -50 -8 -53Q-12 -55 -12 -62Z" ${m2PO(1.2)}/>`+
+ `<path d="M-7 -65Q-8 -73 -2.4 -72Q0 -74 2.4 -72Q8 -73 7 -65Q8 -56 0 -54.6Q-8 -56 -7 -65Z" ${m2I(.2)}/>`+
+ `<circle cx="-3.2" cy="-66.4" r="1.3" ${m2I()}/><circle cx="3.2" cy="-66.4" r="1.3" ${m2I()}/><path d="M-1 -62.4l.4 .8M1 -62.4l-.4 .8" ${m2L(.6,.8)}/><path d="M-4.6 -59.6h9.2q-1 3.6 -4.6 3.6q-3.6 0 -4.6 -3.6Z" ${m2PO(.8)}/><path d="M-1.6 -59.6v2.4M1.6 -59.6v2.4" ${m2L(.5,.8)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Deer(id,x,y,sc,flip){const tip=(x1,y1)=>`<circle cx="${x1}" cy="${y1-1.8}" r="1.7" ${m2PO(.6)}/>`;
+ const g=`<path d="M27 -40L33 -40L39 -21L36 0L32 0L34 -20ZM-27 -38L-21 -38L-22 -18L-23 0L-27 0L-27 -18Z" ${m2I(.16)}/><path d="M27 -40L33 -40L39 -21L36 0L32 0L34 -20ZM-27 -38L-21 -38L-22 -18L-23 0L-27 0L-27 -18Z" ${m2L(.9,.7)}/>`+
+ `<path d="M36 -56q7 -1 6 -9" ${m2L(3,.9)}/><path d="M36 -56q7 -1 6 -9" ${m2L(1.5,1,'bg')}/>`+
+ `<path d="M-24 -62C-10 -70 18 -68 30 -58C38 -50 36 -38 28 -36C10 -30 -10 -32 -24 -38C-32 -46 -30 -58 -24 -62Z" ${m2PO(1.2)}/>`+
+ `<path d="M20 -40L26 -40L33 -21L30 0L26 0L28 -20ZM-20 -38L-14 -38L-15 -18L-16 0L-20 0L-20 -18Z" ${m2PO(1.1)}/>`+
+ `<path d="M-26 -60C-40 -58 -48 -44 -50 -30L-41 -27C-40 -40 -34 -46 -22 -44Z" ${m2PO(1.2)}/>`+
+ `<path d="M-51 -33C-57 -30 -63 -20 -65 -12C-65 -7 -61 -7 -57 -10C-52 -14 -46 -20 -41 -28Z" ${m2PO(1.2)}/>`+
+ `<path d="M-45 -33q8 -8 12 -6q-2 7 -9 10Z" ${m2PO(1)}/><circle cx="-54" cy="-22" r="1.3" ${m2I()}/><ellipse cx="-64" cy="-10" rx="1.7" ry="1.4" ${m2I()}/>`+
+ `<path d="M-49 -33C-54 -50 -47 -62 -38 -71M-52 -47q-8 -2 -10 -9M-48 -58q-8 -3 -8 -11M-46 -34C-45 -50 -35 -58 -25 -65M-41 -50q6 -6 6 -13" ${m2L(1.6,.9)}/>`+
+ tip(-38,-71)+tip(-62,-56)+tip(-56,-69)+tip(-25,-65)+tip(-35,-63)+
+ `<path d="M-8 -36q10 4 24 0M0 -62q10 -2 20 2" ${m2L(.6,.35)}/>`;
+ return m2G(id,x,y,sc,flip,g);}
+function m2Foal(id,x,y,sc,flip){const g=
+ `<path d="M-10 0Q-14 -26 6 -34Q40 -40 62 -24Q70 -12 66 0Z" ${m2I(.42)}/>`+
+ [[0,-26],[12,-30],[26,-31],[40,-28],[52,-22],[8,-14],[24,-16],[40,-14],[56,-10]].map(([a,b])=>`<path d="M${a} ${b}l6 10" ${m2L(.6,.5,'bg')}/>`).join('')+
+ `<path d="M-6 -22Q-14 -44 -24 -56Q-30 -64 -38 -62Q-50 -56 -56 -44Q-58 -38 -52 -37Q-44 -40 -38 -46Q-34 -38 -28 -26Q-22 -14 -8 -10Z" ${m2PO(1.2)}/>`+
+ `<path d="M-30 -62l1 -9l5 8ZM-36 -62l-3 -8l7 6Z" ${m2PO(1)}/><circle cx="-42" cy="-52" r="1.6" ${m2I()}/><circle cx="-54" cy="-41" r=".9" ${m2I()}/>`+
+ [[-24,-52],[-20,-45],[-16,-38],[-12,-31],[-9,-24],[-22,-48],[-17,-41],[-13,-34]].map(([a,b])=>`<path d="M${a-3} ${b+1}q3 -5 6 0q-3 3 -6 0Z" ${m2C('accent',.6)}/><path d="M${a-3} ${b+1}q3 -5 6 0" ${m2L(.7,.9)}/>`).join('');
+ return m2G(id,x,y,sc,flip,g);}
+/* 바위 · 돌무더기 */
+function m2Rock(id,x,y,w,h,o){const g=`<path d="M${-w/2} 0Q${-w*.55} ${-h*.7} ${-w*.3} ${-h}Q0 ${-h*1.12} ${w*.32} ${-h*.94}Q${w*.56} ${-h*.6} ${w/2} 0Z" ${m2I(o==null?.5:o)}/><path d="M${-w*.3} ${-h}Q${-w*.2} ${-h*.5} ${-w*.34} 0M${w*.1} ${-h*1.02}Q${w*.2} ${-h*.5} ${w*.08} ${-h*.1}" ${m2L(.9,.35,'bg')}/>`;return `<g transform="translate(${x} ${y})" filter="url(#${id}E)">${g}</g>`;}
+
+/* ── 물건 · 자리 ──  밑 가운데가 (0,0) */
+function m2Cart(id,x,y,sc,flip,o){o=o||{};const g=
+ `<path d="M-58 -34L-66 -50Q-30 -74 16 -70Q46 -68 60 -50L56 -34Z" ${m2I(o.dark?.88:.5)}/>`+
+ `<path d="M-50 -52Q-20 -66 14 -62M-30 -38l6 -26M10 -36l4 -30" ${m2L(.8,.4,'bg')}/>`+
+ `<path d="M-64 -34h126v8h-126Z" ${m2I(.92)}/><path d="M62 -30l44 10" ${m2L(3,.9)}/>`+
+ `<circle cx="-14" cy="-22" r="22" ${m2L(4,.92)}/><circle cx="-14" cy="-22" r="3.6" ${m2I(.95)}/>`+[0,45,90,135].map(a=>`<path d="M${m2(-14+Math.cos(a/57.3)*21)} ${m2(-22+Math.sin(a/57.3)*21)}L${m2(-14-Math.cos(a/57.3)*21)} ${m2(-22-Math.sin(a/57.3)*21)}" ${m2L(1.6,.85)}/>`).join('')+
+ (o.rag?`<path d="M-30 -8q-7 3 -9 11M-30 -8q-2 7 -1 13" ${m2L(2.4,.95,'blood')}/><circle cx="-30" cy="-8" r="2.4" ${m2C('blood',.95)}/>`:'')+
+ (o.knot?[[-64,-50],[60,-50],[-58,-34],[56,-34]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" ${m2C('blood',.95)}/><path d="M${p[0]} ${p[1]}q-2 6 -4 9M${p[0]} ${p[1]}q2 6 3 9" ${m2L(1.1,.9,'blood')}/>`).join(''):'');
+ return m2G(id,x,y,sc,flip,g);}
+/* 대나무 들것에 누운 백발 청년 */
+function m2Litter(id,x,y,sc,flip,o){o=o||{};const g=
+ `<path d="M-84 -20L84 -24" ${m2L(3,.9)}/><path d="M-84 -12L84 -16" ${m2L(3,.9)}/>`+[-60,-30,0,30,60].map(a=>`<path d="M${a} -21l1 9" ${m2L(1,.7)}/>`).join('')+
+ (o.empty?`<path d="M-50 -22q20 -5 40 -1q30 4 60 -1" ${m2L(1.2,.6)}/>`:
+ `<path d="M-40 -24Q-30 -40 0 -36Q40 -38 62 -26L62 -18L-40 -16Z" ${m2I(.5)}/><path d="M-20 -34q20 6 60 2M-10 -26q30 4 60 0" ${m2L(.7,.4,'bg')}/>`+
+ `<ellipse cx="-52" cy="-29" rx="10" ry="8.4" ${m2PO(1)}/><path d="M-62 -30Q-64 -42 -52 -39Q-44 -40 -43 -32Q-48 -36 -54 -35Q-60 -34 -62 -30Z" ${m2PO(1)}/><path d="M-66 -26q-6 2 -9 8M-64 -23q-4 4 -5 9" ${m2L(.9,.8)}/><path d="M-56 -28h4M-49 -29h4" ${m2L(.8)}/>`);
+ return m2G(id,x,y,sc,flip,g);}
+function m2Stele(id,x,y,sc,n){let g='';for(let i=0;i<(n||3);i++){const a=i*34-((n||3)-1)*17,h=44+((i*13)%11),t=(i%2?3:-2);g+=`<g transform="translate(${a} 0) rotate(${t})"><path d="M-9 0L-9 ${-h}Q0 ${-h-7} 9 ${-h}L9 0Z" ${m2I(.44+.1*(i%2))}/><path d="M-3 ${-h+8}v${h-22}M3 ${-h+10}v${h-28}" ${m2L(.8,.45,'bg')}/></g><path d="M${a-12} 0q2 -9 4 -1q2 -11 4 0M${a+8} 0q2 -8 3 0" ${m2L(.9,.7)}/>`;}return m2G(id,x,y,sc,0,g);}
+/* 대문 조각: 기둥과 문짝 한 짝, 현판 */
+function m2Gate(id,x,y,sc,o){o=o||{};const t=o.t||'';const g=
+ `<path d="M-52 0v-118M52 0v-118" ${m2L(6,.92)}/><path d="M-66 -112Q0 -128 66 -112L60 -104Q0 -118 -60 -104Z" ${m2I(.92)}/><path d="M-74 -112q8 -2 10 -10M74 -112q-8 -2 -10 -10" ${m2L(2.4,.92)}/>`+
+ (o.leaf===0?'':`<path d="M-48 0v-96h${o.leaf===2?96:46}v96Z" ${m2I(.5)}/><path d="M-48 -64h${o.leaf===2?96:46}M-48 -32h${o.leaf===2?96:46}M-25 -96v96${o.leaf===2?'M0 -96v96M25 -96v96':''}" ${m2L(.9,.4,'bg')}/><circle cx="-8" cy="-48" r="2.6" ${m2L(1.2,.9,'gold')}/>`)+
+ (t?`<path d="M${-t.length*8-5} -103h${t.length*16+10}v17h${-t.length*16-10}Z" ${o.gold?m2C('gold',.9):m2I(.3)}/><path d="M${-t.length*8-5} -103h${t.length*16+10}v17h${-t.length*16-10}Z" ${m2L(1,.9)}/><text x="0" y="-89.6" text-anchor="middle" style="font:700 12px var(--display);fill:var(--ink);fill-opacity:${o.worn?.5:.95};letter-spacing:3px">${t}</text>`:'');
+ return m2G(id,x,y,sc,0,g);}
+/* 성문 안 담벼락과 방 */
+function m2Wall(id,x,y,sc,o){o=o||{};const n=o.n==null?3:o.n;let g=`<path d="M-80 0v-70h160v70Z" ${m2I(.3)}/><path d="M-88 -70h176l-6 -9h-164Z" ${m2I(.9)}/>`+[-52,-18,16,50].map((a,i)=>`<path d="M${a-12} -70l-3 -9M${a+12} -70l3 -9" ${m2L(.6,.4,'bg')}/>`).join('')+`<path d="M-80 -46h160M-80 -22h160M-40 -70v24M10 -46v24M-10 -22v22M48 -70v24" ${m2L(.6,.3)}/>`;
+ for(let i=0;i<n;i++){const a=-34+i*34;g+=`<path d="M${a-13} -60h26v36h-26Z" ${m2PO(.9)}/><path d="M${a-8} -54v24M${a-2} -54v20M${a+4} -54v24M${a+9} -54v14" ${m2L(.9,.7)}/><rect x="${a+4}" y="-33" width="6" height="6" ${m2C('blood',.9)}/>`;}
+ return m2G(id,x,y,sc,0,g);}
+/* 돌 표지 · 말뚝 팻말 */
+function m2Marker(id,x,y,sc,t){const g=`<path d="M-10 0L-11 -52Q0 -60 11 -52L10 0Z" ${m2I(.5)}/><path d="M-4 -44v30M4 -46v36" ${m2L(.9,.5,'bg')}/>`+(t?`<path d="M-12 0q3 -8 5 0q2 -10 4 0M8 0q2 -8 4 0" ${m2L(.9,.7)}/>`:'');return m2G(id,x,y,sc,0,g);}
+function m2Sign(id,x,y,sc,L){const g=`<path d="M0 0v-62" ${m2L(3,.9)}/><path d="M-30 -70h60v24h-60Z" ${m2PO(1.1)}/>`+(L||[]).map((s,i)=>`<text x="0" y="${-60+i*10}" text-anchor="middle" style="font:600 7.4px var(--body);fill:var(--ink)">${s}</text>`).join('');return m2G(id,x,y,sc,0,g);}
+/* 우물과 두레박 */
+function m2Well(id,x,y,sc,o){o=o||{};let g=`<path d="M-40 0L-36 -30L36 -30L40 0Z" ${m2I(.5)}/><ellipse cx="0" cy="-30" rx="36" ry="9" ${m2I(.92)}/><ellipse cx="0" cy="-30" rx="36" ry="9" ${m2L(1,.5,'bg')}/><path d="M-38 -20q38 10 76 0M-39 -10q39 10 78 0M-14 -22v10M10 -21v10M-26 -12v11M24 -12v11" ${m2L(.6,.35,'bg')}/>`;
+ if(o.frame)g+=`<path d="M-34 -30v-56M34 -30v-56M-40 -86h80" ${m2L(3,.9)}/><path d="M0 -86v30" ${m2L(.9,.9)}/><path d="M-8 -56h16l-2 16h-12Z" ${m2PO(1)}/><path d="M-8 -56q8 -10 16 0" ${m2L(1,.9)}/>`;
+ if(o.carp)g+=`<ellipse cx="0" cy="-29" rx="16" ry="4" ${m2P(.3)}/>`;
+ return m2G(id,x,y,sc,0,g);}
+/* 약수터 바위와 물줄기, 바가지 */
+function m2Spring(id,x,y,sc){const g=`<path d="M-58 0Q-66 -40 -40 -62Q-10 -78 24 -66Q56 -52 58 0Z" ${m2I(.5)}/><path d="M-30 -58Q-22 -30 -34 0M14 -66Q26 -34 12 -6" ${m2L(.9,.35,'bg')}/><path d="M-2 -40q-1 16 -3 34" ${m2L(2.2,.9,'bg')}/><ellipse cx="-6" cy="-3" rx="20" ry="4.6" ${m2P(.75)}/><ellipse cx="-6" cy="-3" rx="20" ry="4.6" ${m2L(.8,.6)}/><path d="M26 -8q8 6 16 0q-2 8 -8 8q-6 0 -8 -8ZM42 -8l10 -4" ${m2PO(.9)}/>`;return m2G(id,x,y,sc,0,g,'E');}
+/* 절벽의 줄 여덟 */
+function m2Cliff(id,x,y,sc,o){o=o||{};let g=`<path d="M-56 0Q-64 -70 -46 -150Q-20 -172 20 -164Q52 -150 60 0Z" ${m2I(.44)}/><path d="M-30 -160Q-20 -80 -34 0M26 -160Q36 -90 22 -8" ${m2L(1,.3,'bg')}/>`;
+ for(let i=0;i<8;i++){const b=-14-i*18;g+=`<path d="M${-30+((i*7)%9)} ${b}L${24+((i*5)%8)} ${b-9}" ${m2L(2.4-.1*i,.95,'bg')}/><path d="M${28+((i*5)%8)} ${b-8}h${4+i%3}" ${m2L(.6,.6,'bg')}/>`;}
+ if(o.rope)g+=`<path d="M-10 -168Q-14 -80 -8 -20M12 -168Q16 -90 10 -30" ${m2L(1.1,.8)}/>`;
+ return m2G(id,x,y,sc,0,g,'E');}
+/* 쇠덫: 이빨에 붉은 칠 */
+function m2Trap(id,x,y,sc,o){o=o||{};const g=`<path d="M-44 0Q-40 -34 0 -38Q40 -34 44 0" ${m2L(4,.92)}/>`+[-36,-24,-12,0,12,24,36].map(a=>`<path d="M${a} ${-Math.sqrt(1-a*a/2100)*36}l-3 12l6 0Z" ${m2C('blood',.9)}/>`).join('')+`<path d="M-48 0h96" ${m2L(4,.92)}/>`+[-38,-26,-14,-2,10,22,34].map(a=>`<path d="M${a} -2l3 -11l3 11Z" ${m2C('blood',.9)}/>`).join('')+`<circle cx="0" cy="2" r="5" ${m2I(.9)}/><path d="M48 0q14 2 22 10" ${m2L(1.6,.8)}/>`;return m2G(id,x,y,sc,0,g);}
+/* 서리꽃: 잎 끝마다 서리 */
+function m2Frost(id,x,y,sc){let g=`<path d="M-30 0Q-36 -16 -20 -20Q0 -28 22 -18Q34 -12 30 0Z" ${m2I(.42)}/>`;[[-22,-50,-8],[-10,-62,-3],[2,-66,2],[14,-58,6],[24,-46,10],[-2,-44,0]].forEach(([a,b,c])=>{g+=`<path d="M${c} -18Q${(a+c)/2+4} ${b/2-14} ${a} ${b}" ${m2L(1.4,.9)}/><path d="M${a} ${b}l-4 -5l4 -1l1 -6l3 5l5 -2l-3 5l4 3l-6 1Z" ${m2PO(.7)}/>`;});
+ return m2G(id,x,y,sc,0,g+`<circle cx="0" cy="-40" r="34" fill="url(#${id}glow)" opacity=".5"/>`);}
+/* 독 · 항아리 */
+function m2Pots(id,x,y,sc,n,o){o=o||{};let g='';for(let i=0;i<n;i++){const a=(i-(n-1)/2)*46;g+=`<g transform="translate(${a} 0)"><path d="M-12 -52h24l-2 6q16 8 14 26q-2 20 -24 20q-22 0 -24 -20q-2 -18 14 -26Z" ${m2I(.9)}/><path d="M-16 -30Q0 -24 16 -30" ${m2L(.8,.3,'bg')}/>${o.red&&i===0?`<ellipse cx="0" cy="-52" rx="12" ry="3.4" ${m2C('blood',.95)}/><ellipse cx="0" cy="-52" rx="30" ry="14" fill="url(#${id}rglow)"/>`:`<ellipse cx="0" cy="-53" rx="15" ry="4" ${m2I(.95)}/><path d="M-3 -57h6v-4h-6Z" ${m2I(.95)}/>`}${o.wine?`<path d="M-7 -30h14v12h-14Z" ${m2C('blood',.9)}/>`:''}</g>`;}return m2G(id,x,y,sc,0,g);}
+/* 모루와 화덕 */
+function m2Anvil(id,x,y,sc){const g=`<path d="M-14 0L-10 -14h20l4 14Z" ${m2I(.6)}/><path d="M-26 -28h44q10 0 16 6q-10 4 -18 4l-2 4h-30l-2 -4q-8 -2 -8 -10Z" ${m2I(.95)}/><path d="M-22 -26h40" ${m2L(.8,.4,'bg')}/>`;return m2G(id,x,y,sc,0,g);}
+function m2Forge(id,x,y,sc){const g=`<path d="M-30 0v-34h60v34Z" ${m2I(.6)}/><path d="M-34 -34h68v-8h-68Z" ${m2I(.9)}/><path d="M-14 0v-18q14 -10 28 0v18Z" ${m2I(.96)}/><ellipse cx="0" cy="-8" rx="26" ry="16" fill="url(#${id}rglow)"/><path d="M-6 -2q-2 -8 3 -12q0 6 4 6q2 4 -1 8Z" ${m2C('blood',.95)}/><path d="M0 -44q-6 -10 2 -18q6 -8 0 -18" ${m2L(3,.14)}/>`;return m2G(id,x,y,sc,0,g);}
+/* 대장간 시렁: 아랫줄에 낫과 호미, 윗줄에 병기 */
+function m2Rack(id,x,y,sc){let g=`<path d="M-70 -100h140M-70 -62h140M-70 -24h140" ${m2L(2.6,.9)}/><path d="M-66 -104v104M66 -104v104" ${m2L(3,.9)}/>`;
+ [-48,-24,0,24,48].forEach(a=>{g+=`<path d="M${a} -60v20" ${m2L(1.8,.8)}/><path d="M${a} -40q10 -4 12 6q-6 -4 -12 0" ${m2IO(.4,.9)}/>`;});
+ [-50,-30,-10,10,30,50].forEach(a=>{g+=`<path d="M${a} -22v18" ${m2L(1.8,.8)}/><path d="M${a} -4l7 -1l-1 6l-6 1Z" ${m2IO(.5,.8)}/>`;});
+ return m2G(id,x,y,sc,0,g);}
+/* 책 더미 · 서가 · 두루마리 · 돌 조각 */
+function m2Books(id,x,y,sc,n){let g='';for(let i=0;i<(n||3);i++){const b=-i*9,o=((i*7)%5)-2;g+=`<path d="M${-22+o} ${b}h44v-8h-44Z" ${m2PO(1)}/><path d="M${-22+o} ${b}v-8" ${m2L(2.4,.95)}/><path d="M${-14+o} ${b-4}h30" ${m2L(.5,.5)}/>`;}return m2G(id,x,y,sc,0,g);}
+function m2Shelf(id,x,y,sc,h){h=h||150;let g=`<path d="M-44 0v${-h}M44 0v${-h}" ${m2L(4,.92)}/>`;for(let b=-10;b>-h;b-=34){g+=`<path d="M-44 ${b}h88" ${m2L(2.6,.92)}/>`;let a=-40;const r=srand('sh'+b+x);while(a<36){const w=4+r()*4,hh=18+r()*10,lean=r()<.15?8:0;g+=`<path d="M${m2(a)} ${b-1.4}l${lean} ${m2(-hh)}h${m2(w)}l${-lean} ${m2(hh)}Z" ${r()<.3?m2I(.5):m2PO(.8)}/>`;a+=w+1+lean*.6+(r()<.12?7:0);}}return m2G(id,x,y,sc,0,g);}
+function m2Scroll(id,x,y,sc,o){o=o||{};let g=`<path d="M-50 0L-46 -70h92L50 0Z" ${m2PO(1.1)}/><path d="M-52 0h104" ${m2L(4,.9)}/><path d="M-48 -70h96" ${m2L(4,.9)}/>`;if(o.cut)for(let i=0;i<8;i++){const b=-8-i*7.4;g+=`<path d="M${-22+((i*7)%9)} ${b}L${14+((i*5)%8)} ${b-4}" ${m2L(2,.9)}/><path d="M${20+((i*5)%8)} ${b-3}h${6+i%4}" ${m2L(.7,.6)}/>`;}else g+=[-30,-16,-2,12,26].map(a=>`<path d="M${a} -60v44" ${m2L(1.2,.7,'ink','stroke-dasharray:3 2.4 6 2')}/>`).join('');return m2G(id,x,y,sc,0,g);}
+function m2Glyph(id,x,y,sc,o){o=o||{};const g=`<path d="M-26 -4Q-30 -26 -14 -34Q8 -40 24 -28Q32 -14 24 0Q0 6 -26 -4Z" ${m2I(.62)}/><path d="M-14 -24l5 8M-12 -17h8M-2 -27v14M-2 -21h7M8 -25l-3 11M8 -25h8M14 -25v10M-8 -9l6 4M4 -10l-2 6M12 -9h6" ${m2L(1.1,.95,'bg')}/>`+(o.glow?`<ellipse cx="0" cy="-16" rx="40" ry="26" fill="url(#${id}glow)" opacity=".7"/>`:'');return m2G(id,x,y,sc,0,g);}
+/* 끊어진 줄다리 */
+function m2Bridge(id,x,y,sc){const g=`<path d="M-90 0L-70 -70L-40 -76L-20 0Z" ${m2I(.5)}/><path d="M-56 -76v-30M-44 -78v-30" ${m2L(3.4,.92)}/><path d="M-56 -100Q-20 -80 0 -40Q8 -20 4 10M-44 -102Q-8 -84 12 -44Q20 -22 16 12" ${m2L(1.3,.85)}/>`+[[-30,-84],[-12,-66],[2,-44],[8,-20]].map(([a,b])=>`<path d="M${a} ${b}l12 -3" ${m2L(2.2,.8)}/>`).join('')+`<path d="M60 -110Q80 -60 74 0L110 0L104 -116Z" ${m2I(.3)}/><path d="M70 -108q-4 30 2 60" ${m2L(1.1,.6)}/>`;return m2G(id,x,y,sc,0,g,'E');}
+/* 통나무 목책 */
+function m2Palisade(id,x,y,sc){let g='';for(let i=-5;i<=5;i++){const h=62+((i*i*7)%13);g+=`<path d="M${i*13-5} 0v${-h}l5 -9l5 9v${h}Z" ${m2I(i%2?.6:.9)}/>`;}g+=`<path d="M-70 -24h140M-70 -46h140" ${m2L(2.2,.6,'bg')}/>`;return m2G(id,x,y,sc,0,g);}
+/* 가로놓인 통나무 */
+function m2Log(id,x,y,sc){const g=`<path d="M-60 -2Q-62 -16 -52 -18L52 -20Q62 -14 60 0Z" ${m2I(.6)}/><ellipse cx="56" cy="-10" rx="5" ry="9.6" ${m2PO(1)}/><ellipse cx="56" cy="-10" rx="2.2" ry="4.6" ${m2L(.6,.7)}/><path d="M-40 -14h30M0 -12h34M-24 -7h40" ${m2L(.7,.35,'bg')}/>`;return m2G(id,x,y,sc,0,g);}
+/* 탁자 · 평상 */
+function m2Table(id,x,y,sc,o){o=o||{};const w=o.w||44;const g=`<path d="M${-w} -30h${w*2}l4 6h${-w*2-8}Z" ${m2I(.9)}/><path d="M${-w+4} -24v24M${w-4} -24v24" ${m2L(3,.9)}/><path d="M${-w+4} -8h${w*2-8}" ${m2L(1.4,.6)}/>`;return m2G(id,x,y,sc,0,g);}
+function m2Bench(id,x,y,sc){const g=`<path d="M-62 -22h124l6 8h-136Z" ${m2I(.6)}/><path d="M-56 -14v14M56 -14v14M0 -14v14" ${m2L(3.4,.9)}/><path d="M-50 -18h100" ${m2L(.7,.4,'bg')}/>`;return m2G(id,x,y,sc,0,g);}
+/* 모닥불 · 등잔 · 솥 */
+function m2Fire(id,x,y,sc,o){o=o||{};const g=`<circle cx="0" cy="-16" r="44" fill="url(#${id}rglow)"/><path d="M-22 0l40 -8M-18 -8l40 8M-4 2l6 -12" ${m2L(4,.9)}/><path d="M-10 -8Q-14 -24 -2 -38Q0 -28 6 -26Q12 -18 8 -8Z" ${m2C('blood',.92)}/><path d="M-3 -8Q-5 -18 1 -24Q3 -16 4 -8Z" ${m2C('gold',.95)}/>`+(o.spit?`<path d="M-34 -4l10 -34M34 -4l-10 -34M-26 -34h52" ${m2L(1.6,.9)}/><path d="M-10 -38h20v6h-20Z" ${m2I(.7)}/>`:'');return m2G(id,x,y,sc,0,g);}
+function m2Lamp(id,x,y,sc){const g=`<circle cx="0" cy="-34" r="34" fill="url(#${id}glow)"/><path d="M-10 0h20l-3 -6h-14Z" ${m2I(.9)}/><path d="M0 -6v-18" ${m2L(2,.9)}/><path d="M-9 -24h18l-3 5h-12Z" ${m2I(.9)}/><path d="M0 -24q-4 -6 0 -12q4 6 0 12Z" ${m2C('gold',.95)}/>`;return m2G(id,x,y,sc,0,g);}
+function m2Pot(id,x,y,sc){const g=`<path d="M-22 -22Q-24 0 0 0Q24 0 22 -22Z" ${m2I(.92)}/><path d="M-26 -22h52" ${m2L(3,.92)}/><path d="M-10 -28q-4 -8 2 -14M4 -28q-4 -8 2 -16" ${m2L(2.4,.16)}/>`;return m2G(id,x,y,sc,0,g);}
+/* 멍석 위의 투전패와 겉장 없는 책 */
+function m2Mat(id,x,y,sc,o){o=o||{};let g=`<path d="M-70 0L-54 -22h108L70 0Z" ${m2I(.28)}/><path d="M-64 -6h128M-58 -14h116" ${m2L(.6,.5)}/>`;if(o.cards)g+=[[-30,-10,-12],[-18,-12,8],[-6,-9,-4],[8,-13,14]].map(([a,b,r])=>`<path d="M${a} ${b}h5v-13h-5Z" transform="rotate(${r} ${a} ${b})" ${m2PO(.8)}/>`).join('');if(o.book)g+=`<path d="M22 -6h24v-9h-24Z" ${m2PO(1)}/><path d="M26 -10h16M26 -13h12" ${m2L(.5,.5)}/>`;if(o.coins)g+=[[-44,-8],[-40,-11],[48,-12],[52,-8],[-10,-18]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="3" ry="1.6" ${m2C('gold',.9)}/>`).join('');return m2G(id,x,y,sc,0,g);}
+/* 좌판 */
+function m2Stall(id,x,y,sc,o){o=o||{};let g=`<path d="M-46 -26h92l4 6h-100Z" ${m2I(.9)}/><path d="M-40 -20l-6 20M40 -20l6 20" ${m2L(2.6,.9)}/>`;
+ if(o.k==='yeot')g+=`<path d="M-34 -36h68v10h-68Z" ${m2PO(1)}/>`+[-26,-14,-2,10,22].map(a=>`<path d="M${a} -34v6" ${m2L(3,.9,'gold')}/>`).join('');
+ if(o.k==='stone')g+=`<path d="M-30 -34h30v8h-30Z" ${m2I(.5)}/><path d="M6 -32h24v6h-24Z" ${m2I(.7)}/><path d="M-26 -36l20 -6" ${m2L(1.6,.9)}/>`;
+ if(o.k==='noodle')g+=`<path d="M-30 -34Q-28 -26 -20 -26Q-12 -26 -10 -34Z" ${m2PO(1)}/><path d="M-26 -36q-2 -8 2 -12M-18 -36q-2 -8 2 -14" ${m2L(2,.16)}/><path d="M10 -40Q8 -26 24 -26Q40 -26 38 -40Z" ${m2I(.9)}/>`;
+ if(o.k==='tteok')g+=`<path d="M-30 -44Q-32 -26 -14 -26Q4 -26 2 -44Z" ${m2I(.9)}/><path d="M-28 -44h28" ${m2L(2.4,.9)}/><path d="M-20 -48q-4 -8 2 -14M-8 -48q-4 -8 2 -16" ${m2L(2.6,.16)}/>`+[[16,-30],[26,-30],[36,-30],[21,-35],[31,-35]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="5" ry="3" ${m2PO(.8)}/>`).join('');
+ if(o.k==='fish')g+=`<ellipse cx="0" cy="-32" rx="34" ry="8" ${m2PO(1)}/>`;
+ if(o.k==='book')g+=[-28,-10,8,26].map((a,i)=>`<path d="M${a-8} -27h16v-${6+i%2*3}h-16Z" ${m2PO(.9)}/><path d="M${a-8} -27v-${6+i%2*3}" ${m2L(2,.9)}/>`).join('');
+ if(o.k==='herb')g+=`<path d="M-26 -27Q-24 -40 -12 -40Q0 -40 2 -27Z" ${m2PO(1)}/><path d="M-20 -40q2 -8 4 0q2 -10 4 0q2 -8 4 0" ${m2L(1.2,.8)}/>`;
+ return m2G(id,x,y,sc,0,g);}
+/* 저울 */
+function m2Scale(id,x,y,sc){const g=`<path d="M0 0v-70" ${m2L(2.4,.9)}/><path d="M-36 -62L36 -70" ${m2L(2,.9)}/><path d="M-36 -62l-10 30h20ZM36 -70l-8 26h16Z" ${m2L(.8,.8)}/><path d="M-50 -32Q-36 -22 -22 -32Z" ${m2PO(1)}/><path d="M-44 -34q2 -8 4 0q2 -10 4 0q2 -8 4 0" ${m2L(1.2,.8)}/><path d="M24 -44h20l-2 10h-16Z" ${m2I(.9)}/><path d="M-12 0h24" ${m2L(3,.9)}/>`;return m2G(id,x,y,sc,0,g);}
+/* 쌀섬 · 궤짝 · 보따리 */
+function m2Sacks(id,x,y,sc,n){let g='';const P=[[-22,0],[22,0],[0,-26],[44,-2],[-44,-2],[22,-27]];for(let i=0;i<(n||3);i++){const [a,b]=P[i];g+=`<path d="M${a-20} ${b}Q${a-24} ${b-14} ${a-18} ${b-26}L${a+18} ${b-26}Q${a+24} ${b-14} ${a+20} ${b}Z" ${m2PO(1.2)}/><path d="M${a-10} ${b-26}v26M${a+10} ${b-26}v26M${a-20} ${b-13}h40" ${m2L(.6,.5)}/>`;}return m2G(id,x,y,sc,0,g);}
+function m2Chest(id,x,y,sc){const g=`<path d="M-26 0v-28h52v28Z" ${m2I(.6)}/><path d="M-28 -28h56l-4 -8h-48Z" ${m2I(.9)}/><path d="M-26 -14h52M-12 -28v28M12 -28v28" ${m2L(.9,.4,'bg')}/><rect x="-4" y="-22" width="8" height="8" ${m2C('gold',.9)}/>`;return m2G(id,x,y,sc,0,g);}
+/* 제단과 범바위 */
+function m2Altar(id,x,y,sc){const g=`<path d="M-40 0v-18h80v18Z" ${m2I(.5)}/><path d="M-46 -18h92v-7h-92Z" ${m2I(.9)}/><path d="M-20 -25Q-22 -38 -14 -38Q-6 -38 -8 -25Z" ${m2PO(.9)}/><path d="M6 -25h10l-1 -12h-8Z" ${m2I(.9)}/><path d="M11 -37q-3 -8 1 -14" ${m2L(1.6,.2)}/><path d="M24 -25Q22 -34 30 -34Q38 -34 36 -25Z" ${m2PO(.9)}/>`;return m2G(id,x,y,sc,0,g);}
+/* 움막 · 무너진 지붕 */
+function m2Hut(id,x,y,sc){const g=`<path d="M-44 0L-4 -62L44 0Z" ${m2I(.5)}/><path d="M-30 -8L-4 -52M-14 -4L-2 -40M8 -6L-2 -44M26 -6L0 -50" ${m2L(.8,.4,'bg')}/><path d="M-12 0L-4 -30L10 0Z" ${m2I(.95)}/><path d="M-8 -66l8 10l8 -12" ${m2L(1.6,.9)}/>`;return m2G(id,x,y,sc,0,g);}
+function m2Ruin(id,x,y,sc){const g=`<path d="M-70 -40Q-30 -64 10 -52L60 -22L54 -14L6 -42Q-30 -52 -66 -32Z" ${m2I(.9)}/><path d="M-50 -34v34M-10 -42v42" ${m2L(4.4,.9)}/><path d="M30 -30L44 0" ${m2L(4.4,.9)}/><path d="M-60 -38q30 -14 64 -6" ${m2L(.8,.35,'bg')}/><path d="M50 0l14 -6l4 6ZM-80 0l10 -8l12 8Z" ${m2I(.5)}/>`;return m2G(id,x,y,sc,0,g);}
+/* 달 · 박쥐 · 새 */
+function m2Moon(id,x,y,r){return `<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="url(#${id}glow)" opacity=".6"/><circle cx="${x}" cy="${y}" r="${r}" ${m2PO(1,.7)}/><path d="M${x-r*.3} ${y-r*.4}q${r*.5} ${r*.2} ${r*.3} ${r*.7}" ${m2L(.6,.25)}/>`;}
+function m2Bats(x,y,n){let g='';for(let i=0;i<n;i++){const a=x+i*17+((i*13)%7),b=y+((i*29)%19);g+=`<path d="M${a} ${b}q-4 -6 -9 -2q4 0 5 4q2 -3 4 -2q2 -1 4 2q1 -4 5 -4q-5 -4 -9 2Z" ${m2I(.9)}/>`;}return g;}
+/* 벽에 먹으로 그린 검객 */
+function m2Mural(id,x,y,sc){const g=`<path d="M-50 0v-120h100v120Z" ${m2I(.1)}/><path d="M-50 0v-120h100v120" ${m2L(1.4,.5)}/><g opacity=".8"><circle cx="-4" cy="-92" r="7" ${m2I(.9)}/><path d="M-4 -85Q-16 -60 -12 -20M-4 -85Q8 -60 6 -20M-10 -70Q-26 -66 -30 -50M2 -72Q16 -66 30 -62" ${m2L(4.4,.9)}/><path d="M30 -62L62 -66" ${m2L(1.6,.95)}/><path d="M-12 -20l-6 16M6 -20l6 16" ${m2L(3.4,.9)}/></g>`;return m2G(id,x,y,sc,0,g,'E');}
+/* 엿 · 떡 보자기 · 환약 · 호리병 · 고약 */
+function m2Pill(id,x,y,sc){return `<circle cx="${x}" cy="${y}" r="${26*sc}" fill="url(#${id}rglow)"/><circle cx="${x}" cy="${y}" r="${6*sc}" ${m2C('blood',.95)}/><circle cx="${m2(x-2*sc)}" cy="${m2(y-2*sc)}" r="${1.6*sc}" ${m2P(.5)}/>`;}
+function m2Horse(id,x,y,sc,flip){const g=`<path d="M30 0Q26 -40 6 -66Q-6 -84 -22 -86Q-40 -84 -52 -60Q-58 -48 -52 -44Q-44 -44 -38 -54Q-30 -52 -24 -40Q-16 -20 -18 0Z" ${m2I(.6)}/><path d="M6 -66Q22 -50 30 -8" ${m2L(4,.9)}/><path d="M-16 -86l2 -12l8 10Z" ${m2I(.6)}/><circle cx="-34" cy="-68" r="1.8" ${m2P()}/><circle cx="-52" cy="-50" r="1.1" ${m2P()}/><path d="M-48 -58L-22 -70L-6 -64M-40 -46L-22 -70" ${m2L(1,.85,'blood')}/>`;return m2G(id,x,y,sc,flip,g);}
+function m2Rabbit(id,x,y,sc,flip){const g=`<path d="M-16 0Q-22 -14 -10 -20Q6 -24 16 -14Q20 -4 14 0Z" ${m2PO(1.1)}/><circle cx="-14" cy="-20" r="6.4" ${m2PO(1.1)}/><path d="M-14 -26q-2 -14 2 -16q3 6 1 16ZM-10 -25q4 -12 8 -12q0 8 -5 14Z" ${m2PO(1)}/><circle cx="-16" cy="-21" r="1" ${m2I()}/><circle cx="17" cy="-8" r="3" ${m2PO(.9)}/><path d="M12 -2Q26 -6 34 -22L40 -40" ${m2L(1.2,.9)}/><circle cx="12" cy="-2" r="2.4" ${m2L(1,.9)}/>`;return m2G(id,x,y,sc,flip,g);}
+function m2Grass(id,x,y,sc,o){o=o||{};let g='';for(let i=0;i<9;i++){const a=-32+i*8,h=16+((i*13)%12),b=((i*7)%9)-4;g+=`<path d="M${a} 0Q${a+b*.4} ${-h*.6} ${a+b} ${-h}" ${m2L(1.3,.8)}/>`;if(o.red&&i%2===0)g+=`<circle cx="${a+b*.7}" cy="${-h*.75}" r="1.9" ${m2C('blood',.95)}/>`;}if(o.rut)g+=`<path d="M-70 8q40 -5 140 0M-70 16q40 -5 140 0" ${m2L(1.6,.3)}/>`;return m2G(id,x,y,sc,0,g);}
+function m2Paw(id,x,y,sc){const one=(a,b,k)=>`<ellipse cx="${a}" cy="${b}" rx="${9*k}" ry="${7*k}" ${m2I(.5)}/>`+[-9,-3,3,9].map((d,i)=>`<ellipse cx="${a+d*k}" cy="${b-(9+(i===1||i===2?2:0))*k}" rx="${2.8*k}" ry="${3.6*k}" ${m2I(.5)}/>`).join('');return m2G(id,x,y,sc,0,one(0,0,1)+one(34,-14,.92),'E');}
+function m2Line(id,x,y,w,n,o){o=o||{};let g=`<path d="M${-w/2} -70v70M${w/2} -66v66" ${m2L(2.6,.9)}/><path d="M${-w/2} -66Q0 -54 ${w/2} -62" ${m2L(1,.9)}/>`;for(let i=0;i<n;i++){const a=-w/2+ (i+.5)*w/n,b=-60+Math.abs(a)*.06;g+=o.pegs?`<path d="M${m2(a)} ${m2(b-1)}v7" ${m2L(2.2,.9)}/>`:`<path d="M${m2(a-9)} ${m2(b)}h18l-2 ${26+(i%2)*8}h-14Z" ${i%2?m2I(.4):m2PO(.9)}/>`;}return `<g transform="translate(${x} ${y})" filter="url(#${id}e)">${g}</g>`;}
+function m2Ring(id,x,y,rx,ry){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${m2L(1.6,.8,'ink','stroke-dasharray:5 2.2')} filter="url(#${id}e)"/>`+[-1,-.5,.5,1].map(k=>`<path d="M${x+rx*k} ${y}v-16" ${m2L(1.8,.8)} filter="url(#${id}e)"/>`).join('');}
+function m2Sack(id,x,y,sc,o){o=o||{};const g=`<path d="M-12 0Q-18 -14 -8 -24L8 -24Q18 -14 12 0Z" ${m2I(.6)}/><path d="M-8 -24q8 -8 16 0q-8 5 -16 0Z" ${m2I(.9)}/>`+(o.coin?[[-4,-27],[3,-28],[0,-30]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="3" ry="1.5" ${m2C('gold',.95)}/>`).join(''):'')+(o.blood?`<circle cx="6" cy="-8" r="3.4" ${m2C('blood',.8)}/>`:'');return m2G(id,x,y,sc,0,g);}
+function m2Sandal(id,x,y){return `<g transform="translate(${x} ${y})" filter="url(#${id}e)"><path d="M-10 0q0 -6 10 -6q12 0 12 6Z" ${m2PO(.9)}/><path d="M-6 -5l14 4M-2 -6l8 5" ${m2L(.6,.7)}/></g>`;}
+function m2Sheath(id,x,y,sc){const g=`<path d="M0 -92v24" ${m2L(.9,.9)}/><path d="M-4.4 -68h8.8l-1.6 64h-5.6Z" ${m2I(.9)}/><path d="M-4.4 -60h8.8M-3.6 -20h7.2" ${m2L(1.8,.9,'gold')}/><text x="0" y="-36" text-anchor="middle" style="font:700 8px var(--display);fill:var(--bg)">霞</text>`;return m2G(id,x,y,sc,0,g);}
+function m2Slips(id,x,y,sc,n){let g='';for(let i=0;i<12;i++){g+=`<path d="M${-33+i*5.5} -40h4.4v40h-4.4Z" ${m2PO(.7)}/>${i<(n==null?11:n)?`<path d="M${-30.8+i*5.5} -34v${20+(i*7)%10}" ${m2L(.9,.8,'ink','stroke-dasharray:2.4 1.6')}/>`:''}`;}g+=`<path d="M-33 -30h66M-33 -10h66" ${m2L(.7,.7,'blood')}/>`;return m2G(id,x,y,sc,0,g);}
+function m2Peak(id,x,y,sc){const g=`<path d="M-50 0Q-46 -70 -30 -130Q-24 -168 -10 -176Q4 -170 8 -140Q14 -150 24 -146Q34 -110 40 -60Q46 -20 54 0Z" ${m2I(.5)}/><path d="M-20 -160Q-14 -90 -26 -10M10 -138Q16 -80 8 -10M26 -130Q30 -70 28 -14" ${m2L(1,.32,'bg')}/><ellipse cx="-6" cy="-150" rx="60" ry="10" ${m2P(.9)} filter="url(#${id}w)"/>`;return m2G(id,x,y,sc,0,g,'E');}
+function m2Pine(id,x,y,sc,flip){const g=`<path d="M0 0Q-6 -40 4 -70Q10 -96 0 -120" ${m2L(4.4,.9)}/>`+[[-2,-60,-34,-66],[4,-80,36,-90],[0,-104,-30,-112],[2,-118,26,-126]].map(([a,b,c,d])=>`<path d="M${a} ${b}Q${(a+c)/2} ${b-8} ${c} ${d}" ${m2L(2,.9)}/><ellipse cx="${c}" cy="${d-3}" rx="20" ry="6" ${m2I(.75)}/><ellipse cx="${c+6}" cy="${d-9}" rx="12" ry="4" ${m2I(.6)}/>`).join('');return m2G(id,x,y,sc,flip,g);}
+/* 병기 그림: 대장간에서 파는 스무 자루 (가운데가 0,0, 오른쪽 위로 비스듬히) */
+function m2ArmDraw(k){const a=ARM[k];if(!a)return'';const n=+k[1],dark=n===5;const st=dark?m2IO(.95,1):m2PO(1.1),ed=dark?m2L(.7,.45,'bg'):m2L(.6,.6);
+ const hilt=(x)=>`<path d="M${x} 0h-26" ${m2L(4.4,.95)}/><path d="M${x-5} -2l-3 4M${x-11} -2l-3 4M${x-17} -2l-3 4" ${m2L(.7,.5,'bg')}/><circle cx="${x-28}" cy="0" r="3" ${m2L(1.4,.95)}/><path d="M${x-31} 0q-8 4 -12 12M${x-31} 0q-6 8 -6 16" ${m2L(1.2,.9,'blood')}/>`;
+ let g='';
+ if(a.w===0){const w=[0,4.4,7,2.8,4.4,4.8][n],L=[0,92,90,96,88,94][n],gw=[0,9,10,7,15,10][n];
+  g=hilt(-40)+`<path d="M-40 ${-w}L${-40+L-10} ${-w}L${-40+L} 0L${-40+L-10} ${w}L-40 ${w}Z" ${st}/><path d="M-36 0h${L-12}" ${ed}/><path d="M-40 ${-gw}v${gw*2}" ${m2L(n===4?5:3.4,1,'gold')}/>${n===4?`<path d="M-40 ${-gw}q8 0 10 6M-40 ${gw}q8 0 10 -6" ${m2L(1.6,1,'gold')}/>`:''}`;}
+ else if(a.w===1){const w=[0,10,11,6.4,9,9][n],c=[0,8,6,16,8,10][n],tip=n===2?7:0;
+  g=hilt(-40)+`<path d="M-40 -3Q0 ${-3-c*.2} ${44} ${-c-tip}Q${58+tip} ${-c-2} 56 ${-c+6}Q20 ${w-c*.2} -40 ${w*.6}Z" ${st}/><path d="M-36 0Q4 ${-c*.2} 46 ${-c+1}" ${ed}/>${n===4?`<path d="M-40 -3.6Q0 ${-4-c*.2} 44 ${-c-1}" ${m2L(2.6,.95)}/>`:''}${n===2?[[10,-2],[22,-4],[34,-7]].map(p=>`<circle cx="${p[0]}" cy="${p[1]-1}" r="1.6" ${m2L(.8,.9,dark?'bg':'ink')}/>`).join(''):''}<path d="M-40 -7v${w*.6+8}" ${m2L(3.4,1,'gold')}/>`;}
+ else if(a.w===2){const sh=n===3?66:96,hl=[0,18,34,16,18,22][n],x0=-sh/2-6,x1=sh/2-6;
+  g=`<path d="M${x0} 0h${sh}" ${m2L(3,.92)}/>${n===4?[.12,.26,.4,.54,.68,.82,.96].map(t=>`<path d="M${m2(x0+sh*t)} -2.6v5.2" ${m2L(2,1,'gold')}/>`).join(''):''}<path d="M${x1} ${-4.4-(n===2?1.6:0)}L${x1+hl} 0L${x1} ${4.4+(n===2?1.6:0)}L${x1-5} 0Z" ${st}/><path d="M${x1-2} 0h${hl-2}" ${ed}/><path d="M${x1-6} 0q-4 8 -10 12M${x1-6} 0q-2 10 -4 15M${x1-6} 0q2 8 2 13" ${m2L(1.3,.9,'blood')}/><path d="M${x0} 0l-6 0" ${m2L(4.4,.9,'gold')}/>`;}
+ else{ if(n===1)g=`<path d="M-30 -12Q-34 2 -24 12L16 12Q30 6 30 -8L26 -14Z" ${m2PO(1.1)}/>`+[-22,-12,-2,8,18].map(x=>`<path d="M${x} -13l-5 25" ${m2L(.7,.6)}/>`).join('')+`<path d="M30 -8q14 -2 22 8q-10 -2 -18 4" ${m2PO(1)}/>`;
+  if(n===2||n===5)g=`<path d="M-34 -14Q-38 4 -28 14L10 14Q14 6 10 -16Z" ${st}/><path d="M10 -16Q30 -20 34 -8Q36 2 30 8Q22 16 10 14Z" ${st}/>`+[-12,-2,8,18].map((y,i)=>`<path d="M14 ${y-2}h16" ${dark?m2L(.8,.5,'bg'):m2L(.8,.7)}/><circle cx="23" cy="${y-2}" r="2.3" ${dark?m2PO(.9):m2IO(.8,.8)}/>`).join('')+`<path d="M-22 -15v29M-12 -15.4v29.4" ${m2L(2.4,1,dark?'blood':'gold')}/>`;
+  if(n===3)g=`<path d="M-32 -12Q-36 2 -28 12L6 12Q10 2 6 -13Z" ${m2PO(1.1)}/>`+[-10,-3,4,11].map(y=>`<path d="M6 ${y-3}h12q4 0 4 3q0 3 -4 3h-12" ${m2PO(.9)}/>`).join('')+`<path d="M-24 -12.6v25" ${m2L(2,.9)}/><path d="M-14 -4h12M-14 3h12" ${m2L(.6,.5)}/>`;
+  if(n===4)g=`<path d="M-38 -11Q-40 0 -38 11L24 14Q30 0 24 -14Z" ${m2IO(.5,1.1)}/><path d="M-26 -11.6v23M-8 -12.4v25M10 -13.2v26.6" ${m2L(2.2,1,'gold')}/><path d="M-36 -4h58M-36 4h58" ${m2L(.6,.5,'bg')}/>`;}
+ return g;}
+function m2ArmCard(k){const id='ac'+(++_m2n);return `<svg viewBox="-70 -36 140 72" role="img" aria-label="${ARM[k].n}">${m2Defs(id,_m2n*13+5)}<ellipse cx="0" cy="18" rx="54" ry="8" ${m2I(.1)} filter="url(#${id}w)"/><g transform="rotate(-14)" filter="url(#${id}e)">${m2ArmDraw(k)}</g></svg>`;}
+
+/* ══ 장면 짜기 ══  사건마다 무엇을 그릴지 적는다. 땅은 y=186, 선 사람의 목 밑은 y=66 */
+const $g=(x,w,y,o)=>id=>m2Ground(id,x,y||188,w,o);
+const $m=o=>{const f=id=>m2Man(id,o);f.fade=!o.sit&&!o.nofade;return f;};
+const $o=(fn,...a)=>id=>fn(id,...a);
+const $x=fn=>id=>fn(id);
+const PR=M2PROP;
+/* 여러 그림에 나오는 인물은 생김새를 고정해 둔다 */
+const WHO={
+ yeon:{thin:1,tone:'m',mid:PR.sword(-15,50)},
+ kid:{child:1,hair:'child',tone:'m'},
+ jo:{tone:'d',vest:1,beard:'stub',hat:'band',bandc:'ink',mid:PR.saber(-15,50)},
+ pyo:{tone:'m',vest:1,mid:PR.saber(-15,50)},
+ oldpyo:{tone:'m',vest:1,old:1,beard:'goat',mid:PR.saber(-15,50)},
+ min:{tone:'d',sash:'accent',hat:'band',bandc:'accent',mid:PR.sword(-15,50)},
+ go:{tone:'d',sash:'accent',old:1,beard:'stub'},
+ smith:{fat:1,beard:'long',apron:1,tone:'m',hat:'band',bandc:'ink'},
+ doc:{old:1,white:1,beard:'long',tone:'l',hat:'cap'},
+ maeng:{old:1,white:1,beard:'goat',tone:'m',patch:1},
+ gwak:{eye:'patchL',beard:'stub',brow:'a'},
+ jin:{fat:1,tone:'d',beard:'stub'},
+ yakjang:{tone:'m',hat:'cap',capm:1,mouth:'s'},
+ eom:{old:1,beard:'goat',tone:'m',hat:'cap',capm:1,mouth:'d'},
+ jige:{old:1,white:1,beard:'goat',tone:'m'},
+ panju:{fat:1,tone:'m',beard:'stub',mouth:'o'},
+ nangin:{tone:'d',beard:'stub',hat:'band',bandc:'ink'},
+ guard:{tone:'d',hat:'cap'},
+ inn:{fat:1,tone:'m',beard:'goat'},
+ dosa:{tone:'l',beard:'goat',pin:'gold'},
+ giin:{tone:'d',hair:'long'},
+ lib:{tone:'g',eyes:1,eye:'w',mouth:'s',sash:'ink'},
+ youth:{white:1,hair:'long',tone:'l'},
+ ijang:{old:1,white:1,beard:'goat',tone:'m',tilt:7},
+ masam:{pock:1,beard:'stub',tone:'d',brow:'a'},
+ seok:{old:1,white:1,tone:'m',beard:'goat',hat:'cap',capm:1},
+ rice:{tone:'m',fat:1,hat:'cap'},
+ pawn:{tone:'d',thin:1,hat:'cap'},
+ carter:{tone:'d',hat:'cone'},
+ bandit:{tone:'d',hat:'band',bandc:'ink',brow:'a',beard:'stub'},
+ woman:{hair:'bunf',tone:'m',thin:1,dir:-1},
+ granny:{hair:'bunf',white:1,old:1,tone:'m',thin:1,dir:-1}
+};
+const W_=(k,o)=>$m(Object.assign({},WHO[k],o));
+const S2={};
+/* ── 낙하검문 ── */
+S2.bin=[$g(180,320),$o(m2Gate,262,190,1.05,{t:'落霞劍門',worn:1,leaf:1}),W_('yeon',{x:120,pose:'holdR',front:PR.broom(32,20)})];
+S2.daemun=[$g(180,300),$o(m2Gate,180,192,1.3,{t:'落霞劍門',worn:1,leaf:1})];
+S2.ssal=[$g(180,330),$o(m2Cart,236,186,1.05,0,{}),$o(m2Sacks,236,128,.7,3),W_('rice',{x:84,pose:'pointR'})];
+S2.kkol=[$g(180,320),W_('kid',{x:96,y:96,pose:'holdR',front:PR.woodsword(32,20,-8)}),W_('kid',{x:180,y:104,sc:.9,hair:'tail',pose:'holdR',front:PR.woodsword(32,20,-14)}),W_('kid',{x:258,y:114,sc:.78,pose:'holdR',front:PR.woodsword(32,20,-22)})];
+S2.jeon=[$g(180,300),$o(m2Sheath,120,176,1.7),W_('pawn',{x:240,pose:'cup',front:PR.abacus(0,32)})];
+S2.yak=[$g(180,300),W_('jige',{x:140,sit:1,hat:'cap',capm:1,pose:'cup',front:PR.basket(4,46),mouth:'d'}),$o(m2Rock,262,186,60,24,.4)];
+S2.hwa=[$g(180,260),W_('nangin',{x:180,tone:'l',plum:1,hat:null,beard:null,sash:'blood',pose:'hipL',mid:PR.sword(-15,50),dir:-1})];
+S2.yeot=[$g(180,320),id=>`<g transform="translate(118 186)" opacity=".16">${m2Tails(9,m2I(1))}</g>`,W_('youth',{x:118,pose:'raiseR',front:`<path d="M36 -16l3 -20" ${m2L(3,.95,'gold')}/>`,mouth:'s'}),$o(m2Stall,262,186,1.15,{k:'yeot'})];
+S2.umul=[$o(m2Well,180,178,1.7,{carp:1}),id=>m2Carp(id,180,128,.55),$g(180,280,190)];
+S2.bujeok=[$g(180,300),id=>`<path d="M250 190V40" ${m2L(9,.9)} filter="url(#${id}e)"/><path d="M243 96h14v26h-14Z" ${m2PO(.9)}/><path d="M247 101v16M252 101v12" ${m2L(.9,.9,'blood')}/>`,W_('dosa',{x:140,pose:'raiseR',front:PR.bell(36,-16),dir:1})];
+S2.saram=[$g(180,280),$o(m2Rock,180,188,110,44,.42),$o(m2Weasel,180,146,1.35)];
+S2.byeok=[$o(m2Mural,180,186,1.45)];
+S2.dak=[$g(180,300),$o(m2Rooster,140,184,1.7),W_('kid',{x:262,y:112,mouth:'o'})];
+S2.dam=[id=>`<g filter="url(#${id}e)"><path d="M40 190V104h280V190Z" ${m2I(.34)}/><path d="M30 104h300l-8 -12H38Z" ${m2I(.9)}/><path d="M40 132h280M40 160h280M110 104v28M210 132v28M270 104v28M150 160v30" ${m2L(.7,.3)}/><path d="M236 92L252 30" ${m2L(2.4,.9)}/><path d="M252 30l-8 -16M252 30l-2 -18M252 30l5 -17M252 30l10 -13" ${m2L(1.4,.85)}/></g>`,id=>`<g transform="translate(196 84) scale(.9)" filter="url(#${id}e)"><g transform="scale(1.3)">${m2Head({hair:'child'})}</g></g>`];
+S2.oesang=[$g(180,320),$o(m2Sacks,256,186,1.2,4),W_('rice',{x:112,pose:'cup',front:PR.abacus(0,32)})];
+S2.yeot2=[$g(180,320),W_('kid',{x:92,y:100,pose:'pointR',mouth:'s'}),W_('kid',{x:170,y:108,sc:.9,hair:'tail',pose:'pointR',mouth:'s'}),W_('kid',{x:240,y:116,sc:.8,pose:'pointR',mouth:'o'}),id=>`<path d="M300 120l10 -34" ${m2L(4,.95,'gold')} filter="url(#${id}e)"/>`];
+S2.eolgul=[$g(180,320),$o(m2Stall,254,186,1.15,{k:'yeot'}),id=>`<g transform="translate(112 186) scale(.9)" opacity=".5"><path d="M8 -6Q30 -2 40 -28Q36 -8 18 4Q10 4 8 -6Z" ${m2I(.8)}/></g>`,$m({x:112,tone:'m',blank:1,pose:'raiseR',front:`<path d="M36 -16l3 -20" ${m2L(3,.95,'gold')}/>`})];
+S2.bam=[id=>m2Moon(id,292,42,17),$g(160,280),W_('yeon',{x:150,pose:'pointR',mid:'',front:`<path d="M58 6L118 -8" ${m2L(1.8,.95)}/><path d="M58 4v6" ${m2L(2.4,1,'gold')}/>`})];
+S2.f1b=[$g(180,330),W_('kid',{x:70,y:128,sc:.8,sit:1,hair:'tail'}),W_('kid',{x:180,y:94,hat:'band',bandc:'blood',pose:'holdR',front:PR.woodsword(32,20,-30),brow:'a'}),W_('kid',{x:292,y:130,sc:.78,sit:1})];
+S2.f1c=S2.f1b;
+S2.cheong=[$g(180,330),$m({x:100,y:80,sc:.9,tone:'d',hat:'band',bandc:'accent',pose:'cross',brow:'a'}),$m({x:180,y:76,sc:.94,tone:'d',hat:'band',bandc:'accent',pose:'hang',mouth:'s',brow:'a'}),$m({x:262,y:80,sc:.9,tone:'d',hat:'band',bandc:'accent',pose:'cross'}),id=>`<g transform="translate(180 184) rotate(84)" filter="url(#${id}e)"><path d="M0 26L0 -30" ${m2L(3,.85)}/><path d="M-4 18h8" ${m2L(1.8,.85)}/></g>`];
+S2.gm1=[$g(180,300),W_('yeon',{x:130,pose:'holdR',front:PR.broom(32,20)}),W_('kid',{x:250,y:112,mouth:'o'})];
+S2.gm2=[$g(180,300),W_('yeon',{x:160,pose:'holdR',front:PR.broom(32,20)}),id=>`<path d="M214 176h66M214 184h66M214 192h66" ${m2L(1.6,.6)} filter="url(#${id}e)"/>`];
+S2.gm3=[$g(180,280),W_('yeon',{x:180,pose:'cup',front:PR.ledger(0,30)})];
+S2.gm4=[$g(180,280),W_('kid',{x:180,y:92,sc:1.15,hat:'band',bandc:'blood',pose:'holdR',front:PR.woodsword(32,20,-10),mid:PR.woodsword(-26,62,160),mouth:'s'})];
+S2.inyeon=[$g(180,330),W_('yeon',{x:96,pose:'pointR'}),W_('kid',{x:200,y:108,pose:'holdR',front:PR.woodsword(32,20,-8)}),W_('kid',{x:268,y:116,sc:.84,hair:'tail',pose:'holdR',front:PR.woodsword(32,20,-18)})];
+S2['5a']=S2.inyeon;
+/* ── 첫 길 ── */
+S2['2a']=[$g(180,340),$o(m2Cart,236,186,1.1,0,{}),W_('jo',{x:92,pose:'raiseR'})];
+S2['2b']=[$g(180,340),$o(m2Litter,190,150,1.35),$m({x:60,y:60,tone:'m',pose:'hang',beard:'stub'})];
+S2['3a']=[$g(180,340),$o(m2Log,180,186,1.5),$m({x:100,y:60,sc:.6,tone:'m',nofade:1,hat:'band',bandc:'ink',mid:PR.saber(-15,50)}),$m({x:180,y:50,sc:.6,tone:'m',nofade:1,pose:'cross'}),$m({x:262,y:60,sc:.6,tone:'m',nofade:1,hat:'cap',mid:PR.saber(15,50)})];
+S2['3b']=[$g(180,320),$o(m2Rock,226,188,120,70,.4),$m({x:160,sit:1,tone:'d',pose:'hipL',brow:'s',mouth:'d',front:`<circle cx="-17" cy="50" r="7" ${m2C('blood',.85)}/><path d="M26 62l20 6" ${m2L(1.6,.95)}/>`}),$o(m2Sack,268,186,1.3,{})];
+S2['3c']=[$g(180,320),W_('ijang',{x:110,sit:1,pose:'fold'}),$o(m2Table,250,184,1.1,{w:34}),id=>PR.bowl(232,146)+PR.bowl(256,146)+PR.cup(274,148)];
+S2['4a']=[$g(180,340),$o(m2Cart,150,186,1.35,0,{rag:1}),$m({x:296,tone:'d',pose:'back',hat:'cap',brow:'a',beard:'goat',sc:.95})];
+S2['4b']=[$g(180,340),$o(m2Bench,180,186,1.5),W_('pyo',{x:112,y:72,sit:1,mid:'',pose:'cup',front:PR.cup(0,30)}),W_('pyo',{x:246,y:72,sit:1,mid:'',tone:'d',beard:'stub',pose:'hang'}),id=>PR.jar(180,140)];
+S2['4c']=[$g(180,340),$o(m2Litter,210,168,1.2,0,{empty:1}),$m({x:84,sit:1,tone:'m',beard:'stub',brow:'s',mouth:'d',pose:'cup'})];
+S2['5ga']=[$g(180,300),$o(m2Gate,180,192,1.3,{t:'靑雲武館',gold:1,leaf:2})];
+S2['5da']=[$g(180,340),$o(m2Stele,150,186,1.6,4),W_('kid',{x:296,y:120,sc:.9,pose:'work'})];
+S2['5ra']=[$g(180,340),$o(m2Gate,250,190,1.05,{t:'落霞劍門',worn:1,leaf:1}),W_('pyo',{x:70,pose:'back',backv:1,mid:''}),W_('pyo',{x:136,pose:'back',backv:1,mid:'',tone:'d'})];
+S2['5ma']=[$g(180,320),W_('doc',{x:120,pose:'cup'}),$m({x:254,sit:1,white:1,tone:'m',hair:'long',brow:'s'})];
+/* ── 큰 고을 ── */
+S2.danjeon=[$g(180,340),id=>`<g transform="translate(206 172) scale(1.2)" filter="url(#${id}e)"><path d="M-70 0h150v8h-150Z" ${m2I(.3)}/><path d="M-40 -2Q-30 -18 0 -14Q40 -16 62 -4Z" ${m2I(.55)}/><ellipse cx="-52" cy="-9" rx="9.4" ry="8" ${m2PO(1)}/><path d="M-60 -12Q-58 -20 -50 -17Q-44 -18 -43 -12Q-52 -15 -60 -12Z" ${m2I(.95)}/><circle cx="-55" cy="-8" r="1" ${m2I()}/><circle cx="-49" cy="-8" r="1" ${m2I()}/></g>`,W_('doc',{x:76,sc:.92,pose:'pointR'})];
+S2.goyak=[$g(180,300),W_('yakjang',{x:180,sc:1.05,pose:'raiseR',front:PR.shell(36,-18)})];
+S2.yakjang2=[$g(180,300),W_('yakjang',{x:180,sc:1.05,pose:'pointR'})];
+S2.bang=[$g(180,340),$o(m2Wall,216,186,1.35),W_('min',{x:66,sc:.95,pose:'hang',dir:1})];
+S2.jolgae=[$g(180,320),$o(m2Log,190,186,1.35),W_('bandit',{x:180,y:86,sit:1,tone:'m',pose:'cup',front:`<ellipse cx="0" cy="30" rx="3" ry="1.6" ${m2C('gold',.95)}/>`,mid:PR.saber(18,46)})];
+S2.tujeon=[$g(180,340),$o(m2Mat,196,186,1.5,{cards:1,book:1,coins:1}),W_('masam',{x:80,y:70,sit:1,pose:'cup'})];
+S2.sanyang=[$g(180,340),$o(m2Bench,180,186,1.5),W_('eom',{x:120,y:72,sit:1,pose:'fold'}),$m({x:244,y:72,sit:1,tone:'d',beard:'stub',pose:'hang',hat:'band',bandc:'ink'}),id=>PR.bowl(182,144)];
+S2.sanpae=[$g(180,320),$o(m2Bench,180,186,1.3),W_('eom',{x:180,y:72,sit:1,pose:'fold'})];
+S2.jige=[$g(180,300),W_('jige',{x:180,y:84,sc:.9,behind:PR.jige(),pose:'holdR',front:PR.cane(32,20)})];
+S2.jige2=[$g(180,320),W_('jige',{x:130,sit:1,pose:'cup'}),id=>`<g transform="translate(262 78) scale(.9)" filter="url(#${id}e)">${PR.jige()}</g>`];
+S2.jige3=[$g(180,280),W_('jige',{x:180,pose:'back',mouth:'s'})];
+S2.bimu=[id=>m2Ring(id,216,176,92,16),$g(180,340),W_('panju',{x:84,pose:'raiseR',front:PR.gong(52,-20)+`<path d="M36 -16l8 -6" ${m2L(2,.9)}/>`})];
+S2.bimu2=[id=>m2Ring(id,210,176,96,16),$g(180,340),$m({x:224,sc:1.12,y:60,fat:1,tone:'d',beard:'full',pose:'cross',brow:'a'}),W_('panju',{x:70,sc:.86,y:78,pose:'raiseR',front:PR.gong(52,-20)})];
+S2.tteona=[$g(180,320),id=>`<g filter="url(#${id}E)"><path d="M214 190V60Q270 10 326 60V190H300V78Q270 46 240 78V190Z" ${m2I(.5)}/><path d="M214 100h26M300 100h26M214 140h26M300 140h26M226 60v40M314 60v40M226 140v50M312 100v40" ${m2L(.7,.3,'bg')}/></g>`,W_('guard',{x:110,pose:'holdR',front:PR.spear(32,20)})];
+S2.arrive=S2.tteona;
+S2.quiet=[$g(180,320),id=>m2Line(id,226,186,170,5),W_('woman',{x:84,pose:'cup',front:PR.basket(0,40)})];
+S2.chan=[$g(180,280),W_('doc',{x:180,sit:1,pose:'cup',brow:'s'})];
+S2.maebok=[$g(180,320),W_('bandit',{x:110,pose:'cross',sash:'ink'}),W_('bandit',{x:240,pose:'hipL',beard:'full',mid:PR.saber(-15,50),sash:'ink'})];
+S2.tt_hyeop=[$g(180,300),W_('min',{x:150,pose:'cup',front:PR.ledger(0,30)}),id=>`<g transform="translate(262 150)" filter="url(#${id}e)"><path d="M-12 -18h24v36h-24Z" ${m2PO(1.2)}/><circle cx="0" cy="-10" r="2" ${m2L(1,.9)}/><text x="0" y="10" text-anchor="middle" style="font:700 13px var(--display);fill:var(--ink)">盟</text><path d="M0 -18v-12" ${m2L(1.2,.9,'accent')}/></g>`];
+S2.min=[$g(180,280),W_('min',{x:180,pose:'pointR'})];
+S2.tt_pae=[$g(180,320),W_('nangin',{x:120,sit:1,pose:'cup',front:PR.cup(0,30)}),id=>PR.jar(222,168)+m2Books(id,286,186,1.2,1)];
+S2.tt_gyo=[$g(180,300),W_('inn',{x:150,pose:'cup',front:PR.ledger(0,30)}),id=>`<g transform="translate(270 150) scale(1.3)">${PR.abacus(0,0)}</g>`];
+S2.igin=[$g(180,320),W_('inn',{x:110,pose:'pointR',mouth:'s'}),$o(m2Table,262,186,1.1,{w:34}),id=>PR.bowl(262,148)];
+S2.tt_eun=[$g(180,300),W_('dosa',{x:180,sit:1,old:1,white:1,eye:'c',pose:'cup',front:PR.bell(0,24)})];
+S2.saebyeok=[$g(180,280),W_('nangin',{x:180,bare:1,pose:'pointR',front:`<g transform="translate(58 6) rotate(70)"><path d="M0 6L0 -52" ${m2L(2.8,.85)}/><path d="M-3.6 0h7.2" ${m2L(1.7,.85)}/></g>`,sash:'ink'}),id=>`<path d="M150 50q-6 -10 0 -20M170 40q-6 -10 0 -20M206 46q-6 -10 0 -20" ${m2L(2.6,.14)}/>`];
+S2.pyoachim=[$g(180,340),$o(m2Cart,180,186,1.05,0,{}),W_('pyo',{x:56,sc:.86,y:78,pose:'hipL'}),W_('pyo',{x:308,sc:.86,y:78,pose:'hipL',tone:'d',flip:1})];
+S2.dol=[$g(180,300),W_('pawn',{x:120,sit:1,pose:'cup'}),$o(m2Glyph,250,170,1.9,{glow:1})];
+S2.ggori=[$g(180,330),$o(m2Stall,262,186,1.15,{k:'noodle'}),$m({x:110,tone:'m',hat:'cone',pose:'pointR',front:PR.bowl(-26,58),beard:'stub'})];
+S2.teul=[$g(180,330),$o(m2Stall,250,186,1.2,{k:'stone'}),$m({x:100,sit:1,old:1,white:1,beard:'goat',tone:'m',pose:'work'})];
+S2.gocheol=[$g(180,330),$m({x:100,tone:'m',behind:PR.mangtae(),pose:'cross',beard:'stub',brow:'a'}),$m({x:200,y:58,thin:1,tone:'d',behind:PR.mangtae(),pose:'hang',brow:'a'}),$m({x:290,y:74,sc:.9,tone:'m',behind:PR.mangtae(),pose:'hang',hat:'cap',capm:1})];
+S2.chaek=[$g(180,330),$o(m2Stall,236,186,1.15,{k:'book'}),$m({x:110,sit:1,tone:'m',thin:1,pose:'raiseR',front:PR.fan(36,-14),mouth:'s',beard:'goat'})];
+S2.pilsa=[$g(180,330),$o(m2Stall,250,186,1.15,{k:'book'}),$m({x:110,sit:1,old:1,white:1,beard:'goat',tone:'m',pose:'cup',front:PR.book(0,18),eye:'c'})];
+S2.jim=[$g(180,340),$m({x:80,y:76,sit:1,tone:'d',beard:'stub',pose:'cup',front:PR.pipe(6,28)}),$m({x:190,y:84,sc:.9,sit:1,tone:'m',pose:'hang'}),$m({x:290,y:90,sc:.84,sit:1,tone:'m',thin:1,pose:'fold'})];
+S2.pumsak=[$g(180,340),$o(m2Sacks,246,186,1.25,5),$m({x:86,tone:'d',beard:'stub',pose:'cup',front:PR.pipe(6,28)})];
+S2.tuj2=[$g(180,280),$m({x:180,tone:'d',beard:'stub',brow:'a',pose:'cross',hat:'band',bandc:'ink'})];
+S2.masam=[$g(180,280),W_('masam',{x:180,sc:1.05,pose:'cross'})];
+S2.sanyang2=[$g(180,280),$m({x:170,tone:'m',beard:'full',pose:'holdR',front:PR.spear(32,20),hat:'cap',capm:1})];
+S2.yak2=[$g(180,320),$m({x:130,tone:'m',pose:'work',front:PR.sickle(40,2),thin:1}),id=>`<g transform="translate(258 150) scale(1.5)">${PR.basket(0,10)}</g>`];
+S2.bang2=[$g(180,320),$o(m2Bench,180,186,1.3),$m({x:180,y:72,sit:1,tone:'d',beard:'red',brow:'a',pose:'cup',front:`<g transform="translate(-34 34) rotate(-90)">${PR.saber(0,0)}</g>`})];
+S2.pyo2=[$g(180,280),W_('pyo',{x:180,tone:'d',pose:'hipL',brow:'a'})];
+S2.cheoma=[$g(180,330),$m({x:110,old:1,white:1,beard:'goat',tone:'m',patch:1,pose:'holdR',front:PR.cane(32,20),tilt:6}),$m({x:214,y:76,sc:.88,tone:'m',patch:1,pose:'fold',hair:'tail'}),$m({x:296,y:82,sc:.82,tone:'m',patch:1,pose:'hang',thin:1})];
+S2.ireum=[$g(180,320),$m({x:110,tone:'m',thin:1,hair:'tail',pose:'pointR',mouth:'s'}),$o(m2Slips,254,176,1.7,11)];
+S2.jin=[$g(180,320),$m({x:120,y:60,sc:1.08,fat:1,tone:'d',beard:'stub',brow:'a',pose:'holdR',front:PR.club(32,20)}),$m({x:256,y:84,sc:.84,tone:'m',thin:1,pose:'cup',mouth:'s'})];
+S2.naegi=[$g(180,340),$o(m2Mat,180,188,1.6,{coins:1}),$m({x:180,y:66,sit:1,old:1,white:1,beard:'goat',tone:'m',pose:'cup',front:PR.lid(0,36)})];
+S2.pojol=[$g(180,330),$m({x:180,y:60,tone:'d',hat:'wing',beard:'goat',pose:'holdR',front:PR.club(32,26),brow:'a'}),$m({x:70,y:80,sc:.84,tone:'m',hat:'cap',pose:'hang'}),$m({x:292,y:80,sc:.84,tone:'m',hat:'cap',pose:'hang'})];
+S2.namjim=[$g(180,320),id=>`<g transform="translate(150 84) scale(1.05)" filter="url(#${id}e)"><path d="M-26 -8L-30 100M26 -8L30 100M-28 30h56M-29 70h58" ${m2L(2.6,.85)}/></g>`,$o(m2Chest,150,82,1.5),$m({x:284,y:74,sc:.9,tone:'d',hat:'cap',brow:'a',pose:'pointR',flip:1})];
+S2.sonnim=[$g(180,280),$m({x:180,tone:'m',pose:'fold',hat:'cap',capm:1,eye:'c',mouth:'s'})];
+S2.bokgi=[$g(180,340),$o(m2Stall,270,186,1.1,{k:'tteok'}),W_('kid',{x:70,y:112,pose:'pointR',front:`<path d="M56 7l24 -12" ${m2L(1.8,.85)}/>`,mouth:'s'}),W_('kid',{x:160,y:118,sc:.9,hair:'tail',pose:'raiseR',mouth:'o'})];
+S2.somun=[$g(180,300),$m({x:180,tone:'l',hat:'cap',pose:'raiseR',front:PR.fan(36,-14),mouth:'o',beard:'goat'})];
+S2.madang=[$g(180,300),$m({x:160,old:1,white:1,beard:'goat',tone:'m',pose:'cup',front:`<path d="M-12 24q12 -8 24 0q4 10 -12 12q-16 -2 -12 -12Z" ${m2PO(1)}/><path d="M-4 22q4 -6 8 0" ${m2L(.8,.8)}/>`,mouth:'s'})];
+S2.daejang=[$g(180,340),$o(m2Forge,70,186,1.3),$o(m2Anvil,272,186,1.3),W_('smith',{x:176,pose:'work',front:PR.hammer(40,2)})];
+S2.bulga2=[$g(180,340),$o(m2Anvil,262,186,1.4),W_('smith',{x:140,pose:'raiseR',front:PR.tongs(34,-30)+`<circle cx="33" cy="8" r="3" ${m2C('gold',.95)}/><circle cx="33" cy="8" r="12" fill="none"/>`})];
+S2.sireong=[$g(180,340),$o(m2Rack,250,186,1.15),id=>{try{const o=armShop();return `<g transform="translate(216 62) rotate(-8) scale(.46)" filter="url(#${id}e)">${m2ArmDraw(o.a)}</g><g transform="translate(288 60) rotate(-8) scale(.46)" filter="url(#${id}e)">${m2ArmDraw(o.b)}</g>`;}catch(e){return'';}},W_('smith',{x:96,pose:'pointR'})];
+S2.sireong2=[$g(180,320),W_('smith',{x:150,pose:'raiseR',front:PR.tongs(34,-30)}),$o(m2Anvil,270,186,1.3)];
+S2.jeoul=[$g(180,340),$o(m2Scale,190,186,1.5),$m({x:80,sc:.9,y:76,tone:'m',fat:1,hat:'cap',pose:'pointR'}),W_('jige',{x:300,sc:.86,y:80,hat:'cap',capm:1,pose:'holdL',front:PR.cane(-32,20)})];
+S2.bapsang=[$g(180,340),$o(m2Table,180,186,1.5,{w:70}),id=>[-80,-40,0,40,80].map(a=>PR.bowl(180+a,136)).join(''),W_('pyo',{x:70,y:60,sc:.8,nofade:1,mid:''}),W_('oldpyo',{x:292,y:60,sc:.8,nofade:1,mid:''})];
+S2.jangbu=[$g(180,320),W_('panju',{x:130,sit:1,pose:'cup',front:PR.ledger(0,30),mouth:'n'}),$o(m2Lamp,262,186,1.6)];
+S2.jesul=[$g(180,340),$o(m2Pots,262,186,1,2,{wine:1}),$m({x:96,tone:'m',fat:1,pose:'cup',front:PR.ledger(0,30),hat:'cap'})];
+S2.oepal=[$g(180,280),W_('nangin',{x:180,noL:1,pose:'hang',tone:'m',brow:'s'})];
+S2.takbon=[$g(180,340),$o(m2Scroll,190,180,1.5,{cut:1}),W_('pawn',{x:64,sc:.86,y:78,pose:'cross'}),W_('seok',{x:304,sc:.86,y:78,pose:'hang'})];
+S2.jb_a=[$o(m2Cliff,120,198,1.1),$o(m2Hut,262,188,1.05),W_('seok',{x:318,sc:.7,y:104,nofade:1,pose:'holdR',front:`<circle cx="33" cy="14" r="5" ${m2I(.9)}/>`})];
+S2.jb_b=[$o(m2Cliff,180,198,1.15,{rope:1})];
+S2.jb_c=[$g(180,340),id=>[0,1,2,3].map(i=>`<g transform="translate(${80+i*56} 180) rotate(${i%2?3:-3})" filter="url(#${id}e)"><path d="M-22 0v-56h44v56Z" ${m2PO(1)}/><path d="M-12 ${-14-i*8}l26 -5" ${m2L(2.2,.9)}/><path d="M-10 ${-30-i*3}l3 3M-4 ${-31-i*3}l2 4M4 ${-32-i*3}l3 3" ${m2L(.7,.8)}/></g>`).join(''),W_('seok',{x:312,sc:.8,y:84,sit:1,pose:'pointR',flip:1})];
+/* ── 스승들 ── */
+S2.m_do=[$g(180,320),W_('maeng',{x:170,pose:'raiseR',tilt:-6,front:`<path d="M36 -16Q44 -50 62 -72Q52 -44 42 -16Z" ${m2PO(1.1)}/><path d="M32 -12h10" ${m2L(2.6,1,'gold')}/>`}),$o(m2Altar,290,186,.9)];
+S2.do1=[$g(180,320),W_('maeng',{x:110,sit:1,pose:'work'}),$o(m2Paw,240,166,2.1)];
+S2.do2=[$g(180,320),W_('maeng',{x:100,pose:'holdR',front:PR.cane(32,20)}),$o(m2Paw,236,150,1.5),id=>`<path d="M196 182q6 -5 12 0M224 186q6 -5 12 0M252 180q6 -5 12 0M282 186q6 -5 12 0" ${m2L(2.4,.5)}/>`];
+S2.do3=[$g(180,300),W_('maeng',{x:180,pose:'pointR',mid:PR.saber(-15,50)})];
+S2.do4=[$g(180,330),$o(m2Altar,254,186,1.3),W_('maeng',{x:104,pose:'cup',front:PR.jar(0,32)})];
+S2.beombawi=[$g(180,340),$o(m2Rock,250,188,150,96,.42),$o(m2Trap,120,186,1.25)];
+S2.m_chang=[id=>m2Line(id,246,186,170,6,{pegs:1}),$g(180,340),W_('gwak',{x:96,pose:'holdR',front:PR.spear(32,20)})];
+S2.ch1=[id=>m2Line(id,250,186,160,5),$g(180,340),W_('gwak',{x:96,sit:1,pose:'raiseR',front:PR.cup(36,-18)})];
+S2.ch2=[$g(180,320),W_('gwak',{x:120,pose:'pointR',front:`<path d="M40 10L150 2" ${m2L(2.2,.95)}/><path d="M150 -2L166 1L150 5Z" ${m2PO(1)}/><path d="M146 2q-4 8 -8 10M146 2q0 8 -2 12" ${m2L(1.2,.9,'blood')}/>`})];
+S2.ch3=[$g(180,300),W_('gwak',{x:180,pose:'cup',front:PR.cup(0,28)})];
+S2.ch4=[$g(180,330),W_('gwak',{x:110,sit:1,pose:'cup'}),id=>`<g transform="translate(110 150) rotate(-8)" filter="url(#${id}e)"><path d="M-70 0h150" ${m2L(2.6,.95)}/><path d="M80 -4L104 0L80 4Z" ${m2PO(1)}/></g>`,$o(m2Cart,276,186,.7,0,{})];
+S2.m_gwon=[$g(180,340),$o(m2Rock,120,188,110,36,.4),W_('jin',{x:120,y:64,sit:1,pose:'cross'}),$o(m2Sign,270,186,1.35,['맥을 짚게 해 주면','동전 한 푼을 드림'])];
+S2.gw1=[$g(180,330),W_('jin',{x:120,pose:'cup',front:`<g transform="rotate(-70 0 30) translate(-30 60) scale(.8)"><path d="M0 0v-62" ${m2L(3,.9)}/><path d="M-26 -70h52v22h-52Z" ${m2PO(1.1)}/></g>`}),$o(m2Spring,270,186,.9)];
+S2.gw2=[$g(180,300),W_('jin',{x:170,sit:1,pose:'cup',front:`<path d="M-12 22q0 -8 12 -8q14 0 14 8Z" ${m2PO(1)}/><path d="M-12 22h26" ${m2L(2.2,.9)}/>`})];
+S2.gw3=[$g(180,300),W_('jin',{x:180,pose:'cross',mouth:'s',eye:'c'})];
+S2.gw4=[$g(180,320),W_('jin',{x:130,sit:1,pose:'work'}),id=>`<g transform="translate(250 150) scale(1.6)" filter="url(#${id}e)"><path d="M-22 4Q-30 20 -22 30Q0 38 22 30Q30 20 22 4Q0 -6 -22 4Z" ${m2I(.5)}/><path d="M-8 2q8 -12 16 0" ${m2L(2,.8)}/></g>`];
+/* ── 떠나는 길 ── */
+S2.ha1=[$g(180,340),$o(m2Cart,220,186,1.2,1,{}),W_('oldpyo',{x:76,pose:'cup',mouth:'s'})];
+S2.ha2=[$g(180,340),$o(m2Fire,200,184,1.4),id=>m2Pot(id,200,150,.8),W_('oldpyo',{x:84,sit:1,pose:'cup',mid:''})];
+S2.ha3=[$o(m2Bridge,170,192,1.35)];
+S2.ha4=[$o(m2Peak,150,198,1.1),$o(m2Cart,290,188,.6,0,{})];
+S2.go1=[$g(180,330),$o(m2Horse,246,192,1.5),W_('min',{x:100,pose:'back'})];
+S2.go2=[$g(180,340),$o(m2Log,160,186,1.4),$o(m2Sack,270,186,1.5,{coin:1}),id=>m2Sandal(id,316,186)];
+S2.go3=[$o(m2Palisade,180,196,1.6),$m({x:180,y:30,sc:.8,fat:1,tone:'d',beard:'full',brow:'a',nofade:1,pose:'holdR',front:PR.axe(28,16)})];
+S2.go4=[$g(180,340),$o(m2Log,220,186,1.3),$m({x:110,tone:'m',thin:1,pose:'fold',brow:'s',mouth:'d'}),id=>[[40,40],[90,24],[250,36],[300,60],[330,30],[200,20]].map(([a,b])=>`<path d="M${a} ${b}l0 8M${a-4} ${b+4}h8M${a-3} ${b+1}l6 6M${a+3} ${b+1}l-6 6" ${m2L(.7,.5)}/>`).join('')];
+S2.ws1=[$g(180,320),$o(m2Rock,150,188,150,70,.42),id=>`<g transform="translate(150 114)" filter="url(#${id}e)"><path d="M-18 -8Q-16 8 0 8Q16 8 18 -8Z" ${m2PO(1)}/><ellipse cx="0" cy="-8" rx="18" ry="4" ${m2PO(.9)}/><path d="M-10 -8l6 2l4 -3l8 3" ${m2L(.6,.6)}/></g>`,$o(m2Paw,274,178,1.3)];
+S2.ws2=[$g(180,340),$o(m2Trap,180,180,1.9)];
+S2.ws3=[$o(m2Frost,180,184,2.1)];
+S2.ws4=[$o(m2Rock,180,196,230,46,.42),$o(m2Tiger,180,152,1.18)];
+S2.yj1=[$o(m2Grass,180,160,2.2,{red:1,rut:1})];
+S2.yj2=[$g(180,340),$o(m2Cart,250,186,1,0,{knot:1,dark:1}),W_('yakjang',{x:84,sit:1,pose:'fold',mouth:'d',brow:'s'})];
+S2.yj3=[id=>m2Bats(60,18,6),$g(180,340),$o(m2Cart,96,186,.9,0,{knot:1,dark:1}),$o(m2Pots,258,186,1,3,{red:1}),W_('carter',{x:186,sc:.9,y:74})];
+S2.yj4=[$g(180,300),W_('carter',{x:150,pose:'cup'}),id=>m2Pill(id,250,110,1.5)];
+S2.kg1=[$g(180,330),$o(m2Table,230,186,1.4,{w:40}),$m({x:230,y:74,tone:'d',hat:'wing',beard:'goat',pose:'work',nofade:1,sc:.9,front:PR.brush(-12,56)}),id=>`<path d="M196 142h34v6h-34Z" ${m2PO(.9)}/>`,id=>`<path d="M70 186V60" ${m2L(4,.9)} filter="url(#${id}e)"/><path d="M70 62q22 4 40 -2q-4 10 0 22q-18 6 -40 2Z" ${m2C('blood',.85)} filter="url(#${id}e)"/>`];
+S2.kg2=[$g(180,330),$o(m2Sign,270,186,1.4,['한 수에 열 푼','못 배우면 돈 돌려줌']),$m({x:120,fat:1,tone:'m',beard:'goat',pose:'holdR',front:PR.woodsword(32,20,-16),mouth:'o'})];
+S2.kg3=[$g(180,330),$o(m2Table,254,186,1.2,{w:34}),id=>PR.jar(246,140)+PR.cup(272,148),$m({x:110,tone:'l',hat:'cap',pose:'raiseR',front:PR.fan(36,-14),mouth:'o',beard:'goat'})];
+S2.kg4=[$g(180,330),$o(m2Marker,150,186,2.2,1),W_('granny',{x:270,y:96,sit:1,pose:'cup',front:PR.bowl(0,30)})];
+S2.kg2b=[$g(180,340),$o(m2Bench,180,186,1.5),W_('go',{x:110,y:72,sit:1,pose:'cup',front:PR.bowl(0,32)}),$m({x:250,y:76,sit:1,tone:'m',thin:1,pose:'fold',brow:'s',mouth:'d',sc:.92})];
+S2.kg3b=[$g(180,340),$o(m2Foal,210,186,1.5),$m({x:72,y:84,sit:1,old:1,white:1,beard:'goat',tone:'m',pose:'fold',brow:'s'}),id=>m2Moon(id,316,36,12)];
+/* ── 다른 시작 ── */
+S2.su3a=[$g(180,300),$o(m2Rabbit,180,180,2.6)];
+S2.su3b=[$g(180,340),$o(m2Well,250,186,1.3,{frame:1}),W_('woman',{x:90,sit:1,pose:'work',front:`<path d="M40 2l14 -18" ${m2L(4,.9)}/>`})];
+S2.su4=[$g(180,340),$o(m2Fire,236,184,1.4,{spit:1}),W_('giin',{x:110,sit:1,pose:'cup'})];
+S2.su5b=[$g(180,300),W_('giin',{x:180,backv:1,behind:'',front:`<g transform="translate(0 26)">${PR.pack()}</g>`,pose:'hang'})];
+S2.giin=[$g(180,330),W_('giin',{x:100,sit:1,pose:'pointR'}),$o(m2Books,250,186,1.5,3)];
+S2.sg3=[$g(180,340),$o(m2Shelf,286,192,1.05),W_('lib',{x:130,pose:'cup',tilt:-5})];
+S2.sg4=[$o(m2Shelf,70,194,1.1),$o(m2Shelf,180,194,1.1),$o(m2Shelf,290,194,1.1),id=>m2Centi(id,t=>[40+t*290,172-t*150+30*Math.sin(t*10.4)],30)];
+S2.sg5a=[$g(180,320),W_('lib',{x:150,pose:'pointR'}),$o(m2Ruin,290,188,.7)];
+S2.sg5b=[$g(180,300),W_('lib',{x:180,sit:1,mouth:'n',brow:'a',pose:'fold'}),id=>[[60,40],[90,90],[300,50],[280,110],[40,130],[320,150]].map(([a,b])=>`<path d="M${a-9} ${b}Q${a} ${b-7} ${a+9} ${b}Q${a} ${b+7} ${a-9} ${b}Z" ${m2C('gold',.5)}/><circle cx="${a}" cy="${b}" r="2.6" ${m2I(.8)}/>`).join('')];
+S2.dug=[$g(180,320),$o(m2Shelf,110,192,1.05),$o(m2Books,250,186,1.7,2),$o(m2Lamp,318,186,1.1)];
+/* ── 영물 ── */
+S2.haetae=[$g(180,330),$o(m2Haetae,150,186,1.5),W_('guard',{x:300,sc:.8,y:86,pose:'holdR',front:PR.spear(32,20),mouth:'o',eye:'c'})];
+S2.bulga=[$g(180,320),$o(m2Scrap,180,188,1.7),$o(m2Bulga,180,146,1.7)];
+S2.eop=[$g(180,320),id=>`<path d="M60 186h240v-12H60Z" ${m2I(.7)} filter="url(#${id}e)"/><path d="M70 174V40M290 174V40" ${m2L(7,.9)} filter="url(#${id}e)"/>`,$o(m2Toad,180,172,1.7)];
+S2.eop2=[$g(180,340),$o(m2Pots,250,186,1,3,{}),W_('rice',{x:84,pose:'cup',front:`<path d="M-22 26Q0 14 22 26Q20 44 0 44Q-20 44 -22 26Z" ${m2PO(1.1)}/><path d="M-14 28Q0 22 14 28" ${m2L(.6,.6)}/>`,brow:'s',mouth:'d'})];
+S2.jara=[$o(m2Jara,180,150,2)];
+S2.jara2=[$g(180,320),$o(m2Well,150,186,1.4,{frame:1}),$o(m2Glyph,286,178,1.3,{glow:1})];
+S2.won=[$g(180,280),$o(m2Monkey,180,186,1.9)];
+S2.baengnok=[$g(180,340),$o(m2Spring,96,188,1.1),$o(m2Deer,236,186,1.75)];
+/* ── 그 밖의 화면 ── */
+S2.route=[$g(180,320),$o(m2Marker,180,186,2.2,1),id=>`<path d="M180 190Q120 150 40 150M180 190Q250 140 330 120" ${m2L(9,.12)} filter="url(#${id}w)"/>`,$o(m2Pine,300,150,.7)];
+S2.su2=[$g(180,320),$o(m2Ruin,120,188,1.1),$o(m2Pot,270,186,1.9)];
+S2.pro0=[$g(180,320),$o(m2Books,96,180,1.8,1),id=>`<g opacity=".72" filter="url(#${id}e)"><g transform="translate(236 176) rotate(-24) scale(.8)">${m2ArmDraw('g1')}</g><g transform="translate(262 180) rotate(-8) scale(.8)">${m2ArmDraw('d1')}</g><g transform="translate(250 150) rotate(-40) scale(.8)">${m2ArmDraw('c1')}</g></g>`];
+S2.pro1=[$g(180,320),id=>`<g transform="translate(180 186)" filter="url(#${id}e)"><path d="M-80 0v-110M80 0v-110M-86 -96h172M-86 -30h172" ${m2L(4,.9)}/>${[-52,-18,18,52].map((a,i)=>`<path d="M${a} -100v${86-i%2*8}" ${m2L(i%2?2:3.4,.8)}/><path d="M${a-5} -84h10" ${m2L(2,.9,'gold')}/>`).join('')}</g>`];
+S2.pro2=[$g(180,320),$o(m2Shelf,110,192,1.05),$o(m2Lamp,230,186,1.6),id=>`<g transform="translate(300 186)" filter="url(#${id}e)"><path d="M0 0v-120M-22 -110h44" ${m2L(3.4,.9)}/><path d="M-14 -108v70M12 -108v84" ${m2L(2.6,.8)}/><path d="M-14 -70h-8v10h8Z" ${m2PO(.8)}/></g>`];
+S2.pro=S2.pro0;
+S2.hub=[$g(180,300),$o(m2Gate,180,192,1.3,{t:'落霞劍門',worn:1,leaf:1})];
+S2.stay=S2.hub;S2.pro3=S2.hub;S2.clash=S2.hub;
+S2.night=[id=>m2Moon(id,290,44,16),$g(180,300),$o(m2Well,130,186,1.2,{})];
+S2.sasa=[$g(180,300),W_('yeon',{x:160,pose:'pointR',mid:'',front:`<path d="M58 6L122 -6" ${m2L(1.8,.95)}/><path d="M58 4v6" ${m2L(2.4,1,'gold')}/>`})];
+S2.sasa2=S2.sasa;
+S2.sinui=[$g(180,300),W_('doc',{x:180,pose:'raiseR',front:`<path d="M36 -18v-18" ${m2L(.8,.95)}/>`})];
+S2.fallen=[$g(180,300,170),id=>`<g transform="translate(180 164) rotate(8)" filter="url(#${id}e)">${m2ArmDraw(['g1','d1','c1','k1'][(typeof s!=='undefined'&&s&&s.w)||0])}</g>`,id=>`<ellipse cx="180" cy="176" rx="90" ry="10" ${m2I(.12)} filter="url(#${id}w)"/>`];
+S2.endroad=[$g(180,320),$o(m2Marker,130,186,2,1),id=>m2Sandal(id,220,186)+m2Sandal(id,250,180),id=>`<path d="M180 192Q250 150 340 130" ${m2L(9,.12)} filter="url(#${id}w)"/>`];
+S2.cover=[id=>`<circle cx="236" cy="70" r="38" ${m2C('blood',.88)} filter="url(#${id}e)"/>`,id=>`<ellipse cx="180" cy="176" rx="120" ry="12" ${m2I(.14)} filter="url(#${id}w)"/>`,$o(m2Rock,180,190,150,40,.6),id=>`<g transform="translate(176 150) rotate(-84)" filter="url(#${id}e)">${m2ArmDraw('g5')}</g>`];
+/* 스승에게 받는 사사: 병기에 따라 */
+const S2W=[null,S2.m_do,S2.ch3,S2.gw3];
+/* 자리로만 짚는 그림: 사건에 따로 짠 그림이 없을 때 */
+const S2K={
+ forest:[$g(180,300),$o(m2Pine,130,188,1.3),$o(m2Rock,250,188,90,36,.42)],
+ road:[$g(180,300),$o(m2Marker,180,186,2.2,1)],
+ gate:[$g(180,300),$o(m2Gate,180,192,1.3,{leaf:2})],
+ yard:[$g(180,300),id=>`<g transform="translate(180 186)" filter="url(#${id}e)"><path d="M-60 0v-80M60 0v-80M-66 -70h132M-66 -20h132" ${m2L(3.6,.9)}/>${[-36,-12,12,36].map((a,i)=>`<path d="M${a} -74v${62-i%2*8}" ${m2L(i%2?2:3,.8)}/>`).join('')}</g>`],
+ backyard:[$g(180,300),$o(m2Well,180,186,1.5,{frame:1})],
+ hall:[$g(180,300),$o(m2Table,150,186,1.3,{w:40}),$o(m2Lamp,270,186,1.5)],
+ room:[$g(180,280),$o(m2Lamp,180,186,2)],
+ market:[$g(180,320),$o(m2Stall,180,186,1.5,{k:'tteok'})],
+ valley:[$o(m2Rock,180,196,220,80,.42)],stone:[$o(m2Rock,180,196,220,80,.42)],mount:[$o(m2Peak,180,198,1.05)],
+ kitchen:[$g(180,300),$o(m2Pot,180,186,2)],clinic:[$g(180,300),id=>`<g transform="translate(180 150) scale(2)">${PR.basket(0,10)}</g>`],
+ library:[$g(180,300),$o(m2Shelf,180,192,1.1)],hamlet:[$g(180,300),$o(m2Hut,180,188,1.6)]
+};
+function m2Pick(kind,seed){const k=String(seed||'');
+ if(S2[k])return S2[k];
+ if(/^pro[0-2]$/.test(k))return S2[k];
+ if(k==='wsasa')return S2W[(s&&s.w)||0]||S2.sasa;
+ if(/^sasa/.test(k))return S2.sasa;
+ if(/^(hub|stay)/.test(k))return S2.hub;
+ if(/^night/.test(k))return S2.night;
+ if(/^end/.test(k))return kind==='fallen'?S2.fallen:kind==='road'?S2.endroad:S2.hub;
+ return S2K[kind]||S2K.yard;}
+function m2Scene(kind,seed){const id='m'+(++_m2n);const L=m2Pick(kind,seed);const n=(Math.abs(String(seed||kind).split('').reduce((a,c)=>(a*31+c.charCodeAt(0))%100003,7))%80)+3;
+ let out=m2Defs(id,n);for(const f of L){let x='';try{x=f(id)||'';}catch(e){x='';}out+=f.fade?`<g mask="url(#${id}fade)">${x}</g>`:x;}
+ return {id,s:out};}
+
+/* ══ 화면에 넣기 ══ */
+/* 나중에 Codex 그림이 생기면 img/s_키.webp로 넣고 여기에 키를 적는다. 그 키는 그림 파일이 대신 나온다 */
+const S_IMG=[];
+const m2Seal=t=>{if(!t)return'';const ch=[...t];return `<g transform="translate(${M2W-40},${M2H-16-ch.length*13})"><rect width="16" height="${ch.length*13+5}" rx="2" style="fill:var(--blood)" opacity=".9"/>${ch.map((k,i)=>`<text x="8" y="${13+i*13}" text-anchor="middle" style="font:700 10.5px var(--display);fill:var(--bg)">${k}</text>`).join('')}</g>`;};
+addIll=function(kind,seed,seal,alt){_cut=0;const d=document.createElement('div');d.className='ill bare';const key=String(seed||kind);
+ if(S_IMG.includes(key)){d.innerHTML=`<img src="img/s_${key}.webp" alt="${alt||'장면 그림'}" loading="lazy">`;story.append(d);return d;}
+ const sc=m2Scene(kind,seed||kind);d.innerHTML=`<svg viewBox="18 14 324 180" role="img" aria-label="${alt||'장면 그림'}" preserveAspectRatio="xMidYMid meet">${sc.s}${m2Seal(seal||'')}</svg>`;story.append(d);return d;};
+/* 대결 화면: 뒤의 산수는 그리지 않고 두 사람만 남긴다 */
+ikGrain=function(){return'';};
+{const _ik=ikScene;ikScene=function(kind,seed,bare){if(seed==='cover')return m2Scene('cover','cover');if(!bare)return _ik.apply(this,arguments);const id='ik'+(++_ikN);const n=(Math.abs(String(seed).split('').reduce((a,c)=>(a*31+c.charCodeAt(0))%100003,7))%90)+3;
+  return {id,s:ikDefs(id,n)+`<path d="M20 189q80 -6 160 -2.5t160 1.5q-60 7 -160 6t-160 -5Z" style="fill:var(--ink);fill-opacity:.16" filter="url(#${id}r)"/>`};};}
+/* 병기를 산 결과 화면에 그 병기의 그림을 넣는다 */
+{const _rs10=result;result=function(key,i,oi){const r=_rs10.apply(this,arguments);try{const o=EV[key].ch[i].o[oi],f=(o.f||[]).find(f=>f[0]==='arm');if(f&&ARM[f[1]]){const c=document.createElement('div');c.className='armcard';c.innerHTML=m2ArmCard(f[1])+`<b>${ARM[f[1]].h}</b>`;const lg=story.querySelector('.ledger');if(lg)lg.before(c);else story.append(c);}}catch(e){}return r;};}
+/* 사건 화면에는 그 사건의 그림이 늘 나온다(12-07 규칙: 사건마다 삽화 한 장). 낙하검문의 낮·밤처럼 되풀이되는 화면은 전처럼 네 장면에 한 번만 */
+{const _sc10=scene;scene=function(title,sub,text,opts,ill){try{if(ill&&!ill.must){const k=String(ill.seed||'');if((EV[k]&&S2[k])||/^(pro\d?|route|su2|giin|dug|wsasa|sasa|arrive|sinui)$/.test(k))ill=Object.assign({},ill,{must:1});}}catch(e){}return _sc10.call(this,title,sub,text,opts,ill);};}
 
 try{readApply();twSync();setTheme(themeNow());}catch(e){}
 title();
